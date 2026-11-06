@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+coverage/
+
+# Test reports
+playwright-report/
+test-results/
+
+# Local environment and deployment
+.env*
+.vercel/
+
+# OS and editor
+.DS_Store
+*.log
+
+# Working copy draft, kept out of history until the final version
+content.md

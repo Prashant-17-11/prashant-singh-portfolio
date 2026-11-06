@@ -1,0 +1,120 @@
+# Decisions
+
+Every choice that shapes the site and would be costly to reverse, with the reason it was made. Newest phase at the bottom. To change a decision, add a new entry that supersedes the old one; never edit history.
+
+Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do and why).
+
+---
+
+## Phase 0: Direction and content (6 Nov 2026)
+
+### 1. Audience: recruiters and hiring managers first
+
+- **Decision:** The primary reader has about 90 seconds and may not be an engineer. Case studies add depth for the engineer the link gets forwarded to.
+- **Why:** The goal is a stronger product frontend role, growing toward tech lead. Every section is judged by whether a recruiter would understand it.
+
+### 2. Show private work through specimens, never screenshots
+
+- **Decision:** AegisCovenant's admin portal, dealership portal and Phoenix Force are named, but shown only through small interactive rebuilds with invented data, clearly labelled "Specimen. Rebuilt with invented data. Not the production UI."
+- **Why:** The products are proprietary and behind logins. Specimens show how the work behaves, which a screenshot can't.
+- **Rule:** "Show the thinking" lists only decisions actually made. Anything a specimen does beyond the real product goes under "How I'd take it further", so every claim holds up in an interview.
+
+### 3. Nothing about employer security posture is ever published
+
+- **Decision:** Nothing that describes the security of an employer's systems appears on the site, in any form.
+- **Why:** A public portfolio must never make an employer's live systems easier to attack. Build and pipeline times, bundle sizes and row counts are fine (confirmed by Prashant).
+
+### 4. Commit counts are not a headline metric
+
+- **Decision:** No commit or contribution counts anywhere.
+- **Why:** They measure activity, not judgement.
+
+### 5. Curated journey, not a list of repos
+
+- **Decision:** The journey is about nine chapters, each backed by one piece of evidence. Early learning repos aren't listed.
+- **Why:** The story is the shift from full stack, to frontend, to product. A repo list buries it.
+
+### 6. Personal finance tracker becomes Swa's backstory
+
+- **Decision:** The old tracker isn't a project of its own. Its public URL comes down, and it appears as "the version that only worked for me" in the Swa case study.
+- **Why:** It was hard-coded to Prashant's own data and is better told as the lesson that led to Swa.
+
+### 7. Five case studies
+
+- **Decision:** A Phoenix Force, B one permission system for three products, C admin portal dashboards, D Swa, E making two portals fast to ship. A to D are the home page's work items, each with a specimen; E is a smaller link below them.
+- **Why:** Each shows a different strength: shipping in the field, systems thinking, data-heavy UI, product design, and engineering discipline.
+- **Status:** Copy is a strong draft marked `[REVISIT AT BUILD]`. Each is discussed again before it's built.
+
+### 8. The site must model every state it claims
+
+- **Decision:** The site's own states (404, invalid URLs, loading, crash, no JavaScript, copy fallback, bad input, reduced motion, themes) are designed and tested like product features. Listed in `content.md` section 8 and designed in `DESIGN.md` section 8.
+- **Why:** The pitch is "every state is thought through". A default 404 or a layout jump would undercut it.
+
+---
+
+## Phase 1: Design (6 Nov 2026)
+
+### 9. Concept: the drafting table
+
+- **Decision:** The site is one sheet on an architect's drafting table: grid paper, construction lines, inked UI, dimension lines and callouts, title blocks.
+- **Why:** It mirrors the work itself (sketch, build, explain) and gives the specimens and annotations a single coherent world.
+- **Rejected:** A plain editorial page with margin notes only (first draft). Accepted as a base, then extended at Prashant's suggestion.
+
+### 10. Erase scaffolding, never content
+
+- **Decision:** Construction lines fade once a plate is inked. Text and UI, once shown, stay.
+- **Why:** Content that erases and repaints on scroll hides text on scroll back, breaks find in page, and makes what's on screen differ from what screen readers announce.
+- **Rejected:** Erasing each section as the next one paints in.
+
+### 11. Dark mode is the blueprint
+
+- **Decision:** Light theme is drafting paper (`#F2F3EF`, ultramarine pencil). Dark theme is a Prussian blue blueprint (`#142A4A`, pale blue pencil). The system setting decides on first visit.
+- **Why:** Gives dark mode its own meaning instead of an inverted copy, while keeping the blueprint look out of the default view where it would read as a trope.
+- **Rejected:** A slate dark theme (first draft); blueprint as the only theme.
+
+### 12. Hero: the drafted "Email me" button
+
+- **Decision:** The hero's visual is the page's own primary button, drafted, dimensioned, inked and annotated with its real states.
+- **Why:** It belongs to Prashant, not an employer, and it proves "every state is thought through" on the element that matters most.
+- **Rejected:** An "Issue policy" button. Too tied to the employer's product.
+
+### 13. The pencil appears in three places only
+
+- **Decision:** While the hero is drafted, while a specimen plate inks in, and as the head of the journey line.
+- **Why:** Used everywhere, it becomes a gimmick.
+
+### 14. No section entrance animations; sections blend through the paper
+
+- **Decision:** No fade or slide as sections enter. Continuity comes from the unbroken grid and a static datum line down the left margin. Motion is limited to the hero draft, plate inking, callouts, the tagline reveal and the journey line.
+- **Why:** Entrance animations on every section are generic and delay reading. Text never waits on an animation.
+
+### 15. The branch line lives in the journey only
+
+- **Decision:** The scroll-drawn branch line appears only in the journey section. Elsewhere the datum line is static. No status pill and no stop pins.
+- **Why:** Prashant's call: keep the scroll-linked motion to the one place it tells a story.
+
+### 16. Typeface: Schibsted Grotesk
+
+- **Decision:** One typeface for everything, weights 400 to 600. Monospace only inside code.
+- **Why:** Editorial and trustworthy with good tabular figures, and not the default Next.js look.
+- **Rejected:** Geist (the default on most Next.js sites, and on the elayadesign skill's list); Hanken Grotesk (kept as the fallback choice).
+- **Open:** Verify the ₹ glyph in Phase 1.2.
+
+### 17. Motion follows Emil Kowalski's rules for interaction, slower timings only for drafting
+
+- **Decision:** Interaction timings of 140 to 360 ms on custom ease-out curves; 600 to 900 ms only for drafting, inking and the tagline. Exits are faster than entrances. No `ease-in`, no `transition: all`.
+- **Why:** The two skills disagreed (elayadesign uses 500 ms for everything). Interaction should feel immediate; storytelling can take its time.
+
+### 18. Accessibility target: WCAG 2.2 AA, verified
+
+- **Decision:** Meet WCAG 2.2 AA, with the criteria mapped in `DESIGN.md` section 9. Verified by axe in Playwright (both themes, with reduced motion), a token contrast script in CI, and manual keyboard, VoiceOver, zoom and 390 px checks at each review.
+- **Why:** On a frontend engineer's portfolio, accessibility is part of the work on show.
+
+---
+
+## Phase 2: Repository (6 Nov 2026)
+
+### 19. Work is committed in reviewed stages
+
+- **Decision:** Every step is proposed, approved, built, reviewed, then committed. Nothing is committed without Prashant's approval of that specific commit.
+- **Why:** Keeps each change small and reviewable, and avoids another half-finished portfolio.
