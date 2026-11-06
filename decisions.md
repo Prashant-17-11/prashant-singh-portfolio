@@ -118,3 +118,70 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 
 - **Decision:** Every step is proposed, approved, built, reviewed, then committed. Nothing is committed without Prashant's approval of that specific commit.
 - **Why:** Keeps each change small and reviewable, and avoids another half-finished portfolio.
+
+---
+
+## Phase 1.2: Style sample (6 Nov 2026)
+
+### 20. The design is locked as DESIGN.md version 1.1
+
+- **Decision:** The drafting table look, both themes, type, tokens and motion were tested in a working static sample and approved.
+- **Why:** Seeing it in a browser, at 1440 and 390 px, in both themes and with reduced motion, found ten problems that a document couldn't. They are fixed in the sample and written into DESIGN.md.
+
+### 21. Drawing moves at a constant pencil speed, in continuous runs
+
+- **Decision:** Every stroke is drawn at 0.4 px per ms, and strokes that belong together are drawn as one run, easing only at its start and end.
+- **Why:** At first the drawing was too quick to notice, and separately eased short strokes looked like jitter.
+- **Rejected:** Fixed durations per stroke (short lines flickered, long ones dragged).
+
+### 22. The hero draws on every full page load, never on in-app navigation
+
+- **Decision:** It plays on a first visit, new tab, reopening or reload. Client-side navigation does not replay it. Tracked by an in-memory flag only, never browser storage. It starts only when the tab is visible, the font has loaded (waiting at most 1 s) and the hero is on screen.
+- **Why:** Prashant's call: anyone loading the site should see it, but returning from a case study shouldn't mean sitting through it again.
+- **Supersedes:** "Once per session" in the first version of DESIGN.md. Session storage hid the drawing on every reload.
+
+### 23. Hero dimensions are the button's height and radius
+
+- **Decision:** The hero shows **44** (height, the tap target) and **R8** (corner radius), with proper extension lines.
+- **Why:** The first version measured the left padding ("16"), which nobody could read as padding.
+
+### 24. The theme switch rolls down like a print
+
+- **Decision:** A 700 ms top-to-bottom reveal of the new theme using View Transitions. Instant with reduced motion or without browser support.
+- **Why:** Prashant asked for a theme transition; a print rolling out fits the blueprint.
+- **Supersedes:** The instant theme switch in the first version of DESIGN.md.
+
+### 25. Tabular figures only on numbers that line up
+
+- **Decision:** Tables, counters and amounts only. Never times, email addresses or ratios.
+- **Why:** In Schibsted Grotesk, tabular punctuation spaced "09:00" out to "09 : 00".
+
+### 26. On mobile, the main action comes right after the headline
+
+- **Decision:** Hero order on mobile is headline, Email me button, then subline. Hand-set headline breaks apply from 1024 px up only.
+- **Why:** At 390 px the button had fallen below the first screen, and hand-set breaks produced five ragged lines.
+
+### 27. Callouts are numbered top to bottom
+
+- **Decision:** Pins follow reading order.
+- **Why:** Numbering by importance made leader lines cross.
+
+### 28. Specimens sit in drafted device frames
+
+- **Decision:** A phone frame for Phoenix Force and Swa, a browser frame for the permissions and dashboard specimens.
+- **Why:** Phoenix Force and Swa are mobile apps. Showing them as phones, beside web apps in browsers, shows range across both.
+
+### 29. Neutral palettes while drafting, real themes at the end
+
+- **Decision:** Specimens start with a neutral product palette and move closer to each product's real theme in their final version.
+- **Why:** Keeps early reviews about behaviour, not colour, while the final versions still feel like the real products.
+
+### 30. Specimens show a loading skeleton on every change
+
+- **Decision:** Each role switch, drill-down, permission change or sync shows its skeleton first, not only the first load.
+- **Why:** It's how the real products behave, and loading states are part of what the site claims to care about.
+
+### 31. The Swa beta line appears in two places
+
+- **Decision:** Under the Swa specimen and in the Swa case study, until launch.
+- **Why:** Prashant's call: visitors may only see one of the two.

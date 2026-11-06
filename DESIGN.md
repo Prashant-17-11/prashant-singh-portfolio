@@ -2,7 +2,7 @@
 
 The design system for the site and the reasoning behind it. Copy lives in `content.md`; choices and their history live in `decisions.md`. When code and this file disagree, fix one of them in the same change.
 
-**Version 1, approved 6 Nov 2026.** The static style sample (Phase 1.2) may still adjust exact values; any change is recorded in `decisions.md`.
+**Version 1.1, locked 6 Nov 2026** after the static style sample (Phase 1.2). Any later change is recorded in `decisions.md`.
 
 ---
 
@@ -90,11 +90,11 @@ Components only use semantic tokens, never raw hex. Every text pair was measured
 - `pencil` means "a note from me" or "you can use this". Nothing else is blue.
 - No gradient fills or gradient text. The grid is drawn with repeating lines, not colour washes.
 - The grid fades out (masked to about 30% strength) behind the reading column so body text always sits on near-plain paper.
-- **Specimen interiors use their product's own palette,** separate from site tokens:
-  - Swa uses its real tokens (forest teal `#2D5A4E`, warm white `#F7F5F2`, amber, coral).
+- **Specimen interiors have their own palette,** separate from site tokens:
+  - While a specimen is being drafted and reviewed, it uses a **neutral product palette**.
+  - Final versions move **closer to each product's real theme** (Swa: forest teal `#2D5A4E`, warm white `#F7F5F2`, amber, coral). This is agreed per specimen.
   - The dashboard's chart colours follow the dataviz skill and are validated when built.
-  - Phoenix Force and the permissions specimen get a neutral product palette, decided at build.
-  - Every specimen palette must also meet AA, in both themes.
+  - Every specimen palette must meet AA, in both themes.
 - A contrast check script tests every text and meaningful line pair in both themes, and runs in CI.
 
 ---
@@ -130,8 +130,8 @@ Every size lands on a Tailwind step. Each style is defined once as a named utili
 - Weights only 400, 500 and 600.
 - Sentence case everywhere. No all caps, no italics, no single highlighted word in a headline.
 - Running text measures about 65 characters. Headings use `text-wrap: balance`, body text `text-wrap: pretty`.
-- Specimens and tables use tabular figures.
-- The hero headline's line breaks are set by hand at meaningful points.
+- Tabular figures only on numbers that line up or change in place: table columns, counters, amounts. Never on times, email addresses or ratios, where they widen the punctuation ("09 : 00").
+- The hero headline's line breaks are set by hand from 1024 px up ("I build the software / people use / to run a business."). Below that, balanced wrapping decides.
 - Text resizes to 200% without loss of content or horizontal scrolling (WCAG 1.4.4, 1.4.10).
 
 ---
@@ -236,11 +236,11 @@ The sheet letter matches the case study (A to E). Items are on separate lines, n
 
 ### Dimension lines
 
-A thin `pencil` line with end ticks and a value in `micro` (for example "12", "140 ms"). They are used only where the measurement is the point: the hero button, and in specimens where a timing or a size is a decision. Never as decoration.
+A thin `pencil` line with extension lines from the measured edges, architectural tick marks at the ends, and a value in `micro`. A measurement must be readable at a glance: if it isn't obvious what is being measured, it doesn't belong. On the hero button: **44** (its height, the tap target) and **R8** (its corner radius, on a leader from the corner). Used only where the measurement is the point. Never as decoration.
 
 ### Callouts
 
-A numbered pin (a 20 px circle in `pencil`, number in `micro`) on the exact part being explained, joined by a leader line to a note in the margin column. Below 1180 px the leader lines are dropped, and notes are listed under the plate with the same numbers.
+A numbered pin (a 20 px circle in `pencil`, number in `micro`) on the exact part being explained, joined by a leader line to a note in the margin column. Pins are numbered top to bottom in reading order, so leader lines never cross. Below 1180 px the leader lines are dropped, and notes are listed under the plate with the same numbers.
 
 ### Datum and branch line
 
@@ -269,38 +269,53 @@ It is decorative and hidden from screen readers.
 | `ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Things moving across the screen, the inking wipe |
 | `ease-sheet` | `cubic-bezier(0.32, 0.72, 0, 1)` | Swa bottom sheet |
 | `linear` | | Journey line (tied to scroll), progress |
-| `instant` | 0 ms | Theme switch, keyboard-triggered actions |
+| `instant` | 0 ms | Keyboard-triggered actions |
 | `press` | 140 ms | Button press, `scale(0.97)` |
 | `fast` | 160 ms | Hover colour, tooltips, small state changes |
 | `base` | 240 ms | Popovers, chips, specimen state changes, role switch |
 | `slow` | 360 ms | Sheets, dashboard drill-down |
-| `narrative` | 600 to 900 ms | Drafting and inking, word reveal |
+| `narrative` | 600 to 1000 ms | Inking wipes, fades of scaffolding, word reveal |
+| `pencil-speed` | 0.4 px per ms | Every drawn stroke. Duration comes from length, so long lines take longer, like real drawing. |
+| `theme-roll` | 700 ms, `ease-in-out` | The theme switch |
 
 Never `ease-in` for an entrance, never `transition: all`. Exits run at about 75% of the entrance duration.
 
+**Drawing rules.** Drawing must be visible, not a flicker.
+- Strokes that belong together (construction lines, then an outline) are drawn as **one continuous run** at `pencil-speed`, easing only at the start and end of the whole run. Separately eased short strokes read as jitter.
+- The pencil follows the exact point being drawn.
+- Construction lines are 1.25 px while drawn, then fade.
+
+**When drawings play.**
+- On **every full page load**: first visit, new tab, reopening, reload.
+- **Never again during client-side navigation** (a case study and back). An in-memory flag records that a drawing has played; nothing is stored in the browser.
+- Only when someone can see it: the tab is visible, the font has loaded (waiting at most 1 s), and the drawing is on screen. A hero that is off-screen at load, for example after scroll restoration, shows finished.
+- Window resizes re-lay drawings only when the width changes. Height-only changes, like a mobile address bar, are ignored.
+
 ### The moments
 
-**1. Hero draft (once per session, total under 1.2 s).**
-1. The headline appears line by line: opacity plus a 12 px rise, 80 ms apart. It's readable within 300 ms.
-2. In parallel, construction lines draw the "Email me" button's box, the pencil riding the stroke.
-3. Dimension lines mark its padding and radius.
-4. The button inks in, becoming real and clickable. The construction lines fade.
-5. Callouts ①②③ appear, naming its states: hover, pressed, "Copied", and the "Press Ctrl+C to copy" fallback.
+**1. Hero draft (every full load, about 3.5 s).**
+1. The headline rises in line by line (600 ms each, 120 ms apart). It's readable within about 0.6 s.
+2. The pencil draws the construction lines around the button, then traces its rounded outline, in one steady run.
+3. The fill washes in (400 ms), then the pencil writes the label with a left-to-right wipe (600 ms).
+4. The scaffolding is erased (600 ms fade).
+5. The **44** and **R8** dimensions draw, then callouts ①②③ appear one after another (120 ms apart), naming what the button does: copy and "Copied", the "Press Ctrl+C to copy" fallback, and its size.
 
-The button can be clicked at any moment. Clicking skips the sequence straight to the end.
+Before the sequence starts, the button is hidden by a class set in the document head, so it never flashes in finished form first. The button works at any moment; clicking it finishes the drawing instantly.
 
-**2. Draft, then ink (every specimen plate, once per session).**
-1. When a plate first comes 30% into view, its outline and the outlines of its main blocks draw as construction lines (about 400 ms).
-2. The real UI is then revealed by a left-to-right wipe with the pencil on its edge (about 400 ms).
-3. The construction lines fade.
+**2. Draft, then ink (every specimen plate, about 2.5 s, once per page load).**
+1. When a plate first comes 30% into view, the pencil draws the frame of the product UI (1.2 s). Its inner blocks outline themselves just behind it (700 ms each, 160 ms apart).
+2. The real UI is inked in by a left-to-right wipe, the pencil riding its bottom edge (1 s).
+3. The construction lines fade (600 ms).
 
 The plate's caption and label are real text from the start; only the drawing animates. If the visitor scrolls fast, the sequence jumps to inked. Autoplay starts only after inking.
 
-**3. Callouts (when "Show the thinking" opens).** Leader lines draw from pin to note (`narrative`, 60 ms stagger, capped at 400 ms). Hovering or focusing a note tints its target with `pencil-soft` at `fast`.
+**3. Callouts (when "Show the thinking" opens).** Leader lines draw from pin to note (700 ms, 150 ms apart). Hovering or focusing a note tints its target with `pencil-soft` at `fast`.
 
 **4. Tagline reveal.** Words move from 30% to full `ink` one at a time as they cross a line at 60% of the viewport height. Every word is present in the page and readable by screen readers from the start.
 
 **5. Journey line (journey section only).** The drawn length follows scroll progress, with the pencil at its head. Chapter nodes fill with `pencil` as the line reaches them. It uses CSS scroll-driven animation where supported, and an IntersectionObserver plus animation-frame fallback elsewhere. The path is built from the chapters' measured positions and rebuilt on resize. On mobile it's a rail on the left edge.
+
+**6. Theme switch.** The new theme rolls down the page from top to bottom like a print coming out of the printer (`theme-roll`, using the View Transitions API). Component transitions are turned off during the swap, so nothing animates its colour on its own. Browsers without View Transitions, and reduced motion, switch instantly.
 
 **Between sections** nothing animates. Sections blend because the paper, the grid and the datum line run continuously through them.
 
@@ -309,16 +324,17 @@ The plate's caption and label are real text from the start; only the drawing ani
 - Starts after inking, when 60% of the plate is visible.
 - Pauses on any touch or key press inside the plate, when the plate leaves the screen, and when the tab is hidden.
 - Pause/Play and Reset are always visible (WCAG 2.2.2).
-- Steps are 1.5 to 2.5 s apart so each change can be read.
+- Steps are about 2.5 s apart so each change can be read.
+- Every change of state shows its loading skeleton first, the way the real product does: each role switch, drill-down, permission change or sync.
 - State changes use CSS transitions, not keyframes, so they stop cleanly when the visitor takes over.
-- Counters count over `slow` with tabular figures.
+- Changed chips and counters fade in over 360 ms; counters count over `slow` with tabular figures.
 
 ### Interaction rules
 
 - Hover effects only on devices that hover (`@media (hover: hover) and (pointer: fine)`).
 - Every button presses at `scale(0.97)`. Disabled buttons never scale.
 - Only `transform`, `opacity`, `clip-path` and `stroke-dashoffset` are animated.
-- Theme switching turns transitions off during the swap.
+- Component transitions are off during a theme swap (the roll is the only motion).
 
 ### Reduced motion
 
@@ -330,6 +346,7 @@ Fewer and gentler, not nothing:
 - **Specimens:** no autoplay; they show their final state with a Play button.
 - **Journey:** the line is drawn complete.
 - **Tagline:** full colour.
+- **Theme switch:** instant.
 
 ---
 
@@ -337,7 +354,8 @@ Fewer and gentler, not nothing:
 
 ### 7.1 Hero
 
-- The headline and subline from `content.md`, with the drafted **Email me** button beside them on desktop and below them on mobile.
+- **Desktop:** headline and subline on the left, the drafted **Email me** button and its callouts on the right.
+- **Mobile:** headline, then the button, then the subline, so the main action is in the first screen at 390 px.
 - "View résumé" sits beside the button as a text link.
 - The button is the real call to action. Its states are real and designed in section 8.
 
@@ -364,6 +382,11 @@ Fewer and gentler, not nothing:
   Caption sentence for the figure.
 ```
 
+- **Device frames** show which kind of product it is, so the work section reads as both mobile and web at a glance:
+  - **Phone** (Phoenix Force, Swa): a drafted phone outline at 390 × 844 proportions, radius 40, with the app's screens inside. On screens narrower than about 480 px it fills the plate, so mobile visitors use it almost like the real app.
+  - **Browser** (permissions, dashboard): a drafted window with a simple top bar and a made-up address (never a real domain).
+  - Frames are drawn in the drafting style, not photo-real mockups.
+- The Swa plate carries the beta line under its controls until launch: "Want to try Swa before it launches? Email me." The same line appears in the Swa case study.
 - Each plate is a `figure` with a `figcaption`.
 - The frame label is always visible.
 - Controls are real buttons, at least 44 px, with visible focus.
