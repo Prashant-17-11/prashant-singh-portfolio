@@ -1,1 +1,357 @@
 @import "tailwindcss";
+
+/* dark: matches the theme in effect, the saved choice or else the system */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(
+      :root:not([data-theme="light"]),
+      :root:not([data-theme="light"]) *
+    ) {
+      @slot;
+    }
+  }
+}
+
+/*
+  Design tokens from DESIGN.md. Every colour holds its drafting paper (light) and
+  blueprint (dark) value; `color-scheme` on <html> picks one. The system setting
+  applies by default; a saved choice sets data-theme before first paint (layout.tsx).
+*/
+
+@theme {
+  /* Only these colours exist. Tailwind's default palette is switched off. */
+  --color-*: initial;
+  --color-paper: light-dark(#f2f3ef, #142a4a);
+  --color-raised: light-dark(#fafaf8, #1a3358);
+  --color-ink: light-dark(#1c232b, #eef3fa);
+  --color-ink-muted: light-dark(#55606b, #afc2dc);
+  --color-ink-faint: light-dark(#7a838b, #7d95b8);
+  --color-pencil: light-dark(#3341b8, #9fd3ff);
+  --color-pencil-soft: light-dark(#e3e7f8, #24456f);
+  --color-ok: light-dark(#2e7556, #6fd3a5);
+  --color-wait: light-dark(#8c5c10, #f2b85b);
+  --color-stop: light-dark(#b44b30, #ff9a80);
+  --color-rule: light-dark(#d9ddd8, #2e4c78);
+  --color-grid-minor: light-dark(#e3e7ec, #1b3459);
+  --color-grid-major: light-dark(#d3dae4, #24416b);
+  --color-construction: light-dark(#8a96a8, #6f89b0);
+
+  /* One typeface; monospace only inside code */
+  --font-*: initial;
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Breakpoints: 390 base, 640, 768, 1024, 1180 (margin callouts), 1440 */
+  --breakpoint-xl: 73.75rem;
+  --breakpoint-2xl: 90rem;
+
+  /* Layout widths, used as max-w-text, max-w-plate, max-w-page, w-margin */
+  --container-text: 42.5rem;
+  --container-plate: 65rem;
+  --container-page: 75rem;
+  --container-margin: 15rem;
+
+  /* Easing. Never ease-in for anything entering, so it doesn't exist. */
+  --ease-in: initial;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* The one shadow, for things that float */
+  --shadow-float:
+    0 1px 2px light-dark(rgb(28 35 43 / 0.06), rgb(0 0 0 / 0.25)),
+    0 8px 24px light-dark(rgb(28 35 43 / 0.08), rgb(0 0 0 / 0.3));
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Durations, used as duration-(--duration-fast) */
+  --duration-press: 140ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 360ms;
+  --duration-narrative: 600ms;
+  --duration-theme-roll: 700ms;
+
+  /* Drawing speed, in px per ms: durations come from stroke length */
+  --pencil-speed: 0.4;
+
+  /* Left page gutter: keeps content clear of the datum line */
+  --page-gutter: 2rem;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --page-gutter: 3rem;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/*
+  Text styles from DESIGN.md section 3. Use these, never loose size and weight
+  utilities. Sizes switch at 1024px (lg).
+*/
+@utility type-display {
+  font-size: 3rem;
+  line-height: 3rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  @variant lg {
+    font-size: 4.5rem;
+    line-height: 4.5rem;
+  }
+}
+
+@utility type-heading-1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  @variant lg {
+    font-size: 3rem;
+    line-height: 3rem;
+  }
+}
+
+@utility type-heading-2 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  @variant lg {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+@utility type-heading-3 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@utility type-title {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+}
+
+@utility type-body-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 400;
+  text-wrap: pretty;
+  @variant lg {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+}
+
+@utility type-body {
+  font-size: 1rem;
+  line-height: 1.625rem;
+  font-weight: 400;
+  text-wrap: pretty;
+  @variant lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+}
+
+@utility type-annotation {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+@utility type-label {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+@utility type-micro {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+@layer base {
+  /* Anchors and focused elements stop below the sticky nav (WCAG 2.4.11) */
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-paper font-sans type-body text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-pencil-soft text-ink;
+  }
+
+  :focus-visible {
+    /* The outline follows the element's own corners; never change its shape here */
+    @apply outline-2 outline-offset-2 outline-pencil;
+  }
+}
+
+@layer components {
+  /*
+    Grid paper: fixed behind the page. Minor lines every 8px, major every 40px.
+    Faded to 30% behind the reading column so body text sits on near-plain paper.
+  */
+  .grid-paper {
+    --text-start: max(
+      var(--page-gutter),
+      calc((100vw - var(--container-page)) / 2 + var(--page-gutter))
+    );
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--color-grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid-major) 1px, transparent 1px),
+      linear-gradient(var(--color-grid-minor) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid-minor) 1px, transparent 1px);
+    background-size:
+      40px 40px,
+      40px 40px,
+      8px 8px,
+      8px 8px;
+    mask-image: linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.3) calc(var(--text-start) + var(--container-text) - 80px),
+      #000 calc(var(--text-start) + var(--container-text) + 80px)
+    );
+  }
+
+  .icon-button {
+    @apply grid size-11 place-items-center rounded-lg text-ink transition-[background-color,scale] duration-(--duration-press) ease-out hover:bg-pencil-soft active:scale-97;
+  }
+
+  /* Menu icon: two lines, parallel when closed, an X in the open menu */
+  .menu-icon {
+    @apply relative block size-5;
+  }
+  .menu-icon > span {
+    @apply absolute inset-x-0.5 top-[9px] h-0.5 rounded-full bg-current transition-transform duration-(--duration-slow) ease-out;
+  }
+  .menu-icon > span:first-child {
+    translate: 0 -4px;
+  }
+  .menu-icon > span:last-child {
+    translate: 0 4px;
+  }
+  .site-menu[open] .menu-icon.is-open > span {
+    translate: 0 0;
+    @starting-style {
+      translate: 0 -4px;
+    }
+  }
+  .site-menu[open] .menu-icon.is-open > span:first-child {
+    rotate: 45deg;
+    @starting-style {
+      rotate: 0deg;
+      translate: 0 -4px;
+    }
+  }
+  .site-menu[open] .menu-icon.is-open > span:last-child {
+    rotate: -45deg;
+    @starting-style {
+      rotate: 0deg;
+      translate: 0 4px;
+    }
+  }
+
+  /* Mobile menu: a full height panel; links rise in one after another */
+  .site-menu {
+    @apply fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-paper/95 p-0 text-ink backdrop-blur-xl;
+    opacity: 0;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      overlay var(--duration-fast) allow-discrete,
+      display var(--duration-fast) allow-discrete;
+  }
+  .site-menu[open] {
+    opacity: 1;
+    transition-duration: var(--duration-base);
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  .site-menu::backdrop {
+    background: transparent;
+  }
+  .site-menu li {
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      translate var(--duration-base) var(--ease-out);
+    transition-delay: calc(min(var(--i), 6) * 50ms);
+  }
+  .site-menu[open] li {
+    @starting-style {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
+  html:has(.site-menu[open]) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-menu[open] li {
+      @starting-style {
+        translate: none;
+      }
+    }
+    .menu-icon > span {
+      transition: none;
+    }
+  }
+}
+
+/* Theme switch: component transitions are off for the swap; the new theme
+   rolls down the page like a print (View Transitions, see lib/theme.ts). */
+.theme-switching * {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-roll var(--duration-theme-roll) var(--ease-in-out);
+}
+@keyframes theme-roll {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

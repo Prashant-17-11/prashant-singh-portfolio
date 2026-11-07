@@ -185,3 +185,30 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 
 - **Decision:** Under the Swa specimen and in the Swa case study, until launch.
 - **Why:** Prashant's call: visitors may only see one of the two.
+
+---
+
+## Phase 2: Build (6 Nov 2026)
+
+### 32. Theme tokens use `light-dark()`, and the system setting works without JavaScript
+
+- **Decision:** Each colour token is defined once with CSS `light-dark()`. `color-scheme` follows the system by default; a saved choice sets `data-theme` from an inline script before first paint.
+- **Why:** One definition per colour instead of three copies, and the right theme shows even with JavaScript off. Supported in every major browser since 2024.
+- **Rejected:** Setting the theme only from JavaScript (light-only without it), and duplicating dark values in a media query and a `[data-theme]` rule.
+
+### 33. Text styles are `type-*` utilities; Tailwind's default palette and `ease-in` are removed
+
+- **Decision:** Named text styles carry a `type-` prefix. Only DESIGN.md's colours and curves exist in code.
+- **Why:** The prefix avoids clashing with Tailwind's `text-*` utilities. Removing the defaults turns "only use the tokens" from a review rule into something the code enforces.
+
+### 34. The mobile menu is a native `<dialog>`
+
+- **Decision:** The menu opens with `showModal()` on a `<dialog>` element.
+- **Why:** The browser provides the focus trap, Escape to close, an inert page behind and returning focus to the trigger. Hand-written versions of these are a common source of accessibility bugs.
+- **Rejected:** A custom panel with a JavaScript focus trap.
+
+### 35. The placeholder home page has every section the nav links to
+
+- **Decision:** Until Phase 3, the home page has the real section headings with "Being drafted.", and a real Contact section.
+- **Why:** No nav link may be dead, and the early live version should already let a recruiter get in touch.
+

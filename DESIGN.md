@@ -53,7 +53,7 @@ Components only use semantic tokens, never raw hex. Every text pair was measured
 | `raised` | `#FAFAF8` | Specimen plates, sheets, popovers | |
 | `ink` | `#1C232B` | Body and heading text | 14.2 |
 | `ink-muted` | `#55606B` | Captions, annotation notes, secondary text | 5.8 |
-| `ink-faint` | `#7A838B` | Meaningful lines: datum line, inactive journey line, chart axes. Not text. | 3.5 |
+| `ink-faint` | `#7A838B` | Meaningful lines: inactive journey line, chart axes. Not text. (The datum line uses it at 50%, as decoration.) | 3.5 |
 | `pencil` | `#3341B8` | Annotations, dimension lines, links, focus ring, active journey line | 7.3 |
 | `pencil-soft` | `#E3E7F8` | Selection, highlighted annotation target | decorative |
 | `ok` | `#2E7556` | Synced, allowed, positive change | 5.0 |
@@ -244,7 +244,7 @@ A numbered pin (a 20 px circle in `pencil`, number in `micro`) on the exact part
 
 ### Datum and branch line
 
-1 px `ink-faint`, static, along the left margin. In the journey section it becomes the branch line: 2 px, drawn in `pencil` as you scroll, splitting and merging as `content.md` describes. Branch names are written beside it in `annotation` style.
+1 px `ink-faint` at 50% opacity, static, along the left margin. It's decorative and hidden from assistive tech. In the journey section it becomes the branch line: 2 px, drawn in `pencil` as you scroll, splitting and merging as `content.md` describes. Branch names are written beside it in `annotation` style.
 
 ### Pencil cursor
 
@@ -364,7 +364,7 @@ Fewer and gentler, not nothing:
 - **Shape:** compact and floating, 12 px from the top, on translucent `paper` with background blur, a 1 px `rule` border and radius 12.
 - **Contents:** name on the left; Work, How I work, Journey and Contact on the right; and a theme toggle.
 - **Current section:** marked with a 2 px `pencil` underline (IntersectionObserver, `base`).
-- **Mobile menu:** a full-height panel. Links arrive in sequence (24 px rise, 50 ms apart, capped at 300 ms), and the menu icon morphs into close. Focus is trapped while it's open, Escape closes it, and focus returns to the toggle.
+- **Mobile menu:** a full-height panel, built on the native modal `<dialog>` so the browser handles the focus trap, Escape and returning focus to the menu button. Links arrive in sequence (24 px rise, 50 ms apart, capped at 300 ms), and the menu icon's two lines turn into an X. The page behind can't scroll while it's open.
 - **Focus never hidden:** headings and focused elements always stop below the nav (scroll margin, WCAG 2.4.11).
 
 ### 7.3 Specimen plate
@@ -447,6 +447,12 @@ The site models what it claims. Every state in `content.md` section 8 has a desi
 
 ---
 
+### For consideration: hatched skeletons
+
+Not decided. Loading skeletons could fill with fine diagonal hatching in `construction` instead of plain blocks. In technical drawing, hatching marks what is yet to be built, so a loading state would read as "being drawn". It's decorative, so it must not lower text contrast, and it stays still with reduced motion. To be tried on the first specimen skeleton and then accepted or dropped (and logged in `decisions.md` either way).
+
+---
+
 ## 9. Accessibility: WCAG 2.2 AA
 
 This is a frontend engineer's portfolio, so accessibility is part of the work on show, not a checklist at the end.
@@ -477,9 +483,21 @@ This is a frontend engineer's portfolio, so accessibility is part of the work on
 
 ---
 
-## 10. Build mapping (Phase 2)
+## 10. Build mapping
 
-- All tokens become CSS custom properties in Tailwind v4's `@theme`: colour (both themes), font, the text styles as named utilities, spacing, radius, durations and easings.
-- The two themes switch on a `data-theme` attribute on `html`, defaulting to the system setting.
+Implemented in `src/app/globals.css` (step 2.2).
+
+- **Colours:** each token is defined once in Tailwind's `@theme` with CSS `light-dark()`, holding its drafting paper and blueprint values. `color-scheme` on `<html>` picks one: `light dark` by default (follows the system, even without JavaScript), or forced by `data-theme="light"` / `"dark"`. Utilities: `bg-paper`, `text-ink`, `border-rule`, `outline-pencil` and so on.
+- **Only these colours exist.** Tailwind's default palette is switched off (`--color-*: initial`), so a stray `bg-blue-500` produces nothing.
+- **`dark:` variant:** matches the theme in effect, the saved choice or else the system, so per-theme styles (like the toggle's sun and moon) are right before JavaScript runs.
+- **Theme choice:** an inline script in `<head>` applies a saved `light` or `dark` from `localStorage` before first paint; any other value is ignored. `<html>` carries `suppressHydrationWarning` for this one attribute.
+- **Text styles** are utilities with a `type-` prefix, so they never collide with Tailwind's `text-*`: `type-display`, `type-heading-1` to `type-heading-3`, `type-title`, `type-body-lg`, `type-body`, `type-annotation`, `type-label`, `type-micro`. Sizes switch at `lg` (1024 px). Colour is never part of a text style.
+- **Spacing** uses Tailwind's 4 px steps, limited to the scale in section 4: `0.5, 1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24` (2 to 96 px). Other steps are a review failure.
+- **Widths:** `max-w-text` (680), `max-w-plate` (1040), `max-w-page` (1200), `w-margin` (240).
+- **Breakpoints:** Tailwind defaults up to `lg`, then `xl` = 1180 px (margin callouts) and `2xl` = 1440 px.
+- **Easing:** `ease-out`, `ease-in-out` and `ease-sheet` hold the curves from section 6. `ease-in` is removed.
+- **Durations** are CSS variables used as `duration-(--duration-fast)`: `press`, `fast`, `base`, `slow`, `narrative`, `theme-roll`. `--pencil-speed` holds the drawing speed.
+- **Shadow:** `shadow-float`, for floating things only.
+- **Font:** Schibsted Grotesk through `next/font/google`, self-hosted with a size-matched fallback. Latin is preloaded; the extended subset that holds ₹ loads only when a page uses it.
 - No component sets a raw colour, size or duration. If a value is missing, it's added here first and logged in `decisions.md`.
 - The drafting elements (grid, title block, dimension line, callout, datum line, pencil) are small shared components, built once and reused.
