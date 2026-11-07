@@ -1,7 +1,8 @@
 import { ArrowUpRight } from "@phosphor-icons/react/ssr";
+import Link from "next/link";
 
-/* Links in running text. External ones open in a new tab and say so, visually
-   and to screen readers. */
+/* Links in running text. Paths inside the site use Next.js navigation; external
+   ones open in a new tab and say so, visually and to screen readers. */
 export function TextLink({
   href,
   external = false,
@@ -13,6 +14,14 @@ export function TextLink({
 }) {
   const className =
     "text-pencil underline decoration-1 underline-offset-3 hover:decoration-2";
+
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} className={className}>
+        {children}
+      </Link>
+    );
+  }
 
   if (!external) {
     return (
