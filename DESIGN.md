@@ -293,14 +293,16 @@ Never `ease-in` for an entrance, never `transition: all`. Exits run at about 75%
 
 ### The moments
 
-**1. Hero draft (every full load, about 3.5 s).**
+**1. Hero draft (every full load, about 4 s, measured at 4.1 s).**
 1. The headline rises in line by line (600 ms each, 120 ms apart). It's readable within about 0.6 s.
 2. The pencil draws the construction lines around the button, then traces its rounded outline, in one steady run.
 3. The fill washes in (400 ms), then the pencil writes the label with a left-to-right wipe (600 ms).
 4. The scaffolding is erased (600 ms fade).
 5. The **44** and **R8** dimensions draw, then callouts ①②③ appear one after another (120 ms apart), naming what the button does: copy and "Copied", the "Press Ctrl+C to copy" fallback, and its size.
 
-Before the sequence starts, the button is hidden by a class set in the document head, so it never flashes in finished form first. The button works at any moment; clicking it finishes the drawing instantly.
+Callout ② sits in the text flow right after the email address (not positioned over the drawing), so it can never cover the "Open mail app" link beside it.
+
+Before the sequence starts, the button is hidden by a `data-hero` attribute set in the document head (an attribute, because React manages `<html>`'s class and could reset it), so it never flashes in finished form first. The button works at any moment; clicking it finishes the drawing instantly.
 
 **2. Draft, then ink (every specimen plate, about 2.5 s, once per page load).**
 1. When a plate first comes 30% into view, the pencil draws the frame of the product UI (1.2 s). Its inner blocks outline themselves just behind it (700 ms each, 160 ms apart).

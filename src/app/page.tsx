@@ -1,20 +1,15 @@
+import { Hero } from "@/components/hero/hero";
 import { TextLink } from "@/components/text-link";
 import { CONTACT, SECTIONS } from "@/content/site";
 
-/* Placeholder until Phase 3: every section the nav links to exists, so no link
-   is dead, and Contact is already real. */
+/* Sections still being built say so; every section the nav links to exists,
+   so no link is dead. */
 export default function Home() {
   const drafting = SECTIONS.filter(({ id }) => id !== "contact");
 
   return (
     <>
-      <section className="py-24">
-        <h1 className="type-display">Prashant Singh</h1>
-        <p className="mt-6 max-w-text type-body-lg text-ink-muted">
-          Portfolio in progress. The rest of the site is being drafted; you can
-          reach me now through the details below.
-        </p>
-      </section>
+      <Hero />
 
       {drafting.map(({ id, label }) => (
         <section

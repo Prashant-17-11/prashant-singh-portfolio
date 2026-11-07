@@ -13,8 +13,10 @@ const schibsted = Schibsted_Grotesk({
   variable: "--font-schibsted",
 });
 
-/* Applies a saved theme before first paint. Without one, CSS follows the system. */
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()`;
+/* Runs before first paint. Applies a saved theme (without one, CSS follows the
+   system), and marks the hero to be drafted unless motion is reduced, so the
+   email button never shows finished for a moment first. */
+const headScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.hero="draft"})()`;
 
 export const metadata: Metadata = {
   title: "Prashant Singh, Product-minded Frontend Engineer",
@@ -26,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={schibsted.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
       <body>
         <SkipLink />

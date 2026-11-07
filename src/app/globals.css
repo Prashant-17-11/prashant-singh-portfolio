@@ -339,6 +339,86 @@
   }
 }
 
+/* Numbered callout pin (DESIGN.md, drafting elements) */
+@utility pin {
+  @apply inline-grid size-5 shrink-0 place-items-center rounded-full bg-pencil type-micro text-paper;
+}
+
+/*
+  Hero draft (DESIGN.md, motion 1). data-hero on <html>: "draft" before the
+  drawing starts, "go" while it runs, removed when finished. Without it (reduced
+  motion, no JavaScript, a later visit in the same load) everything is final.
+*/
+.draft-construction {
+  fill: none;
+  stroke: var(--color-construction);
+  stroke-width: 1.25;
+  opacity: 0;
+}
+.draft-outline {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+.draft-dimension {
+  fill: none;
+  stroke: var(--color-pencil);
+  stroke-width: 1;
+}
+.draft-dimension-label {
+  fill: var(--color-pencil);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.draft-pencil {
+  @apply pointer-events-none absolute top-0 left-0 text-pencil opacity-0;
+}
+.hero-pin {
+  translate: -50% -50%;
+}
+
+.hero-reveal {
+  transition:
+    opacity var(--duration-narrative) var(--ease-out),
+    translate var(--duration-narrative) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+.hero-callout,
+.hero-pin {
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    scale var(--duration-slow) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+
+:root[data-hero="draft"] .hero-reveal {
+  opacity: 0;
+  translate: 0 0.75rem;
+}
+:root[data-hero] .hero-button:not([data-ink]) {
+  background-color: transparent;
+  border-color: transparent;
+}
+:root[data-hero] .hero-button[data-ink] {
+  transition:
+    background-color 400ms var(--ease-out),
+    border-color 400ms var(--ease-out);
+}
+:root[data-hero] .hero-button-ink {
+  clip-path: inset(0 100% 0 0);
+}
+:root[data-hero] .draft-dimension,
+:root[data-hero] .draft-dimension-label {
+  opacity: 0;
+}
+:root[data-hero] .hero-callout,
+:root[data-hero] .hero-pin {
+  opacity: 0;
+  scale: 0.95;
+}
+
 /* Theme switch: component transitions are off for the swap; the new theme
    rolls down the page like a print (View Transitions, see lib/theme.ts). */
 .theme-switching * {
