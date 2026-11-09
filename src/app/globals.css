@@ -339,6 +339,20 @@
   }
 }
 
+/*
+  Skeleton (trial, DESIGN.md "For consideration: hatched skeletons"). Fine
+  diagonal hatching in the construction colour: what is not built yet.
+*/
+@utility skeleton {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-construction) 0 1px,
+    transparent 1px 7px
+  );
+  border: 1px solid var(--color-construction);
+  opacity: 0.55;
+}
+
 /* Numbered callout pin (DESIGN.md, drafting elements) */
 @utility pin {
   @apply inline-grid size-5 shrink-0 place-items-center rounded-full bg-pencil type-micro text-paper;

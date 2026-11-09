@@ -212,3 +212,15 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Decision:** Until Phase 3, the home page has the real section headings with "Being drafted.", and a real Contact section.
 - **Why:** No nav link may be dead, and the early live version should already let a recruiter get in touch.
 
+### 36. Browser specimens can be resized by dragging, to show responsive behaviour
+
+- **Decision:** Web specimens (permissions, admin dashboards) get a drag handle on the browser frame's right edge. Dragging narrows or widens the frame between a minimum and maximum width, and the mock inside switches between desktop, tablet and mobile layouts as it crosses each width. A short hint ("Drag the edge to resize") shows until the visitor first uses it.
+- **Why:** Responsive behaviour is part of the work. Letting the visitor squeeze a real layout shows it, where a screenshot can only claim it.
+- **How:**
+  - The mock responds to its frame's width, not the window's (CSS container queries), the way production components should.
+  - Not dragging only (WCAG 2.5.7): the handle is also a keyboard slider (arrow keys, Home, End, with its width announced), and Desktop, Tablet and Mobile buttons sit beside it.
+  - Respects reduced motion: the frame width snaps instead of easing.
+  - Where the plate itself is too narrow to show a meaningful range (on phones), only the three buttons are shown.
+- **Scope:** Browser specimens only. Phoenix Force and Swa are mobile apps with no web version, so resizing them would misrepresent them.
+- **To confirm at build:** the exact minimum and maximum widths and where the layout switches (proposed: mobile below 600 px, tablet 600 to 900 px, desktop above).
+

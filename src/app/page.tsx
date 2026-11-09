@@ -1,15 +1,20 @@
 import { Hero } from "@/components/hero/hero";
+import { SelectedWork } from "@/components/work/selected-work";
 import { TextLink } from "@/components/text-link";
 import { CONTACT, SECTIONS } from "@/content/site";
 
 /* Sections still being built say so; every section the nav links to exists,
    so no link is dead. */
 export default function Home() {
-  const drafting = SECTIONS.filter(({ id }) => id !== "contact");
+  const drafting = SECTIONS.filter(
+    ({ id }) => id !== "work" && id !== "contact",
+  );
 
   return (
     <>
       <Hero />
+
+      <SelectedWork />
 
       {drafting.map(({ id, label }) => (
         <section

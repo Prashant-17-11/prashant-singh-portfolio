@@ -389,7 +389,10 @@ Fewer and gentler, not nothing:
   - **Browser** (permissions, dashboard): a drafted window with a simple top bar and a made-up address (never a real domain).
   - Frames are drawn in the drafting style, not photo-real mockups.
 - The Swa plate carries the beta line under its controls until launch: "Want to try Swa before it launches? Email me." The same line appears in the Swa case study.
-- Each plate is a `figure` with a `figcaption`.
+- **Layout:** the device sits beside the text on wide screens (a phone in a 280 px column, a browser in about 60% of the plate) and above it on phones. Browser plates were first drawn full width, which made them about 560 px tall and let two placeholder screens dominate the section.
+- **Resizable browser specimens** (decision 36): a drag handle on the browser frame's right edge narrows or widens it between a minimum and maximum width, and the mock inside switches between desktop, tablet and mobile layouts (container queries on the frame, not the window). The handle is also a keyboard slider, Desktop, Tablet and Mobile buttons sit beside it, and a hint ("Drag the edge to resize") shows until first use. On phones, only the buttons. Phone specimens don't resize.
+- **Until a specimen is built,** its plate shows a static placeholder shaped like the future specimen, labelled "Specimen being drafted", and says "Case study coming soon" instead of linking. The section intro says each project *will get* a specimen until they exist.
+- Each plate is an `article`; the device and its caption are a `figure` with a `figcaption`.
 - The frame label is always visible.
 - Controls are real buttons, at least 44 px, with visible focus.
 - "Show the thinking" is a toggle (`aria-expanded`, `aria-controls`).
