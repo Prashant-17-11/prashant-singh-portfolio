@@ -31,7 +31,7 @@ export function Plate({ project, fig }: { project: Project; fig: number }) {
   return (
     <article
       aria-labelledby={headingId}
-      className="max-w-plate rounded-2xl border border-rule bg-raised p-4 md:p-6"
+      className="rounded-2xl border border-rule bg-raised p-4 md:p-6"
     >
       <header className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <h3 id={headingId} className="type-title">

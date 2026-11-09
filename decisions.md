@@ -224,3 +224,18 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Scope:** Browser specimens only. Phoenix Force and Swa are mobile apps with no web version, so resizing them would misrepresent them.
 - **To confirm at build:** the exact minimum and maximum widths and where the layout switches (proposed: mobile below 600 px, tablet 600 to 900 px, desktop above).
 
+
+### 37. Skeletons are hatched
+
+- **Decision:** Loading and placeholder skeletons use fine diagonal hatching in `construction` (the `skeleton` utility), not plain grey blocks.
+- **Why:** Tried on the Selected work placeholders. Hatching is how a technical drawing marks what is still to be built, so it fits the drafting table and reads as "being drawn" rather than "broken".
+- **Rule:** Decorative only: never behind text, still under reduced motion.
+
+### 38. How I work gets one scroll-driven figure, not an animation per principle
+
+- **Decision:** A single figure beside the principles shows Swa's Connect Google onboarding step being sketched with its states, decided, inked and revised, driven by scroll position in both directions. Details in DESIGN.md, motion 7.
+- **Why:** The section claims a way of working; the figure shows it happening to one real component, in the site's own drafting language. One figure keeps the motion budget; three separate animations would decorate the text rather than prove it.
+- **How:** CSS scroll-driven animations only. Without support, or with reduced motion, the inked step with its states and notes is shown still. Pinned in the right column from 1180 px; above the principles below that.
+- **Subject:** Swa, not company work: it's Prashant's own product, so its real mocks, copy and decision records can be shown. A first try with a Phoenix Force card was dropped at review.
+- **Rejected:** A time-based loop while the section is visible (it plays whether or not anyone is reading it); a states toggle with buttons (shows only the first principle).
+- **Knock-on:** Journey stays in the reading column.

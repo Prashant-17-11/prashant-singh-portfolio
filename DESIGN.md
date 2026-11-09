@@ -151,7 +151,7 @@ Only these values: 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96 px. The grid's mi
 - Everything is **left aligned**. Centring is only for single line empty and error messages inside specimens.
 - Widths on one left edge:
   - **text** 680 px (the reading column)
-  - **plate** 1040 px (specimens break out wider than the text)
+  - **plate** the full content width, edge to edge with the hero and every other section, so the right edges line up under the nav (specimens break out wider than the text)
   - **page** 1200 px (nav and footer)
 - On screens 1180 px and wider, a **margin column** (about 240 px) to the right of the text holds callouts.
 - A **datum line** in `ink-faint` runs down the left page margin from the hero to the footer. It is static everywhere except the journey, where it becomes the scroll-drawn branch line.
@@ -167,7 +167,7 @@ DESKTOP (≥1180)
 │┊ Subline, max 680 wide …                                         │
 │┊                                                                 │
 │┊ Selected work                                                   │
-│┊ ┌──────────────────── plate 1040 ────────────────────┐          │
+│┊ ┌──────────────────── plate, full width ─────────────┐          │
 │┊ │ Fig. 1  Phoenix Force             Specimen. Rebuilt…│         │
 │┊ │ ┌────────── specimen (inked) ──────────┐            │  ① note │ callouts in
 │┊ │ │  map, route, chunks …           ●①   │            │  ② note │ margin column
@@ -319,6 +319,16 @@ The plate's caption and label are real text from the start; only the drawing ani
 
 **6. Theme switch.** The new theme rolls down the page from top to bottom like a print coming out of the printer (`theme-roll`, using the View Transitions API). Component transitions are turned off during the swap, so nothing animates its colour on its own. Browsers without View Transitions, and reduced motion, switch instantly.
 
+**7. How I work figure (decision 38).** One phone, beside the three principles, tells Swa's onboarding story as you scroll: down builds, up takes it back. Swa's own copy and colours (its flow A mock); its screens stay light in both themes, since Swa is light-only. A label above the phone names each screen by its mock id (A4 Connect Google, A5, A4b, A4c, A2).
+
+1. *Sketch:* the phone outline and construction guides draw, then the Connect Google step appears in pencil.
+2. *States:* its other states wipe in one at a time on the same phone, in pencil: setting up, connection failed, reconnect (greeting "Prashant").
+3. *Ink:* the step wipes from pencil to Swa's colours, top to bottom like the theme switch.
+4. *Decide:* the 48 px button dimension, then three pins in a gutter right of the phone with leader lines, each with its note below: a skip on every step and at most three before Google; no server; access only to the file it creates.
+5. *Revise:* the Income step wipes in; the custom keypad is circled by hand (a smooth, slightly tilted marker oval that overshoots its start and runs alongside it as a tail, instead of closing), which becomes the phone's own number keyboard, labelled "Revision B" and noted "Revision B, after testing on a phone" (Swa decision 38). Swa hasn't launched, so it never says "after launch".
+
+Screens replace each other with wipes, never crossfades, so two screens' text never shows at once. From 1180 px the figure is pinned in the right column and each principle is at least 60% of the screen tall, giving the story room while it's pinned; below that the figure sits under the heading and plays as it crosses the screen. Pure CSS scroll-driven animation (`hiw-*` classes in globals.css, windows in story units 0 to 100). Without support, or with reduced motion: the inked Connect step with its dimension, pins and notes. The notes are real text; the drawing is described once for screen readers. No pencil cursor. Journey, directly below, stays in the reading column.
+
 **Between sections** nothing animates. Sections blend because the paper, the grid and the datum line run continuously through them.
 
 ### Specimen autoplay
@@ -452,9 +462,9 @@ The site models what it claims. Every state in `content.md` section 8 has a desi
 
 ---
 
-### For consideration: hatched skeletons
+### Hatched skeletons (decision 37)
 
-Not decided. Loading skeletons could fill with fine diagonal hatching in `construction` instead of plain blocks. In technical drawing, hatching marks what is yet to be built, so a loading state would read as "being drawn". It's decorative, so it must not lower text contrast, and it stays still with reduced motion. To be tried on the first specimen skeleton and then accepted or dropped (and logged in `decisions.md` either way).
+Skeletons fill with fine diagonal hatching in `construction` instead of plain blocks. In technical drawing, hatching marks what is yet to be built, so a skeleton reads as "being drawn". It's decorative, so it never sits behind text and never lowers contrast, and it stays still with reduced motion.
 
 ---
 
@@ -498,7 +508,7 @@ Implemented in `src/app/globals.css` (step 2.2).
 - **Theme choice:** an inline script in `<head>` applies a saved `light` or `dark` from `localStorage` before first paint; any other value is ignored. `<html>` carries `suppressHydrationWarning` for this one attribute.
 - **Text styles** are utilities with a `type-` prefix, so they never collide with Tailwind's `text-*`: `type-display`, `type-heading-1` to `type-heading-3`, `type-title`, `type-body-lg`, `type-body`, `type-annotation`, `type-label`, `type-micro`. Sizes switch at `lg` (1024 px). Colour is never part of a text style.
 - **Spacing** uses Tailwind's 4 px steps, limited to the scale in section 4: `0.5, 1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24` (2 to 96 px). Other steps are a review failure.
-- **Widths:** `max-w-text` (680), `max-w-plate` (1040), `max-w-page` (1200), `w-margin` (240).
+- **Widths:** `max-w-text` (680), `max-w-page` (1200); plates take the full content width, `w-margin` (240).
 - **Breakpoints:** Tailwind defaults up to `lg`, then `xl` = 1180 px (margin callouts) and `2xl` = 1440 px.
 - **Easing:** `ease-out`, `ease-in-out` and `ease-sheet` hold the curves from section 6. `ease-in` is removed.
 - **Durations** are CSS variables used as `duration-(--duration-fast)`: `press`, `fast`, `base`, `slow`, `narrative`, `theme-roll`. `--pencil-speed` holds the drawing speed.

@@ -48,9 +48,8 @@
   --breakpoint-xl: 73.75rem;
   --breakpoint-2xl: 90rem;
 
-  /* Layout widths, used as max-w-text, max-w-plate, max-w-page, w-margin */
+  /* Layout widths, used as max-w-text, max-w-page, w-margin */
   --container-text: 42.5rem;
-  --container-plate: 65rem;
   --container-page: 75rem;
   --container-margin: 15rem;
 
@@ -431,6 +430,149 @@
 :root[data-hero] .hero-pin {
   opacity: 0;
   scale: 0.95;
+}
+
+/*
+  How I work figure (DESIGN.md, motion 7). Scroll drives a story from 0 to 100;
+  each element gets its window as --a/--b (and --c/--d, --e/--f, --g/--h for
+  later windows). Without scroll-driven animation, or with reduced motion, the
+  figure is still: the inked Connect step with its notes. .hiw-only marks parts
+  that exist only in the animated story.
+*/
+.hiw-only {
+  opacity: 0;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hiw-section {
+      timeline-scope: --hiw;
+      /* Below 1180px the figure itself is the subject, as it crosses the screen */
+      --hiw-start: 28%;
+      --hiw-k: 0.44%;
+    }
+    .hiw-figure-subject {
+      view-timeline: --hiw block;
+    }
+    @media (width >= 73.75rem) {
+      /* From 1180px the pinned figure follows the principles beside it: the
+         story starts as the list nears the top and ends as the figure unpins */
+      .hiw-section {
+        --hiw-start: 23%;
+        --hiw-k: 0.44%;
+      }
+      .hiw-figure-subject {
+        view-timeline: none;
+      }
+      .hiw-text-subject {
+        view-timeline: --hiw block;
+      }
+    }
+
+    /* Each animated element's windows, from its own --a to --d */
+    :is(
+      .hiw-in,
+      .hiw-out,
+      .hiw-draw,
+      .hiw-wipe,
+      .hiw-inout,
+      .hiw-wipe-cut,
+      .hiw-wipe-unwipe,
+      .hiw-twice
+    ) {
+      --r1: cover calc(var(--hiw-start) + var(--a) * var(--hiw-k)) cover
+        calc(var(--hiw-start) + var(--b) * var(--hiw-k));
+      --r2: cover calc(var(--hiw-start) + var(--c) * var(--hiw-k)) cover
+        calc(var(--hiw-start) + var(--d) * var(--hiw-k));
+      --r3: cover calc(var(--hiw-start) + var(--e) * var(--hiw-k)) cover
+        calc(var(--hiw-start) + var(--f) * var(--hiw-k));
+      --r4: cover calc(var(--hiw-start) + var(--g) * var(--hiw-k)) cover
+        calc(var(--hiw-start) + var(--h) * var(--hiw-k));
+      animation-timeline: --hiw;
+      animation-timing-function: linear;
+      animation-range: var(--r1);
+      animation-fill-mode: both;
+    }
+    .hiw-in {
+      animation-name: hiw-in;
+    }
+    .hiw-out {
+      animation-name: hiw-out;
+      animation-fill-mode: forwards;
+    }
+    .hiw-draw {
+      stroke-dasharray: 1;
+      animation-name: hiw-draw;
+    }
+    /* Screens replace each other top to bottom, like the theme switch. The
+       clip hides them until their turn, so they needn't start transparent. */
+    .hiw-only:is(.hiw-wipe, .hiw-wipe-cut, .hiw-wipe-unwipe) {
+      opacity: 1;
+    }
+    .hiw-wipe {
+      animation-name: hiw-wipe;
+    }
+    .hiw-inout,
+    .hiw-wipe-cut,
+    .hiw-wipe-unwipe {
+      animation-range: var(--r1), var(--r2);
+      animation-fill-mode: both, forwards;
+    }
+    .hiw-inout {
+      animation-name: hiw-in, hiw-out;
+    }
+    .hiw-wipe-cut {
+      animation-name: hiw-wipe, hiw-out;
+    }
+    .hiw-wipe-unwipe {
+      animation-name: hiw-wipe, hiw-unwipe;
+    }
+    .hiw-twice {
+      animation-name: hiw-in, hiw-out, hiw-in, hiw-out;
+      animation-range: var(--r1), var(--r2), var(--r3), var(--r4);
+      animation-fill-mode: both, forwards, forwards, forwards;
+    }
+  }
+}
+@keyframes hiw-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hiw-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes hiw-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes hiw-unwipe {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes hiw-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* Theme switch: component transitions are off for the swap; the new theme

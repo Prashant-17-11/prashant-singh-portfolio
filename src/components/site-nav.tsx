@@ -6,27 +6,43 @@ import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SECTIONS, type SectionId } from "@/content/site";
 
-/* The section crossing the middle of the viewport is the current one. Pages
-   without these sections simply have none. */
+/* The current section is the last one whose top has passed 40% of the
+   viewport; at the very bottom of the page it's the last section, which may be
+   too short to ever reach that line. Sections are looked up on every check, so
+   a replaced element is never missed. Pages without these sections have none. */
+function findCurrentSection(): SectionId | null {
+  const atBottom =
+    window.innerHeight + window.scrollY >=
+    document.documentElement.scrollHeight - 2;
+  let current: SectionId | null = null;
+
+  for (const { id } of SECTIONS) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    if (atBottom || el.getBoundingClientRect().top <= window.innerHeight * 0.4)
+      current = id;
+  }
+  return current;
+}
+
 function useCurrentSection() {
   const [current, setCurrent] = useState<SectionId | null>(null);
 
   useEffect(() => {
-    const targets = SECTIONS.map(({ id }) =>
-      document.getElementById(id),
-    ).filter((el): el is HTMLElement => el !== null);
-    if (targets.length === 0) return;
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setCurrent(findCurrentSection()));
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setCurrent(entry.target.id as SectionId);
-        }
-      },
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   return current;
