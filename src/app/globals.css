@@ -79,13 +79,16 @@
   /* Drawing speed, in px per ms: durations come from stroke length */
   --pencil-speed: 0.4;
 
-  /* Left page gutter: keeps content clear of the datum line */
+  /* Left page gutter: keeps content clear of the datum line, which sits
+     --datum-x from the frame's edge (the journey line is drawn on it) */
   --page-gutter: 2rem;
+  --datum-x: 0.75rem;
 }
 
 @media (width >= 48rem) {
   :root {
     --page-gutter: 3rem;
+    --datum-x: 1.25rem;
   }
 }
 
@@ -572,6 +575,86 @@
   }
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+/*
+  Journey line (DESIGN.md motion 5; decision 39). Each part carries its own y
+  range down the list (--y0, --y1, set from measurements) and draws as that
+  range passes 60% of the viewport height: 40svh after the list's top enters
+  from the bottom. Still by default: the finished line, filled nodes, no pencil.
+*/
+.jl-node {
+  fill: var(--color-pencil);
+}
+.jl-pencil {
+  display: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .journey-track {
+      view-timeline: --journey block;
+    }
+    :is(.jl-draw, .jl-in, .jl-node, .jl-pencil) {
+      animation-timeline: --journey;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-range: cover calc(40svh + var(--y0)) cover
+        calc(40svh + var(--y1));
+    }
+    .jl-draw {
+      stroke-dasharray: 1;
+      animation-name: hiw-draw;
+    }
+    .jl-in {
+      animation-name: hiw-in;
+    }
+    .jl-node {
+      animation-name: jl-fill;
+    }
+    /* Skills fall into the stack one at a time as their chapter passes.
+       The ranges come from measured chapter positions, so blocks wait (hidden)
+       until the journey line has measured them. */
+    .journey-track:not([data-measured]) .js-brick {
+      opacity: 0;
+    }
+    .journey-track[data-measured] .js-brick {
+      animation: jl-fall linear both;
+      animation-timeline: --journey;
+      animation-range: cover calc(40svh + var(--from)) cover
+        calc(40svh + var(--to));
+    }
+    /* The pencil rides the head of the main lane, from the top to Swa */
+    .jl-pencil {
+      display: block;
+      animation-name: jl-pencil;
+      animation-range: cover 40svh cover calc(40svh + var(--end));
+    }
+  }
+}
+@keyframes jl-fill {
+  from {
+    fill: var(--color-paper);
+  }
+  to {
+    fill: var(--color-pencil);
+  }
+}
+@keyframes jl-fall {
+  from {
+    translate: 0 calc(-1 * var(--fall));
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes jl-pencil {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 var(--end);
   }
 }
 

@@ -315,7 +315,7 @@ The plate's caption and label are real text from the start; only the drawing ani
 
 **4. Tagline reveal.** Words move from 30% to full `ink` one at a time as they cross a line at 60% of the viewport height. Every word is present in the page and readable by screen readers from the start.
 
-**5. Journey line (journey section only).** The drawn length follows scroll progress, with the pencil at its head. Chapter nodes fill with `pencil` as the line reaches them. It uses CSS scroll-driven animation where supported, and an IntersectionObserver plus animation-frame fallback elsewhere. The path is built from the chapters' measured positions and rebuilt on resize. On mobile it's a rail on the left edge.
+**5. Journey line (journey section only; decision 39).** The main lane sits exactly on the datum line, so the line you've followed down the page is the one that starts drawing; branches step right into the space beside the text. The drawn length follows scroll: a segment draws as it passes 60% of the viewport height, with the pencil at the head of the main lane. Chapter nodes fill with `pencil` as the line reaches them; branch names are written once, along the line where each branch starts. The path is built from the chapters' measured positions and rebuilt on resize. Pure CSS scroll-driven animation; without it, or with reduced motion, the finished line is shown still (no JavaScript fallback). On mobile the lanes sit closer together.
 
 **6. Theme switch.** The new theme rolls down the page from top to bottom like a print coming out of the printer (`theme-roll`, using the View Transitions API). Component transitions are turned off during the swap, so nothing animates its colour on its own. Browsers without View Transitions, and reduced motion, switch instantly.
 
@@ -427,7 +427,7 @@ Fewer and gentler, not nothing:
 
 ### 7.6 Journey
 
-Chapters sit in the text column, and the branch line runs in a 64 px gutter to their left. Each chapter has its date and title in `heading-3`, then copy in `body`.
+Chapters sit in the text column, indented just enough to clear the branch lane; the main lane is the datum line in the page margin (decision 39). Each chapter has its date and title in `heading-3`, copy in `body` that says what changed, what it taught and what it led to, then a lesson in `annotation` and `pencil` ("Learned: …") and the skills picked up in `annotation`, `ink-muted` ("Picked up: …"). From 1180 px the **skills stack** (decision 40) is pinned in the right column: a well, open at the top and outlined in `ink`, into which each chapter's skills fall as four-square falling-block pieces (straight, square, T, L, J, S and Z, each its own strength of pencil tint, outlined once in `pencil`, the label on the piece's widest row). Each piece takes the shape and place that leaves the fewest gaps. Pinned near the middle of the screen. One block falls at a time: each chapter's stretch of scroll is shared out between its skills, and a block lands before the next starts. Scroll-driven in CSS on the journey's timeline; blocks wait, hidden, until the chapters are measured; still and complete without it or with reduced motion. Hidden from assistive tech, since every skill is in the chapter text.
 
 ### 7.7 Theme toggle
 

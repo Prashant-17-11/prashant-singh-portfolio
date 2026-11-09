@@ -38,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {/* Datum line: the drawing's reference line down the left margin */}
           <span
             aria-hidden="true"
-            className="absolute inset-y-0 left-3 w-px bg-ink-faint/50 md:left-5"
+            className="absolute inset-y-0 left-(--datum-x) w-px bg-ink-faint/50"
           />
           <main id="main" tabIndex={-1} className="focus:outline-none">
             {children}

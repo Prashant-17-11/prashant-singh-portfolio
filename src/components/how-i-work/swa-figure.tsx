@@ -241,7 +241,18 @@ function Lines({
   ));
 }
 
-function Tile({ t, icon }: { t: Tone; icon: string }) {
+/* The 48px icon tile. `icon` is drawn in the tile's own units, or, with
+   `tabler`, as a 24-unit Tabler icon (the set Swa's mockups use) centred at
+   26px. */
+function Tile({
+  t,
+  icon,
+  tabler = false,
+}: {
+  t: Tone;
+  icon: string;
+  tabler?: boolean;
+}) {
   return (
     <>
       <rect
@@ -254,9 +265,10 @@ function Tile({ t, icon }: { t: Tone; icon: string }) {
       />
       <path
         d={icon}
+        transform={tabler ? "translate(31 99) scale(1.0833)" : undefined}
         fill="none"
         style={{ stroke: color(t, SWA.teal) }}
-        strokeWidth={2}
+        strokeWidth={tabler ? 1.75 : 2}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -265,7 +277,9 @@ function Tile({ t, icon }: { t: Tone; icon: string }) {
 }
 
 const SHIELD = "M44 100l10 4v8c0 7-5 11-10 13-5-2-10-6-10-13v-8z";
-const PLUG = "M37 119l14-14m-9 3 6-6 5 5-6 6m-9-3-5 5 5 5 5-5";
+/* Tabler plug-connected (MIT), as on Swa's Reconnect mock */
+const PLUG =
+  "M7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1 -5 -5l1.5 -1.5zM17 12l-5 -5l1.5 -1.5a3.536 3.536 0 1 1 5 5l-1.5 1.5zM3 21l2.5 -2.5M18.5 5.5l2.5 -2.5M10 11l-2 2M13 14l-2 2";
 
 /* The pitch shared by Connect and Connection failed */
 function DrivePitch({ t }: { t: Tone }) {
@@ -422,7 +436,7 @@ function Reconnect({ t }: { t: Tone }) {
   return (
     <>
       <StatusBar t={t} />
-      <Tile t={t} icon={PLUG} />
+      <Tile t={t} icon={PLUG} tabler />
       <Lines
         t={t}
         size={19}

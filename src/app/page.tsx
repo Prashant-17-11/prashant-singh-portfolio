@@ -1,14 +1,11 @@
 import { Hero } from "@/components/hero/hero";
 import { HowIWork } from "@/components/how-i-work/how-i-work";
+import { Journey } from "@/components/journey/journey";
 import { SelectedWork } from "@/components/work/selected-work";
 import { TextLink } from "@/components/text-link";
-import { CONTACT, SECTIONS } from "@/content/site";
+import { CONTACT } from "@/content/site";
 
-/* Sections still being built say so; every section the nav links to exists,
-   so no link is dead. */
 export default function Home() {
-  const drafting = SECTIONS.filter(({ id }) => id === "journey");
-
   return (
     <>
       <Hero />
@@ -17,19 +14,7 @@ export default function Home() {
 
       <HowIWork />
 
-      {drafting.map(({ id, label }) => (
-        <section
-          key={id}
-          id={id}
-          aria-labelledby={`${id}-heading`}
-          className="py-12"
-        >
-          <h2 id={`${id}-heading`} className="type-heading-2">
-            {label}
-          </h2>
-          <p className="mt-4 type-body text-ink-muted">Being drafted.</p>
-        </section>
-      ))}
+      <Journey />
 
       <section id="contact" aria-labelledby="contact-heading" className="py-12">
         <h2 id="contact-heading" className="type-heading-2">

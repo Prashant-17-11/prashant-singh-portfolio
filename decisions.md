@@ -239,3 +239,16 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Subject:** Swa, not company work: it's Prashant's own product, so its real mocks, copy and decision records can be shown. A first try with a Phoenix Force card was dropped at review.
 - **Rejected:** A time-based loop while the section is visible (it plays whether or not anyone is reading it); a states toggle with buttons (shows only the first principle).
 - **Knock-on:** Journey stays in the reading column.
+
+### 39. The journey line grows out of the datum line; still line as the fallback
+
+- **Decision:** The journey's main lane is drawn exactly on the datum line, and branches step right into the space beside the text, instead of a separate 64 px gutter. Each branch is labelled once, where it starts. Browsers without scroll-driven animation get the finished line, still, as reduced motion does.
+- **Why:** The line the visitor has followed down the page is the one that starts drawing, which is what "the datum becomes the branch line" meant. A still fallback matches the How I work figure, keeps one behaviour rule across the site, and saves a JavaScript scroll handler. Labels once keep the narrow lanes clean.
+- **Supersedes:** The IntersectionObserver fallback and the 64 px gutter in the original DESIGN.md.
+
+### 40. The journey tells a story, and the skills stack up beside it
+
+- **Decision:** Ten chapters (2021 is split into puzzles, then web development), each saying what changed, what it taught and what it led to, in Prashant's own account. Each ends with a one-line lesson and the skills picked up. From 1180 px, those skills fall as four-square falling-block pieces into a pinned "stack" beside the chapters, one piece at a time.
+- **Why:** The first version read as a list of achievements. The thread now is moving steadily towards the person using the software. The stack makes "my tech stack" literal and builds as the story does.
+- **How:** An original falling-block figure in the drafting style (no game's look or name). Each block's resting place is computed once, dropping where it lands lowest; scroll only animates the fall, on the journey's timeline, one block at a time (each chapter's scroll shared between its skills). Hidden from assistive tech: every skill is in the chapter text.
+- **Facts kept straight:** the 2025 rewrite was attempted as Associate SDE and dropped; the Vite migration landed in 2026. LinkedIn's migration line isn't used.
