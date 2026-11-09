@@ -1,3 +1,4 @@
+import { ContactArc } from "@/components/contact/contact-arc";
 import { Hero } from "@/components/hero/hero";
 import { HowIWork } from "@/components/how-i-work/how-i-work";
 import { Journey } from "@/components/journey/journey";
@@ -16,23 +17,32 @@ export default function Home() {
 
       <Journey />
 
-      <section id="contact" aria-labelledby="contact-heading" className="py-12">
-        <h2 id="contact-heading" className="type-heading-2">
-          Contact
-        </h2>
-        <p className="mt-4 max-w-text type-body">
-          Email is the best way to reach me:{" "}
-          <TextLink href={`mailto:${CONTACT.email}`}>{CONTACT.email}</TextLink>.
-          You can also{" "}
-          <TextLink href={CONTACT.linkedin} external>
-            connect with me on LinkedIn
-          </TextLink>{" "}
-          or{" "}
-          <TextLink href={CONTACT.resume} external>
-            see my résumé
-          </TextLink>
-          .
-        </p>
+      <section
+        id="contact"
+        aria-labelledby="contact-heading"
+        className="grid items-center gap-x-16 gap-y-10 py-12 xl:grid-cols-[minmax(0,var(--container-text))_minmax(0,1fr)]"
+      >
+        <div>
+          <h2 id="contact-heading" className="type-heading-2">
+            Contact
+          </h2>
+          <p className="mt-4 max-w-text type-body">
+            Email is the best way to reach me:{" "}
+            <TextLink href={`mailto:${CONTACT.email}`}>
+              {CONTACT.email}
+            </TextLink>
+            . You can also{" "}
+            <TextLink href={CONTACT.linkedin} external>
+              connect with me on LinkedIn
+            </TextLink>{" "}
+            or{" "}
+            <TextLink href={CONTACT.resume} external>
+              see my résumé
+            </TextLink>
+            .
+          </p>
+        </div>
+        <ContactArc />
       </section>
     </>
   );

@@ -252,3 +252,9 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Why:** The first version read as a list of achievements. The thread now is moving steadily towards the person using the software. The stack makes "my tech stack" literal and builds as the story does.
 - **How:** An original falling-block figure in the drafting style (no game's look or name). Each block's resting place is computed once, dropping where it lands lowest; scroll only animates the fall, on the journey's timeline, one block at a time (each chapter's scroll shared between its skills). Hidden from assistive tech: every skill is in the chapter text.
 - **Facts kept straight:** the 2025 rewrite was attempted as Associate SDE and dropped; the Vite migration landed in 2026. LinkedIn's migration line isn't used.
+
+### 41. Contact gets a drafted arc of three link stamps
+
+- **Decision:** Email, LinkedIn and résumé as three stamps on a drafted semi-arc beside the contact text, drafted in once, in about 1.8 s, when most of the arc is on screen (construction, then each circle traced and inked, then its line icon drawn). Time-based, not scroll-linked: the section is short and last on the page, so a scroll-linked drawing started too early and finished before it was fully visible. They float gently, grow a little on hover or focus, and open their links.
+- **Why:** Fills the empty space with the actions a recruiter came for, in the page's construction-drawing language, and gives touch users three large targets.
+- **Rejected:** Gmail's logo (it's Google's mark, and the address works in any mail app).

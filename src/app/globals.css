@@ -658,6 +658,48 @@
   }
 }
 
+/* Contact arc (decision 41): drafted once, in time, when most of it is on
+   screen (contact-arc.tsx sets data-draft). Story units 0–100 at 18 ms each,
+   about 1.8 s in all. Without data-draft it's finished. */
+.contact-arc[data-draft="waiting"] .ca-in {
+  opacity: 0;
+}
+.contact-arc[data-draft] .ca-draw {
+  stroke-dasharray: 1;
+}
+.contact-arc[data-draft="waiting"] .ca-draw {
+  stroke-dashoffset: 1;
+}
+.contact-arc[data-draft="play"] :is(.ca-in, .ca-draw) {
+  animation-duration: calc((var(--b) - var(--a)) * 18ms);
+  animation-delay: calc(var(--a) * 18ms);
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+}
+.contact-arc[data-draft="play"] .ca-in {
+  animation-name: hiw-in;
+}
+.contact-arc[data-draft="play"] .ca-draw {
+  animation-name: hiw-draw;
+}
+
+/* Contact stamps float a few pixels, out of step with each other; still with
+   reduced motion. The float is on the link, the hover growth on its circle. */
+@media (prefers-reduced-motion: no-preference) {
+  .contact-stamp {
+    animation: stamp-float 3.2s var(--ease-in-out) infinite alternate;
+    animation-delay: calc(var(--i, 0) * -1.1s);
+  }
+}
+@keyframes stamp-float {
+  from {
+    translate: -50% -50%;
+  }
+  to {
+    translate: -50% calc(-50% - 5px);
+  }
+}
+
 /* Theme switch: component transitions are off for the swap; the new theme
    rolls down the page like a print (View Transitions, see lib/theme.ts). */
 .theme-switching * {
