@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <SkipLink />
         <GridPaper />
         <SiteNav />
