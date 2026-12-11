@@ -256,6 +256,16 @@
     @apply inline-flex min-h-11 items-center gap-2 rounded-lg border border-ink bg-ink px-4 py-3 type-label text-paper transition-[background-color,scale] duration-(--duration-press) ease-out hover:bg-ink/88 active:scale-97;
   }
 
+  /* Secondary (DESIGN.md 7.5): a 1px ink outline. Disabled never scales. */
+  .button-secondary {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-lg border border-ink px-4 py-2 type-label text-ink transition-[background-color,scale] duration-(--duration-press) ease-out hover:bg-pencil-soft active:scale-97 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent aria-disabled:active:scale-100;
+  }
+
+  /* One option of a segmented control; the pressed one is filled */
+  .segment {
+    @apply min-h-10 rounded-md px-3 type-label text-ink-muted transition-[background-color,color,scale] duration-(--duration-fast) ease-out hover:text-ink active:scale-97 aria-pressed:bg-ink aria-pressed:text-paper;
+  }
+
   .icon-button {
     @apply grid size-11 place-items-center rounded-lg text-ink transition-[background-color,scale] duration-(--duration-press) ease-out hover:bg-pencil-soft active:scale-97;
   }
@@ -697,6 +707,45 @@
   }
   to {
     translate: -50% calc(-50% - 5px);
+  }
+}
+
+/*
+  Specimens (DESIGN.md 7.3, motion 2). Controls that need JavaScript are hidden
+  without it (the head script sets data-js). A plate waiting to ink hides its
+  device behind the construction outline; use-specimen.ts draws and wipes it in.
+*/
+:root:not([data-js]) .needs-js {
+  display: none;
+}
+.plate[data-ink="waiting"] .ink-target {
+  clip-path: inset(0 100% 0 0);
+}
+.ink-overlay rect {
+  fill: none;
+  stroke: var(--color-construction);
+  stroke-width: 1.25;
+}
+
+/* Pins sit on the part a note is about, shown while the thinking is open.
+   Hovering a note rings its part in pencil-soft. */
+.spec-pin {
+  @apply pointer-events-none absolute -top-2 -right-2 z-10 opacity-0 transition-opacity duration-(--duration-base) ease-out;
+}
+.plate:has(.thinking[open]) .spec-pin {
+  opacity: 1;
+}
+[data-target] {
+  transition: outline-color var(--duration-fast) var(--ease-out);
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .plate:has(.note[data-n="1"]:hover) [data-target="1"],
+  .plate:has(.note[data-n="2"]:hover) [data-target="2"],
+  .plate:has(.note[data-n="3"]:hover) [data-target="3"],
+  .plate:has(.note[data-n="4"]:hover) [data-target="4"] {
+    outline-color: var(--color-pencil-soft);
   }
 }
 

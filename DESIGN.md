@@ -305,7 +305,7 @@ Callout ② sits in the text flow right after the email address (not positioned 
 Before the sequence starts, the button is hidden by a `data-hero` attribute set in the document head (an attribute, because React manages `<html>`'s class and could reset it), so it never flashes in finished form first. The button works at any moment; clicking it finishes the drawing instantly.
 
 **2. Draft, then ink (every specimen plate, about 2.5 s, once per page load).**
-1. When a plate first comes 30% into view, the pencil draws the frame of the product UI (1.2 s). Its inner blocks outline themselves just behind it (700 ms each, 160 ms apart).
+1. When a plate first comes 30% into view, the pencil draws the frame of the product UI (1.2 s, a set duration rather than pencil speed, so a tall phone doesn't take 4 s). Its inner blocks outline themselves just behind it (700 ms each, 160 ms apart).
 2. The real UI is inked in by a left-to-right wipe, the pencil riding its bottom edge (1 s).
 3. The construction lines fade (600 ms).
 
@@ -400,12 +400,14 @@ Fewer and gentler, not nothing:
   - Frames are drawn in the drafting style, not photo-real mockups.
 - The Swa plate carries the beta line under its controls until launch: "Want to try Swa before it launches? Email me." The same line appears in the Swa case study.
 - **Layout:** the device sits beside the text on wide screens (a phone in a 280 px column, a browser in about 60% of the plate) and above it on phones. Browser plates were first drawn full width, which made them about 560 px tall and let two placeholder screens dominate the section.
-- **Resizable browser specimens** (decision 36): a drag handle on the browser frame's right edge narrows or widens it between a minimum and maximum width, and the mock inside switches between desktop, tablet and mobile layouts (container queries on the frame, not the window). The handle is also a keyboard slider, Desktop, Tablet and Mobile buttons sit beside it, and a hint ("Drag the edge to resize") shows until first use. On phones, only the buttons. Phone specimens don't resize.
+- **Browser plates, once built:** the window spans the plate; under it, the controls sit beside the panel they work with (e.g. "Admin portal: edit access"), then the plate text beside "Show the thinking". The window is 384 px tall and scrolls inside, so resizing never moves the page.
+- **Resizable browser specimens** (decision 36, widths in decision 44): a drag handle on the browser frame's right edge narrows or widens it between a minimum and maximum width, and the mock inside switches between desktop, tablet and mobile layouts (container queries on the frame, not the window). The handle is also a keyboard slider, Desktop, Tablet and Mobile buttons sit beside it, and a hint ("Drag the edge to resize") shows until first use. On phones, only the buttons. Phone specimens don't resize.
 - **Until a specimen is built,** its plate shows a static placeholder shaped like the future specimen, labelled "Specimen being drafted", and says "Case study coming soon" instead of linking. The section intro says each project *will get* a specimen until they exist.
 - Each plate is an `article`; the device and its caption are a `figure` with a `figcaption`.
 - The frame label is always visible.
 - Controls are real buttons, at least 44 px, with visible focus.
-- "Show the thinking" is a toggle (`aria-expanded`, `aria-controls`).
+- "Show the thinking" is a native `<details>`: it says whether it's open to screen readers and works without JavaScript. While open, numbered pins show on the parts the first notes are about, and hovering a note rings its part in `pencil-soft`. Leader lines from pin to note are not built yet.
+- Controls sit beside the device on wide screens and under it on phones: the specimen's own switch (e.g. "First version / Now"), Play or Pause, and Reset; then a narration line saying what just happened (the polite live region) and, where it helps, a panel of what the server received.
 - A polite live region announces what changed ("2 visits waiting to sync"). Autoplay never moves focus.
 
 ### 7.4 Case study pages
@@ -449,9 +451,9 @@ The site models what it claims. Every state in `content.md` section 8 has a desi
 | State | Design |
 |---|---|
 | 404, unknown case study | A sheet in the site layout with a title block reading "Sheet not found". `heading-1`: "This page doesn't exist." A list of the four case studies and a link home. |
-| Specimen loading | Before JavaScript arrives, the plate shows its construction lines as a static skeleton matching the real layout. They pulse in opacity from 0.6 to 1 over 1.2 s, or stay still with reduced motion. |
-| Specimen crashed | Contained to that plate: "This demo stopped working." in `title`, plus a Reload demo button. The caption and "Show the thinking" still work, because they're static. |
-| No JavaScript | Every word is present. Each plate shows a still image of its final state: "This demo needs JavaScript. Here's how it ends." |
+| Specimen loading | The server renders each specimen at the last moment of its script, so before JavaScript arrives the plate already shows real content, no skeleton (decision 42). Inside a specimen, every change of state shows a hatched skeleton of its screen first. |
+| Specimen crashed | Contained to that plate (`catchError` from `next/error`): "This demo stopped working." in `title`, plus a Reload demo button. The caption, the plate text and "Show the thinking" stay. |
+| No JavaScript | Every word is present. Each plate shows its final state as real HTML, not an image, with "This demo needs JavaScript. Here's how it ends." Controls that need JavaScript are hidden (`data-js` on `<html>`); "Show the thinking" is a native `<details>`, so it still opens. |
 | Fonts loading | A size-matched fallback, so no layout shift. |
 | Email button: hover | Fill lightens 8%, at `fast` |
 | Email button: pressed | `scale(0.97)` at `press` |

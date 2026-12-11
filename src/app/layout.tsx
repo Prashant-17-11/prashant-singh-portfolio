@@ -13,10 +13,11 @@ const schibsted = Schibsted_Grotesk({
   variable: "--font-schibsted",
 });
 
-/* Runs before first paint. Applies a saved theme (without one, CSS follows the
-   system), and marks the hero to be drafted unless motion is reduced, so the
-   email button never shows finished for a moment first. */
-const headScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.hero="draft"})()`;
+/* Runs before first paint. Marks that JavaScript runs (data-js: controls that
+   need it are hidden without it), applies a saved theme (without one, CSS
+   follows the system), and marks the hero to be drafted unless motion is
+   reduced, so the email button never shows finished for a moment first. */
+const headScript = `(function(){var d=document.documentElement;d.dataset.js="";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.hero="draft"})()`;
 
 export const metadata: Metadata = {
   title: "Prashant Singh, Product-minded Frontend Engineer",

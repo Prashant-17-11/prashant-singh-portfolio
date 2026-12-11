@@ -64,11 +64,14 @@ export function wait(ms: number, job: Job) {
   });
 }
 
-/* Draws several strokes as one run at the pencil's speed, the pencil on the tip. */
+/* Draws several strokes as one run at the pencil's speed, the pencil on the
+   tip. A duration replaces the speed where DESIGN.md sets one (plate frames
+   draw in 1.2 s whatever their size). */
 export function traceChain(
   paths: SVGGeometryElement[],
   job: Job,
   pencil?: HTMLElement | SVGElement,
+  ms?: number,
 ) {
   const lengths = paths.map((path) => {
     const length = path.getTotalLength();
@@ -81,7 +84,7 @@ export function traceChain(
   if (pencil) pencil.style.opacity = "1";
 
   return run(
-    total / pencilSpeed(),
+    ms ?? total / pencilSpeed(),
     (eased) => {
       let remaining = total * eased;
       paths.forEach((path, i) => {

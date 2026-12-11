@@ -258,3 +258,25 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Decision:** Email, LinkedIn and résumé as three stamps on a drafted semi-arc beside the contact text, drafted in once, in about 1.8 s, when most of the arc is on screen (construction, then each circle traced and inked, then its line icon drawn). Time-based, not scroll-linked: the section is short and last on the page, so a scroll-linked drawing started too early and finished before it was fully visible. They float gently, grow a little on hover or focus, and open their links.
 - **Why:** Fills the empty space with the actions a recruiter came for, in the page's construction-drawing language, and gives touch users three large targets.
 - **Rejected:** Gmail's logo (it's Google's mark, and the address works in any mail app).
+
+## Phase 3: Specimens (12 Nov 2026)
+
+### 42. Specimens render their last moment on the server
+
+- **Decision:** Each specimen is a pure function of its script clock, and the server renders the last moment. That HTML is what shows without JavaScript and while it loads; with JavaScript, a plate off screen at load inks in, then plays from the start. Without JavaScript the controls are hidden and a line says "This demo needs JavaScript. Here's how it ends."
+- **Why:** Prashant's call: static HTML of the final state instead of a still image. It's real text (readable, searchable, announced), it can't fall out of step with the demo, and it removes the need for a loading skeleton before JavaScript arrives.
+- **Supersedes:** The still image for no JavaScript and the pulsing skeleton for loading in DESIGN.md section 8. Skeletons stay for state changes inside a specimen (decision 30).
+- **Also:** Specimens are mocked UI and may improve on the real product, but carry no overstated content: figures they show come from the example in the demo and are labelled illustrative. All four specimens are built before the case study pages.
+
+### 43. Specimen A shows the server beside the phone
+
+- **Decision:** "A day on the road" pairs the rep's phone with a "Received by the server" panel, and splits the route into twelve 15 minute chunks that colour both the map trail and a strip on the phone. The first version draws the same strip joined into one block held on the phone.
+- **Why:** The two failures it shows (a duplicate visit, a lost route) only appear on the server's side. The joined strip shows the first version's single end-of-day upload without extra explanation.
+- **Honesty:** The sync strip on the phone is listed under "How I'd take it further", on the reading that reps don't see sync status in the real app (to be confirmed by Prashant).
+
+### 44. Specimen B, and the resize widths
+
+- **Decision:** "One screen, three people" shows the dealership portal's policies and payouts screen in a resizable window, with a "2023 / Today" switch, a "View as" switch for Owner, Accountant and Executive, and an "Admin portal: edit access" panel beside the controls. The script is a list of events, so any moment is a pure function of the clock; once the visitor uses a control, their actions replace the script.
+- **Resize widths:** 360 px minimum, the plate's width as the maximum. Mobile below 560 px, tablet 560 to 859, desktop from 860. Presets: Mobile 375, Tablet 720, Desktop 1024 or the full plate. Where the plate is narrower than the chosen width, the window is drawn at that width and scaled down, with no drag handle; a plate as narrow as a phone starts on the mobile layout.
+- **Why:** At full plate width the window filled a 900 px screen and pushed the admin panel, where step 5 happens, below the fold. A shorter window with the controls directly under it keeps the cause and the effect on screen together.
+- **Invented data:** people (Anita, Ravi, Kiran), dealer (Ridge Motors), insurers (Insurer A and B) and amounts are made up. The payout is ₹42,800, so the accountant's "under ₹50,000" permission turns the button on.
