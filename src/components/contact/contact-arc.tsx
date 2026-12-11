@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { CONTACT } from "@/content/site";
 import { prefersReducedMotion } from "@/lib/draw";
 
-/* Three ways to get in touch, set out on a drafted arc beside the contact
+/* Four ways to get in touch, set out on a drafted arc beside the contact
    text (decision 41). As the arc scrolls into view it is drafted like the
    rest of the page: construction lines first, then each stamp's circle traced
    in pencil and inked, then its icon drawn stroke by stroke. It plays once,
@@ -12,7 +12,8 @@ import { prefersReducedMotion } from "@/lib/draw";
    of the page), when most of the arc is on screen. Timings are story units
    0–100 (.ca-* in globals.css). Finished as rendered: no JavaScript, reduced
    motion, or already on screen when the page loads. The stamps are real links: they float gently,
-   grow a little on hover or focus, and open email, LinkedIn or the résumé.
+   grow a little on hover or focus, and open email, LinkedIn, GitHub or the
+   résumé.
    The drawing is hidden from assistive tech; the links aren't. */
 
 const VIEW = { w: 360, h: 230 };
@@ -32,6 +33,12 @@ const ICONS = {
     "M27 31v7.5",
     "M31.5 38.5v-7.5m0 3.5c0-2.2 1.5-3.6 3.5-3.6s3.5 1.4 3.5 3.6v4",
   ],
+  /* GitHub as code brackets: the profile is where the code lives */
+  github: [
+    "M27 25.5 20.5 32l6.5 6.5",
+    "M37 25.5 43.5 32 37 38.5",
+    "M34.5 22.5 29.5 41.5",
+  ],
   resume: [
     "M24 20h11l6 6v18a1 1 0 0 1-1 1H24a1 1 0 0 1-1-1V21a1 1 0 0 1 1-1z",
     "M35 20v6h6",
@@ -46,14 +53,22 @@ const STAMPS = [
     name: "Email me",
     href: `mailto:${CONTACT.email}`,
     icon: ICONS.email,
-    angle: 160,
+    angle: 165,
   },
   {
     label: "LinkedIn",
     name: "LinkedIn (opens in a new tab)",
     href: CONTACT.linkedin,
     icon: ICONS.linkedin,
-    angle: 90,
+    angle: 115,
+    external: true,
+  },
+  {
+    label: "GitHub",
+    name: "GitHub (opens in a new tab)",
+    href: CONTACT.github,
+    icon: ICONS.github,
+    angle: 65,
     external: true,
   },
   {
@@ -61,14 +76,15 @@ const STAMPS = [
     name: "Résumé (opens in a new tab)",
     href: CONTACT.resume,
     icon: ICONS.resume,
-    angle: 20,
+    angle: 15,
     external: true,
   },
 ].map((stamp) => {
   const radians = (stamp.angle * Math.PI) / 180;
-  /* Drafted top down, as they come into view: the top stamp, then left, right */
-  const turn = stamp.angle === 90 ? 0 : stamp.angle > 90 ? 1 : 2;
-  const start = 22 + turn * 26;
+  /* Drafted top down, as they come into view: the top two (left first),
+     then the outer two (left first) */
+  const turn = [115, 65, 165, 15].indexOf(stamp.angle);
+  const start = 22 + turn * 18;
   return {
     ...stamp,
     x: CENTRE.x + RADIUS * Math.cos(radians),

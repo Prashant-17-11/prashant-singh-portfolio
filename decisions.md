@@ -280,3 +280,8 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Resize widths:** 360 px minimum, the plate's width as the maximum. Mobile below 560 px, tablet 560 to 859, desktop from 860. Presets: Mobile 375, Tablet 720, Desktop 1024 or the full plate. Where the plate is narrower than the chosen width, the window is drawn at that width and scaled down, with no drag handle; a plate as narrow as a phone starts on the mobile layout.
 - **Why:** At full plate width the window filled a 900 px screen and pushed the admin panel, where step 5 happens, below the fold. A shorter window with the controls directly under it keeps the cause and the effect on screen together.
 - **Invented data:** people (Anita, Ravi, Kiran), dealer (Ridge Motors), insurers (Insurer A and B) and amounts are made up. The payout is ₹42,800, so the accountant's "under ₹50,000" permission turns the button on.
+
+### 45. GitHub joins the contact arc
+
+- **Decision:** A fourth stamp, GitHub, linking the profile (not individual projects), drawn as code brackets. The stamps sit at 165°, 115°, 65° and 15°; the top two draft first. The contact paragraph links it too.
+- **Why:** Prashant's call, settling the open question of where the GitHub link goes.

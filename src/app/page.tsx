@@ -34,6 +34,10 @@ export default function Home() {
             . You can also{" "}
             <TextLink href={CONTACT.linkedin} external>
               connect with me on LinkedIn
+            </TextLink>
+            , find me on{" "}
+            <TextLink href={CONTACT.github} external>
+              GitHub
             </TextLink>{" "}
             or{" "}
             <TextLink href={CONTACT.resume} external>
