@@ -133,7 +133,7 @@ function Screen({ s }: { s: Snapshot }) {
             name={COPY.places.client1}
             tasks={2}
             state={s.visits.client1}
-            pin={s.summary ? undefined : 3}
+            pin={s.summary ? undefined : 3 /* then on the summary */}
           />
           <Visit
             name={COPY.places.client2}
@@ -454,7 +454,8 @@ function Visit({
   );
 }
 
-/* Slides up when the shift closes; the figures come from this shift only */
+/* Slides up when the shift closes; the figures come from this shift only. It
+   covers the visits, so pin 3 moves to their count. */
 function Summary({ s }: { s: Snapshot }) {
   const sum = s.summary;
   return (
@@ -470,6 +471,7 @@ function Summary({ s }: { s: Snapshot }) {
           label={COPY.summary.visits}
           value={`${sum?.visits ?? 0}`}
           note={sum?.duplicates ? `${sum.duplicates} duplicate` : undefined}
+          pin={sum ? 3 : undefined}
         />
         <Stat label={COPY.summary.tasks} value={`${sum?.tasks ?? 0}`} />
         <Stat label={COPY.summary.route} value={`${sum?.route ?? 0}%`} />
@@ -483,18 +485,24 @@ function Stat({
   label,
   value,
   note,
+  pin,
 }: {
   label: string;
   value: string;
   note?: string;
+  pin?: number;
 }) {
   return (
-    <div className="flex flex-col-reverse">
+    <div data-target={pin} className="flex flex-col rounded-sm">
       <dt className="type-micro text-ink-muted">{label}</dt>
-      <dd className="type-heading-3 tabular-nums">
-        {value}
-        {note && <span className="block type-micro text-stop">{note}</span>}
+      <dd className="order-first type-heading-3 tabular-nums">
+        {/* The pin sits just after the number, clear of the next column */}
+        <span className={pin ? "relative pr-5" : undefined}>
+          {value}
+          {pin && <SpecimenPin n={pin} />}
+        </span>
       </dd>
+      {note && <dd className="type-micro text-stop">{note}</dd>}
     </div>
   );
 }

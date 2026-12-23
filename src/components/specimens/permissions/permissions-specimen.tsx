@@ -3,6 +3,7 @@
 import { Check, Info, LockSimple } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { ResizableBrowser } from "@/components/specimens/resizable-browser";
+import { Amount } from "@/components/specimens/amount";
 import {
   InkStage,
   Narration,
@@ -327,7 +328,7 @@ function PoliciesPage({
 
 function Commission({ value, show }: { value: number; show: boolean }) {
   return show ? (
-    <span>{rupees(value)}</span>
+    <Amount value={value} />
   ) : (
     <span className="inline-flex items-center gap-1 text-ink-muted">
       <LockSimple aria-hidden="true" size={12} />
@@ -365,10 +366,10 @@ function PolicyTable({ showCommission }: { showCommission: boolean }) {
               <td className="py-2 pr-2">{p.id}</td>
               <td className="py-2 pr-2">{p.customer}</td>
               <td className="py-2 pr-2 text-ink-muted">{p.insurer}</td>
-              <td className="py-2 pr-2 text-right tabular-nums">
-                {rupees(p.premium)}
+              <td className="py-2 pr-2 text-right">
+                <Amount value={p.premium} />
               </td>
-              <td className="py-2 text-right tabular-nums">
+              <td className="py-2 text-right">
                 <Commission value={p.commission} show={showCommission} />
               </td>
             </tr>
@@ -386,7 +387,9 @@ function PolicyTable({ showCommission }: { showCommission: boolean }) {
             <span>{p.customer}</span>
             <span className="text-right text-ink-muted">{p.id}</span>
             <span className="text-ink-muted">{p.insurer}</span>
-            <span className="text-right">{rupees(p.premium)}</span>
+            <span className="text-right">
+              <Amount value={p.premium} />
+            </span>
             <span className="text-ink-muted">{commission}</span>
             <span className="text-right">
               <Commission value={p.commission} show={showCommission} />

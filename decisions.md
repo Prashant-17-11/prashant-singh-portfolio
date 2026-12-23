@@ -155,6 +155,7 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 
 - **Decision:** Tables, counters and amounts only. Never times, email addresses or ratios.
 - **Why:** In Schibsted Grotesk, tabular punctuation spaced "09:00" out to "09 : 00".
+- **Added later:** amounts keep their commas proportional, since "₹14,820" showed as "₹14 , 820".
 
 ### 26. On mobile, the main action comes right after the headline
 
@@ -235,7 +236,7 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 
 - **Decision:** A single figure beside the principles shows Swa's Connect Google onboarding step being sketched with its states, decided, inked and revised, driven by scroll position in both directions. Details in DESIGN.md, motion 7.
 - **Why:** The section claims a way of working; the figure shows it happening to one real component, in the site's own drafting language. One figure keeps the motion budget; three separate animations would decorate the text rather than prove it.
-- **How:** CSS scroll-driven animations only. Without support, or with reduced motion, the inked step with its states and notes is shown still. Pinned in the right column from 1180 px; above the principles below that.
+- **How:** CSS scroll-driven animations only. Without support, or with reduced motion, the inked step with its states and notes is shown still. Pinned in the right column from 896 px (first 1180); above the principles below that.
 - **Subject:** Swa, not company work: it's Prashant's own product, so its real mocks, copy and decision records can be shown. A first try with a Phoenix Force card was dropped at review.
 - **Rejected:** A time-based loop while the section is visible (it plays whether or not anyone is reading it); a states toggle with buttons (shows only the first principle).
 - **Knock-on:** Journey stays in the reading column.

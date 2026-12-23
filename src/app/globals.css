@@ -47,7 +47,9 @@
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Breakpoints: 390 base, 640, 768, 1024, 1180 (margin callouts), 1440 */
+  /* Breakpoints: 390 base, 640, 768, 896 (How I work side by side), 1024,
+     1180 (margin callouts), 1440 */
+  --breakpoint-split: 56rem;
   --breakpoint-xl: 73.75rem;
   --breakpoint-2xl: 90rem;
 
@@ -474,15 +476,15 @@
   @media (prefers-reduced-motion: no-preference) {
     .hiw-section {
       timeline-scope: --hiw;
-      /* Below 1180px the figure itself is the subject, as it crosses the screen */
+      /* Below 896px the figure itself is the subject, as it crosses the screen */
       --hiw-start: 28%;
       --hiw-k: 0.44%;
     }
     .hiw-figure-subject {
       view-timeline: --hiw block;
     }
-    @media (width >= 73.75rem) {
-      /* From 1180px the pinned figure follows the principles beside it: the
+    @media (width >= 56rem) {
+      /* From 896px the pinned figure follows the principles beside it: the
          story starts as the list nears the top and ends as the figure unpins */
       .hiw-section {
         --hiw-start: 23%;

@@ -130,7 +130,7 @@ Every size lands on a Tailwind step. Each style is defined once as a named utili
 - Weights only 400, 500 and 600.
 - Sentence case everywhere. No all caps, no italics, no single highlighted word in a headline.
 - Running text measures about 65 characters. Headings use `text-wrap: balance`, body text `text-wrap: pretty`.
-- Tabular figures only on numbers that line up or change in place: table columns, counters, amounts. Never on times, email addresses or ratios, where they widen the punctuation ("09 : 00").
+- Tabular figures only on numbers that line up or change in place: table columns, counters, amounts. Never on times, email addresses or ratios, where they widen the punctuation ("09 : 00"). In a column of amounts the digits are tabular and the commas are not (the `Amount` component).
 - The hero headline's line breaks are set by hand from 1024 px up ("I build the software / people use / to run a business."). Below that, balanced wrapping decides.
 - Text resizes to 200% without loss of content or horizontal scrolling (WCAG 1.4.4, 1.4.10). To fit a phone, `display` is capped at 15% of the screen width, so it grows less than the rest there; browser zoom is not affected.
 
@@ -191,7 +191,7 @@ MOBILE (390)
 
 ### Breakpoints
 
-390 (design base), 640, 768, 1024, 1180 (margin callouts appear), 1440. No horizontal scroll at any width or at 200% zoom.
+390 (design base), 640, 768, 896 (How I work goes side by side), 1024, 1180 (margin callouts appear), 1440. No horizontal scroll at any width or at 200% zoom.
 
 ### Radius follows hierarchy
 
@@ -327,7 +327,7 @@ The plate's caption and label are real text from the start; only the drawing ani
 4. *Decide:* the 48 px button dimension, then three pins in a gutter right of the phone with leader lines, each with its note below: a skip on every step and at most three before Google; no server; access only to the file it creates.
 5. *Revise:* the Income step wipes in; the custom keypad is circled by hand (a smooth, slightly tilted marker oval that overshoots its start and runs alongside it as a tail, instead of closing), which becomes the phone's own number keyboard, labelled "Revision B" and noted "Revision B, after testing on a phone" (Swa decision 38). Swa hasn't launched, so it never says "after launch".
 
-Screens replace each other with wipes, never crossfades, so two screens' text never shows at once. From 1180 px the figure is pinned in the right column and each principle is at least 60% of the screen tall, giving the story room while it's pinned; below that the figure sits under the heading and plays as it crosses the screen. Pure CSS scroll-driven animation (`hiw-*` classes in globals.css, windows in story units 0 to 100). Without support, or with reduced motion: the inked Connect step with its dimension, pins and notes. The notes are real text; the drawing is described once for screen readers. No pencil cursor. Journey, directly below, keeps its stories in the reading column.
+Screens replace each other with wipes, never crossfades, so two screens' text never shows at once. From 896 px the figure is pinned in the right column and each principle is at least 60% of the screen tall, giving the story room while it's pinned; below that the figure sits under the heading and plays as it crosses the screen. Pure CSS scroll-driven animation (`hiw-*` classes in globals.css, windows in story units 0 to 100). Without support, or with reduced motion: the inked Connect step with its dimension, pins and notes. The notes are real text; the drawing is described once for screen readers. No pencil cursor. Journey, directly below, keeps its stories in the reading column.
 
 **Between sections** nothing animates. Sections blend because the paper, the grid and the datum line run continuously through them.
 
@@ -516,7 +516,7 @@ Implemented in `src/app/globals.css` (step 2.2).
 - **Text styles** are utilities with a `type-` prefix, so they never collide with Tailwind's `text-*`: `type-display`, `type-heading-1` to `type-heading-3`, `type-title`, `type-body-lg`, `type-body`, `type-annotation`, `type-label`, `type-micro`. Sizes switch at `lg` (1024 px). Colour is never part of a text style.
 - **Spacing** uses Tailwind's 4 px steps, limited to the scale in section 4: `0.5, 1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24` (2 to 96 px). Other steps are a review failure.
 - **Widths:** `max-w-text` (680), `max-w-page` (1200); plates take the full content width, `w-margin` (240).
-- **Breakpoints:** Tailwind defaults up to `lg`, then `xl` = 1180 px (margin callouts) and `2xl` = 1440 px.
+- **Breakpoints:** Tailwind defaults up to `lg`, plus `split` = 896 px (How I work side by side), then `xl` = 1180 px (margin callouts) and `2xl` = 1440 px.
 - **Easing:** `ease-out`, `ease-in-out` and `ease-sheet` hold the curves from section 6. `ease-in` is removed.
 - **Durations** are CSS variables used as `duration-(--duration-fast)`: `press`, `fast`, `base`, `slow`, `narrative`, `theme-roll`. `--pencil-speed` holds the drawing speed.
 - **Shadow:** `shadow-float`, for floating things only.
