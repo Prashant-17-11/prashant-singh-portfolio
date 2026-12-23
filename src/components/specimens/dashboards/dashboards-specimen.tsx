@@ -133,7 +133,7 @@ export function DashboardsSpecimen({
         >
           <div
             ref={windowRef}
-            className="flex h-128 flex-col overflow-hidden bg-raised @min-[860px]:flex-row"
+            className="flex h-128 flex-col overflow-hidden bg-raised @min-[860px]:h-96 @min-[860px]:flex-row"
           >
             <PortalNav state={state} act={act} />
             {/* Not <main>: the page has its own */}

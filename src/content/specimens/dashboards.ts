@@ -5,7 +5,7 @@
 export type Dimension = "insurer" | "area" | "maker" | "category";
 
 export const DASHBOARDS_COPY = {
-  try: "Try: group the deals another way, pick a tile to follow it, then compare the loss and drag it to the median.",
+  try: "Try: regroup the deals, then drag the one in loss to the median.",
   noScript: "This demo needs JavaScript. Here’s how it ends.",
   viewLabel: "View as",
 

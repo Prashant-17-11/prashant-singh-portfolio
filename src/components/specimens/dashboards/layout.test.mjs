@@ -11,11 +11,13 @@ const overlap = (a, b) =>
 const shown = (placed) =>
   [...placed].filter(([, box]) => box.kind !== "hidden");
 
-/* Desktop, tablet and mobile: about the stage's sizes in the window */
+/* Desktop, narrow desktop, tablet and mobile: about the stage's sizes in the window */
 for (const [width, height] of [
-  [816, 340],
-  [684, 280],
-  [335, 250],
+  [866, 252],
+  [650, 212],
+  [684, 287],
+  [335, 255],
+  [311, 255],
 ]) {
   const stage = stageAt(DEALS, width, height);
   for (const by of DIMENSIONS) {

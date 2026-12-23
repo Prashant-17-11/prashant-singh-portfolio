@@ -49,7 +49,7 @@ import { handRing } from "@/lib/hand-ring";
   the server's picture is right at any width.
 */
 
-const ASSUMED = { width: 816, height: 340 };
+const ASSUMED = { width: 816, height: 252 };
 const START = perPolicy(LOSS);
 const LOSS_INDEX = DEALS.indexOf(LOSS);
 /* Tiles leave a few at a time, in waves */
