@@ -113,10 +113,42 @@ export const PROJECTS: Project[] = [
     id: "dashboards",
     title: "Admin portal dashboards",
     cardLine: "The dashboards and tools the business runs on every day.",
-    caption: "Change the period, compare, drill down. Every chart follows.",
-    meta: "Web app, 2023 to now. BI and finance dashboards over 7 lakh+ rows.",
+    caption:
+      "One month, two readers: the overview, then the deal that’s losing money.",
+    meta: "Web app, 2023 to now. BI and finance dashboards over lakhs of rows.",
     device: "browser",
-    address: "admin.example/dashboard",
+    address: "admin-portal.example/overview",
+    thinking: {
+      pinned: [
+        {
+          title: "Start with who reads it.",
+          body: "Leadership wants to know how the month is going. Business development wants to know which deal to fix. That decides which numbers matter.",
+        },
+        {
+          title: "For an overview, ask for totals that are ready to show.",
+          body: "The screen has almost nothing left to work out. Trade-off: a new question needs a new total from the server.",
+        },
+        {
+          title: "For deep analysis, ask for the smallest useful totals.",
+          body: "The frontend can then group and present them in many ways. Trade-off: more data to load, and more logic to keep correct on the frontend.",
+        },
+        {
+          title: "One source behind every dashboard.",
+          body: "However you group the month, it adds up to the same number.",
+        },
+      ],
+      also: [],
+      further: [
+        {
+          title: "Try a change before the negotiation.",
+          body: "The real dashboards compare a deal in loss with the median and average of similar deals. Dragging it to the median, to see what the month would earn, is new in this specimen.",
+        },
+        {
+          title: "Compare with previous months.",
+          body: "A deal that’s getting worse would show up before it makes a loss.",
+        },
+      ],
+    },
   },
   {
     id: "swa",

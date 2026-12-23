@@ -1,3 +1,4 @@
+import { DashboardsSpecimen } from "@/components/specimens/dashboards/dashboards-specimen";
 import { PermissionsSpecimen } from "@/components/specimens/permissions/permissions-specimen";
 import { PhoenixSpecimen } from "@/components/specimens/phoenix/phoenix-specimen";
 import { SpecimenBoundary } from "@/components/specimens/specimen-boundary";
@@ -20,6 +21,7 @@ const SPECIMENS: Partial<
 > = {
   phoenix: PhoenixSpecimen,
   permissions: PermissionsSpecimen,
+  dashboards: DashboardsSpecimen,
 };
 
 /* Built plates: a phone sits in a column beside its text. A browser window

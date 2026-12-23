@@ -337,7 +337,7 @@ Screens replace each other with wipes, never crossfades, so two screens' text ne
 - Pauses on any touch or key press inside the plate, when the plate leaves the screen, and when the tab is hidden.
 - Pause/Play and Reset are always visible (WCAG 2.2.2).
 - Steps are about 2.5 s apart so each change can be read.
-- Every change of state shows its loading skeleton first, the way the real product does: each role switch, drill-down, permission change or sync.
+- Every change of state that asks the server shows its loading skeleton first, the way the real product does: each role switch, permission change or sync. A change the frontend makes alone shows none: regrouping the dashboard's deals is instant, and that is the point (decision 53).
 - State changes use CSS transitions, not keyframes, so they stop cleanly when the visitor takes over.
 - Changed chips and counters fade in over 360 ms; counters count over `slow` with tabular figures.
 
@@ -345,7 +345,7 @@ Screens replace each other with wipes, never crossfades, so two screens' text ne
 
 - Hover effects only on devices that hover (`@media (hover: hover) and (pointer: fine)`).
 - Every button presses at `scale(0.97)`. Disabled buttons never scale.
-- Only `transform`, `opacity`, `clip-path` and `stroke-dashoffset` are animated.
+- Only `transform`, `opacity`, `clip-path` and `stroke-dashoffset` are animated. One exception: the dashboard's 31 days and 40 deal tiles also change size and corner radius as they move (decision 53). They are absolute, so nothing else moves with them.
 - Component transitions are off during a theme swap (the roll is the only motion).
 
 ### Reduced motion
@@ -401,7 +401,7 @@ Fewer and gentler, not nothing:
   - Frames are drawn in the drafting style, not photo-real mockups.
 - The Swa plate carries the beta line under its controls until launch: "Want to try Swa before it launches? Email me." The same line appears in the Swa case study.
 - **Layout:** the device sits beside the text on wide screens (a phone in a 280 px column, a browser in about 60% of the plate) and above it on phones. Browser plates were first drawn full width, which made them about 560 px tall and let two placeholder screens dominate the section.
-- **Browser plates, once built:** the window spans the plate; under it, the controls sit beside the panel they work with (e.g. "Admin portal: edit access"), then the plate text beside "Show the thinking". The window is 384 px tall and scrolls inside, so resizing never moves the page.
+- **Browser plates, once built:** the window spans the plate; under it, the controls sit beside the panel they work with (e.g. "Admin portal: edit access"), then the plate text beside "Show the thinking". The window is 384 px tall and scrolls inside, so resizing never moves the page. The dashboard's is 512 px, so its tiles have room to move without a scroll.
 - **Resizable browser specimens** (decision 36, widths in decision 44): a drag handle on the browser frame's right edge narrows or widens it between a minimum and maximum width, and the mock inside switches between desktop, tablet and mobile layouts (container queries on the frame, not the window). The handle is also a keyboard slider, Desktop, Tablet and Mobile buttons sit beside it, and a hint ("Drag the edge to resize") shows until first use. On phones, only the buttons. Phone specimens don't resize.
 - **Until a specimen is built,** its plate shows a static placeholder shaped like the future specimen, labelled "Specimen being drafted", and says "Case study coming soon" instead of linking. The section intro says each project *will get* a specimen until they exist.
 - Each plate is an `article`; the device and its caption are a `figure` with a `figcaption`.

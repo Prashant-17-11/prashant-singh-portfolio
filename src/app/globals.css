@@ -751,6 +751,66 @@
   }
 }
 
+/* Deals that fly between views (deals-stage.tsx). Across and up have their own
+   curves, so a tile travels on an arc; --delay sets the order they leave in.
+   Tiles are absolute, so changing their size moves nothing else. */
+@media (prefers-reduced-motion: no-preference) {
+  .flow-x,
+  .flow-y,
+  .flow-tile {
+    transition-delay: var(--delay);
+    transition-duration: 900ms;
+  }
+  .flow-x {
+    transition-property: translate;
+    transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .flow-y {
+    transition-property: translate;
+    transition-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  .flow-tile {
+    transition-property:
+      left, top, width, height, border-radius, opacity, background-color;
+    transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  /* One day of the month: rises from the line, or joins the block */
+  .flow-day {
+    transition: 600ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition-property:
+      translate, width, height, border-radius, background-color;
+  }
+  .flow-x[data-instant],
+  [data-still] :is(.flow-x, .flow-y, .flow-tile, .flow-day) {
+    transition: none;
+  }
+  .flow-fade {
+    transition: opacity var(--duration-slow) var(--ease-out);
+  }
+  .flow-in {
+    animation: hiw-in var(--duration-slow) var(--ease-out) 700ms both;
+  }
+  .flow-now {
+    animation: hiw-in var(--duration-slow) var(--ease-out) both;
+  }
+  .flow-late {
+    animation: hiw-in var(--duration-slow) var(--ease-out) 2000ms both;
+  }
+  .flow-measure {
+    transform-origin: left;
+    animation: flow-measure 700ms var(--ease-in-out) 1700ms both;
+  }
+  .flow-ring {
+    stroke-dasharray: 1;
+    animation: hiw-draw 700ms var(--ease-in-out) 1100ms both;
+  }
+}
+@keyframes flow-measure {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 /* Theme switch: component transitions are off for the swap; the new theme
    rolls down the page like a print (View Transitions, see lib/theme.ts). */
 .theme-switching * {

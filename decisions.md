@@ -281,7 +281,7 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Decision:** "One screen, three people" shows the dealership portal's policies and payouts screen in a resizable window, with a "2023 / Today" switch, a "View as" switch for Owner, Accountant and Executive, and an "Admin portal: edit access" panel beside the controls. The script is a list of events, so any moment is a pure function of the clock; once the visitor uses a control, their actions replace the script.
 - **Resize widths:** 360 px minimum, the plate's width as the maximum. Mobile below 560 px, tablet 560 to 859, desktop from 860. Presets: Mobile 375, Tablet 720, Desktop 1024 or the full plate. Where the plate is narrower than the chosen width, the window is drawn at that width and scaled down, with no drag handle; a plate as narrow as a phone starts on the mobile layout.
 - **Why:** At full plate width the window filled a 900 px screen and pushed the admin panel, where step 5 happens, below the fold. A shorter window with the controls directly under it keeps the cause and the effect on screen together.
-- **Invented data:** people (Anita, Ravi, Kiran), dealer (Ridge Motors), insurers (Insurer A and B) and amounts are made up. The payout is ₹42,800, so the accountant's "under ₹50,000" permission turns the button on.
+- **Invented data:** people (Anita, Ravi, Kiran), dealer (Dhruvika Motors), insurers (Dhaal and Nishchint; decision 52) and amounts are made up. The payout is ₹42,800, so the accountant's "under ₹50,000" permission turns the button on.
 
 ### 45. GitHub joins the contact arc
 
@@ -317,3 +317,26 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Why:** The blocks repeated skills that each chapter already lists, and competed with the branch line for attention. A figure from a game also sat outside the drafting idea. Notes in the margin are how a drawing explains itself, and the section is shorter.
 - **Rejected:** Letting the stories run the full width. Lines of about 130 characters are hard to read.
 - **Open:** How to improve the timeline itself comes later.
+
+### 51. Specimen C shows one month to two readers
+
+- **Decision:** The admin dashboard specimen shows one invented month twice: an overview for leadership, then deals for business development, which can be regrouped by insurer, area, maker or category. The one deal in loss is compared with the median and average of similar deals in the same month. How it is drawn is decision 53.
+- **Why:** This is how the real dashboards work, in Prashant's account: the reader decides the shape of the data, the frontend regroups it, and every view adds up to the same number. Every group makes money, and the insurer that earns the most holds the deal in loss, so a total alone never shows it.
+- **How:** Everything is worked out from one list of 40 deals in `dashboards/model.ts`. `npm test` checks that every grouping adds up to the month, that no group is in loss and that exactly one deal is. The tests use Node's own runner, so there is no new dependency.
+- **Rejected:** Comparing with the previous period and drilling down by month (the first outline). The real product compares with similar deals, so earlier months go under "How I'd take it further".
+- **Wording:** "Net revenue", explained as what's left after all deductions. No formula.
+
+### 52. Invented names sound Indian, and changing numbers stay off the site
+
+- **Decision:** Specimens use invented Indian names (insurers Dhaal, Nishchint and Chhatri; makers Ghumakkad, Safarnama and Banjaara; the dealer Dhruvika Motors) and real Indian cities. Row counts say "lakhs of rows", never a number.
+- **Why:** Prashant's call. The visitors are mostly Indian, and "Insurer A" reads as a placeholder. A row count grows every month, so a number on the site soon goes out of date.
+- **How:** Each name was searched on the web first. Names close to a real company were dropped, because one deal in specimen C makes a loss. The figures are random, so a city says nothing about the real business there.
+
+### 53. Specimen C follows the money, from days to deals
+
+- **Decision:** Each reader has one screen, and the menu shows only that one. Leadership sees August as 31 daily bars, with the average day, the best day and "1 of 40 deals in loss". Business development sees the same month as 40 tiles, one for each deal: a column for each group, then dots against similar deals. The visitor drags the deal in loss to the median, the month's total follows, and the tile goes back to its group, above the line.
+- **Why:** The first version was a correct dashboard with a table and bars, but a still one. When the same shapes move, the visitor sees that every view is one set of numbers, and can follow one deal through all of them.
+- **How:** When the reader changes, the days close into one block and the deals open from it. A shape's area is its net revenue in both, and `npm test` checks that, and that days and deals add up to the same month. The panel under the window shows 31 daily totals ready to draw, 40 deal totals, and that these can be regrouped 4 ways, one for each "Group by" button, with 0 new requests. One switch, "Tiles, Table, Compare the loss", stays in the header; the comparison was first behind a status text ("1 in loss"), and Prashant could not find it. The table is the way to follow a deal by keyboard.
+- **Rejected:** One solid block as Leadership's view: it said nothing that the total above it did not. Both screens in one menu: a role must not see what it cannot open. A running total line: it always rises, so it hides weak days.
+- **Trade-off:** Shapes animate their width and height, which DESIGN.md rules out elsewhere. Scaling them would distort the gaps and corners. They are absolute, so no other layout changes.
+- **Beyond the real product:** The drag. The notes say so under "How I'd take it further". Leadership never sees this change, because it is only tried out.

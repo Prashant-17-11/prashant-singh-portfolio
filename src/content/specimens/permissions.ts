@@ -20,7 +20,7 @@ export const PERMISSIONS_COPY = {
     executive: { name: "Kiran", role: "Executive" },
   } as Record<Person, { name: string; role: string }>,
 
-  dealer: "Ridge Motors",
+  dealer: "Dhruvika Motors",
   nav: { policies: "Policies", settings: "Dealer settings" },
   signedIn: "Signed in as",
   checking: (name: string) => `Checking ${name}’s access.`,
@@ -36,7 +36,7 @@ export const PERMISSIONS_COPY = {
 
   payout: {
     title: "Payout due",
-    to: "to Ridge Motors for October",
+    to: "to Dhruvika Motors for October",
     approve: "Approve payout",
     ownerOnly: "Needs owner approval.",
     allowedUpTo: "You can approve payouts under ₹50,000.",
@@ -111,28 +111,28 @@ export const POLICIES = [
   {
     id: "PL-10231",
     customer: "Meera Iyer",
-    insurer: "Insurer A",
+    insurer: "Dhaal",
     premium: 14820,
     commission: 1334,
   },
   {
     id: "PL-10232",
     customer: "Arjun Mehta",
-    insurer: "Insurer B",
+    insurer: "Nishchint",
     premium: 28450,
     commission: 2276,
   },
   {
     id: "PL-10233",
     customer: "Farah Khan",
-    insurer: "Insurer A",
+    insurer: "Dhaal",
     premium: 3960,
     commission: 317,
   },
   {
     id: "PL-10234",
     customer: "Vikram Rao",
-    insurer: "Insurers A and B",
+    insurer: "Dhaal and Nishchint",
     premium: 22300,
     commission: 1784,
   },
