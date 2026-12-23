@@ -118,7 +118,7 @@ Every size lands on a Tailwind step. Each style is defined once as a named utili
 | `heading-1` | 36/40 | 48/48 | 600 | Case study titles, tagline reveal |
 | `heading-2` | 30/36 | 36/40 | 600 | Section headings |
 | `heading-3` | 24/32 | 24/32 | 600 | Project names, journey chapters |
-| `title` | 18/28 | 18/28 | 500 | Sub-heads, decision names |
+| `title` | 18/28 | 18/28 | 500 | Sub-heads, decision names, the job title in the hero |
 | `body-lg` | 18/28 | 20/28 | 400 | Hero subline, the 30-second version |
 | `body` | 16/26 | 18/28 | 400 | Running text |
 | `annotation` | 14/20 | 14/20 | 400 | Callout notes, captions, title block |
@@ -366,8 +366,9 @@ Fewer and gentler, not nothing:
 
 ### 7.1 Hero
 
-- **Desktop:** headline and subline on the left, the drafted **Email me** button and its callouts on the right.
-- **Mobile:** headline, then the button, then the subline, so the main action is in the first screen at 390 px.
+- **Desktop:** headline, job title, availability and subline on the left, the drafted **Email me** button and its callouts on the right.
+- **Mobile:** headline, job title, availability, then the button, then the subline, so the main action is in the first screen at 390 px.
+- The job title is `title` in `ink`; the availability is `body` in `ink-muted`, directly under it. Plain text, never a status pill.
 - "View résumé" sits beside the button as a text link.
 - The button is the real call to action. Its states are real and designed in section 8.
 

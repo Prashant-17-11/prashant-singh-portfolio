@@ -158,7 +158,7 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 
 ### 26. On mobile, the main action comes right after the headline
 
-- **Decision:** Hero order on mobile is headline, Email me button, then subline. Hand-set headline breaks apply from 1024 px up only.
+- **Decision:** Hero order on mobile is headline, Email me button, then subline (decision 48 adds the job title and availability before the button). Hand-set headline breaks apply from 1024 px up only.
 - **Why:** At 390 px the button had fallen below the first screen, and hand-set breaks produced five ragged lines.
 
 ### 27. Callouts are numbered top to bottom
@@ -297,3 +297,8 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Decision:** Once the visitor takes over, the narration follows their last action and the current permissions. Switching people from the finished demo starts with the permission not given. The owner's Dealer settings page has real (invented) content.
 - **Why:** After giving the permission, the button turned on while the narration still said approving was off. The script also ends with the permission given, so the "Try" line asked for something already done.
 - **Rejected:** Starting fresh on every first action. "Approve payout" on the finished demo would then approve without the permission.
+
+### 48. The hero says the job title and availability before anything else
+
+- **Decision:** "Product-minded Frontend Engineer" and the availability line sit directly under the headline, before the button and the subline. The subline no longer repeats the role.
+- **Why:** The headline says what Prashant builds, but not the job title. The title was only in the browser tab, and the availability was the smallest text, after the subline. A recruiter needs both in the first screen.
