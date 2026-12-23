@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ContactArc } from "@/components/contact/contact-arc";
 import { Hero } from "@/components/hero/hero";
 import { HowIWork } from "@/components/how-i-work/how-i-work";
@@ -5,6 +6,9 @@ import { Journey } from "@/components/journey/journey";
 import { SelectedWork } from "@/components/work/selected-work";
 import { TextLink } from "@/components/text-link";
 import { CONTACT } from "@/content/site";
+
+/* Here, not in the layout, so other pages never claim to be the home page */
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

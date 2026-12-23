@@ -302,3 +302,9 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 
 - **Decision:** "Product-minded Frontend Engineer" and the availability line sit directly under the headline, before the button and the subline. The subline no longer repeats the role.
 - **Why:** The headline says what Prashant builds, but not the job title. The title was only in the browser tab, and the availability was the smallest text, after the subline. A recruiter needs both in the first screen.
+
+### 49. The share card is a still image, drawn with the site's own styles
+
+- **Decision:** `opengraph-image.png` is captured from a browser with the real font and colour tokens, in the blueprint (dark) theme. The site address is defined once (`SITE_URL`) for the canonical link, the card, `robots.txt` and the sitemap.
+- **Why:** A shared link showed no preview, and a recruiter often sees the link before the site. A still image matches the site exactly and has no code that can fail. The dark theme is Prashant's choice.
+- **Rejected:** Generating the image in code. It needs a second copy of the font and cannot draw the faded grid the same way. Its text would follow the content, so look at this again when case studies need a card each.

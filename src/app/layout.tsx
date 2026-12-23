@@ -4,6 +4,7 @@ import { GridPaper } from "@/components/grid-paper";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { SkipLink } from "@/components/skip-link";
+import { SITE_URL } from "@/content/site";
 import "./globals.css";
 
 /* Variable font, self-hosted by next/font. Latin is preloaded; the extended
@@ -22,9 +23,12 @@ const schibsted = Schibsted_Grotesk({
 const headScript = `(function(){var d=document.documentElement;d.dataset.js="";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.hero="draft";setTimeout(function(){if(d.dataset.hero==="draft")delete d.dataset.hero},3000)}})()`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Prashant Singh, Product-minded Frontend Engineer",
   description:
-    "Frontend engineer in Gurugram building business software people use all day: financial dashboards, policy workflows and offline first mobile apps. Case studies with interactive demos.",
+    "Frontend engineer in Gurugram building business software people use all day: financial dashboards, policy workflows and offline first mobile apps. With interactive demos.",
+  /* The share image is opengraph-image.png; pages fill in title and description */
+  openGraph: { type: "website", siteName: "Prashant Singh", locale: "en_IN" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -465,7 +465,7 @@ The site models what it claims. Every state in `content.md` section 8 has a desi
 | Empty results | Says what's empty and gives one way back ("No payouts for this RTO in August. Back to August"). |
 | Section anchors | Scroll margin of the nav height plus 24 px. |
 | Wide screens | Widths hold and the margins grow. |
-| Share preview | One Open Graph image per page: the title in `display` on drafting paper with one dimension line and the name. |
+| Share preview | One Open Graph image per page: the title in `display` on blueprint paper (the dark theme) with one dimension line and the name. The home page's is `src/app/opengraph-image.png`, 1200 × 630; the dimension is the real height of the headline. It is a still image: make it again when the headline or job title changes. |
 
 ---
 
