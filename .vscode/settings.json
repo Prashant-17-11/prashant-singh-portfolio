@@ -1,0 +1,11 @@
+{
+  // Typographic characters the site text uses on purpose. Without this, VS Code
+  // puts a yellow box around them. Other look-alike characters still get one.
+  "editor.unicodeHighlight.allowedCharacters": {
+    "’": true,
+    "–": true,
+    "×": true,
+    "−": true,
+    "›": true
+  }
+}
