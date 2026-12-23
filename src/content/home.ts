@@ -38,7 +38,7 @@ export const PRINCIPLES = [
    and 40). Each says what changed, what it taught, and what it led to.
    lanes: the lines with a node at this chapter. "main" becomes frontend after
    the merge; "branch" is backend (Dec 2021 to Apr 2023), then products (Swa).
-   skills: what was picked up, in order; they fall into the skills stack. */
+   skills: what was picked up, in order. */
 export type Lane = "main" | "branch";
 
 export type Chapter = {

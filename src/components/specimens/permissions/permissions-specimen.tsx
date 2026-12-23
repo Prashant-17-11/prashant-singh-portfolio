@@ -211,7 +211,8 @@ function Portal({
         </p>
       </nav>
 
-      <main
+      {/* Not <main>: the page has its own */}
+      <div
         data-block
         aria-busy={loading}
         className="min-w-0 flex-1 overflow-y-auto p-4"
@@ -232,7 +233,7 @@ function Portal({
             setNotice={setNotice}
           />
         )}
-      </main>
+      </div>
     </div>
   );
 }

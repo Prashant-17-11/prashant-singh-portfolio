@@ -49,9 +49,6 @@ export function JourneyLine() {
         const firstLine = parseFloat(getComputedStyle(title).lineHeight) || 32;
         return Math.round(r.top - origin.top + firstLine / 2);
       });
-      /* Shared with the skills stack: each chapter's y as --y0, --y1, … */
-      ys.forEach((y, i) => track.style.setProperty(`--y${i}`, `${y}px`));
-      track.dataset.measured = "";
       setG({
         x0: 0.5,
         x1: Math.round(list.getBoundingClientRect().left - origin.left) + 0.5,

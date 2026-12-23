@@ -637,18 +637,6 @@
     .jl-node {
       animation-name: jl-fill;
     }
-    /* Skills fall into the stack one at a time as their chapter passes.
-       The ranges come from measured chapter positions, so blocks wait (hidden)
-       until the journey line has measured them. */
-    .journey-track:not([data-measured]) .js-brick {
-      opacity: 0;
-    }
-    .journey-track[data-measured] .js-brick {
-      animation: jl-fall linear both;
-      animation-timeline: --journey;
-      animation-range: cover calc(40svh + var(--from)) cover
-        calc(40svh + var(--to));
-    }
     /* The pencil rides the head of the main lane, from the top to Swa */
     .jl-pencil {
       display: block;
@@ -663,14 +651,6 @@
   }
   to {
     fill: var(--color-pencil);
-  }
-}
-@keyframes jl-fall {
-  from {
-    translate: 0 calc(-1 * var(--fall));
-  }
-  to {
-    translate: 0 0;
   }
 }
 @keyframes jl-pencil {

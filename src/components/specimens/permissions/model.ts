@@ -80,13 +80,27 @@ export function can(state: State) {
 export const FIRST_LOAD = 1.4;
 export const RELOAD = 0.8;
 
-export const SCRIPT: { t: number; action: Action }[] = [
-  { t: 4.2, action: { type: "person", person: "accountant" } },
-  { t: 7.4, action: { type: "person", person: "executive" } },
-  { t: 10.6, action: { type: "person", person: "accountant" } },
-  { t: 12.2, action: { type: "grant", on: true } },
-  { t: 15.4, action: { type: "page", page: "settings" } },
-  { t: 18.2, action: { type: "page", page: "policies" } },
+/* Each step: when it happens, what it does, and its line in the narration */
+type ScriptLine = Exclude<keyof typeof COPY.narration, "settingsBlocked">;
+export const SCRIPT: { t: number; action: Action; says: ScriptLine }[] = [
+  {
+    t: 4.2,
+    action: { type: "person", person: "accountant" },
+    says: "accountant",
+  },
+  {
+    t: 7.4,
+    action: { type: "person", person: "executive" },
+    says: "executive",
+  },
+  {
+    t: 10.6,
+    action: { type: "person", person: "accountant" },
+    says: "accountant",
+  },
+  { t: 12.2, action: { type: "grant", on: true }, says: "grant" },
+  { t: 15.4, action: { type: "page", page: "settings" }, says: "settings" },
+  { t: 18.2, action: { type: "page", page: "policies" }, says: "back" },
 ];
 export const END = 21;
 
@@ -108,15 +122,10 @@ export function scriptAt(mode: Mode, t: number) {
   return { state, loading: t < loadingUntil };
 }
 
-export function narrationKey(t: number) {
-  if (t >= 18.2) return "back";
-  if (t >= 15.4) return "settings";
-  if (t >= 12.2) return "grant";
-  if (t >= 10.6) return "accountant";
-  if (t >= 7.4) return "executive";
-  if (t >= 4.2) return "accountant";
-  if (t >= FIRST_LOAD) return "owner";
-  return "checking";
+/* The narration line for this moment */
+export function narrationKey(t: number): ScriptLine {
+  const step = SCRIPT.findLast((step) => t >= step.t);
+  return step?.says ?? (t >= FIRST_LOAD ? "owner" : "checking");
 }
 
 /* The line once the visitor has taken over: what their last action did, or

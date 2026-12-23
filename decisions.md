@@ -248,6 +248,7 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 
 ### 40. The journey tells a story, and the skills stack up beside it
 
+- **Changed by decision 50:** the falling-block stack is removed. The chapters and their text stay.
 - **Decision:** Ten chapters (2021 is split into puzzles, then web development), each saying what changed, what it taught and what it led to, in Prashant's own account. Each ends with a one-line lesson and the skills picked up. From 1180 px, those skills fall as four-square falling-block pieces into a pinned "stack" beside the chapters, one piece at a time.
 - **Why:** The first version read as a list of achievements. The thread now is moving steadily towards the person using the software. The stack makes "my tech stack" literal and builds as the story does.
 - **How:** An original falling-block figure in the drafting style (no game's look or name). Each block's resting place is computed once, dropping where it lands lowest; scroll only animates the fall, on the journey's timeline, one block at a time (each chapter's scroll shared between its skills). Hidden from assistive tech: every skill is in the chapter text.
@@ -308,3 +309,10 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Decision:** `opengraph-image.png` is captured from a browser with the real font and colour tokens, in the blueprint (dark) theme. The site address is defined once (`SITE_URL`) for the canonical link, the card, `robots.txt` and the sitemap.
 - **Why:** A shared link showed no preview, and a recruiter often sees the link before the site. A still image matches the site exactly and has no code that can fail. The dark theme is Prashant's choice.
 - **Rejected:** Generating the image in code. It needs a second copy of the font and cannot draw the faded grid the same way. Its text would follow the content, so look at this again when case studies need a card each.
+
+### 50. The falling blocks are gone; each chapter's lesson and skills use the space
+
+- **Decision:** The pinned stack of falling blocks beside the journey is removed. From 1180 px, "Learned" and "Picked up" move into that column, level with each story. The stories keep the reading width.
+- **Why:** The blocks repeated skills that each chapter already lists, and competed with the branch line for attention. A figure from a game also sat outside the drafting idea. Notes in the margin are how a drawing explains itself, and the section is shorter.
+- **Rejected:** Letting the stories run the full width. Lines of about 130 characters are hard to read.
+- **Open:** How to improve the timeline itself comes later.
