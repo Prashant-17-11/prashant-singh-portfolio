@@ -15,6 +15,9 @@
   }
 }
 
+/* no-js: JavaScript is off (the head script in layout.tsx sets data-js) */
+@custom-variant no-js (&:where(:root:not([data-js]) *));
+
 /*
   Design tokens from DESIGN.md. Every colour holds its drafting paper (light) and
   blueprint (dark) value; `color-scheme` on <html> picks one. The system setting
@@ -105,8 +108,9 @@
   utilities. Sizes switch at 1024px (lg).
 */
 @utility type-display {
-  font-size: 3rem;
-  line-height: 3rem;
+  /* Capped by the screen, so enlarged text still fits a phone */
+  font-size: min(3rem, 15vw);
+  line-height: 1;
   font-weight: 600;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -210,6 +214,13 @@
     @apply bg-paper font-sans type-body text-ink antialiased;
   }
 
+  /* A single word wider than a small screen breaks rather than overflows */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+
   ::selection {
     @apply bg-pencil-soft text-ink;
   }
@@ -253,7 +264,7 @@
 
   /* The one primary action per view (DESIGN.md 7.5) */
   .button-primary {
-    @apply inline-flex min-h-11 items-center gap-2 rounded-lg border border-ink bg-ink px-4 py-3 type-label text-paper transition-[background-color,scale] duration-(--duration-press) ease-out hover:bg-ink/88 active:scale-97;
+    @apply inline-flex min-h-11 items-center gap-2 rounded-lg border border-ink bg-ink px-4 py-2 type-label text-paper transition-[background-color,scale] duration-(--duration-press) ease-out hover:bg-ink/88 active:scale-97;
   }
 
   /* Secondary (DESIGN.md 7.5): a 1px ink outline. Disabled never scales. */
@@ -261,13 +272,14 @@
     @apply inline-flex min-h-11 items-center gap-2 rounded-lg border border-ink px-4 py-2 type-label text-ink transition-[background-color,scale] duration-(--duration-press) ease-out hover:bg-pencil-soft active:scale-97 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent aria-disabled:active:scale-100;
   }
 
-  /* One option of a segmented control; the pressed one is filled */
+  /* One option of a segmented control; the pressed one is filled. Tighter on
+     the narrowest screens, so three options stay on one row at 320px. */
   .segment {
-    @apply min-h-10 rounded-md px-3 type-label text-ink-muted transition-[background-color,color,scale] duration-(--duration-fast) ease-out hover:text-ink active:scale-97 aria-pressed:bg-ink aria-pressed:text-paper;
+    @apply min-h-10 rounded-md px-3 type-label text-ink-muted transition-[background-color,color,scale] duration-(--duration-fast) ease-out hover:text-ink active:scale-97 aria-pressed:bg-ink aria-pressed:text-paper max-[22.5rem]:px-1.5;
   }
 
   .icon-button {
-    @apply grid size-11 place-items-center rounded-lg text-ink transition-[background-color,scale] duration-(--duration-press) ease-out hover:bg-pencil-soft active:scale-97;
+    @apply grid size-[44px] place-items-center rounded-lg text-ink transition-[background-color,scale] duration-(--duration-press) ease-out hover:bg-pencil-soft active:scale-97;
   }
 
   /* Menu icon: two lines, parallel when closed, an X in the open menu */
@@ -371,9 +383,11 @@
 }
 
 /*
-  Hero draft (DESIGN.md, motion 1). data-hero on <html>: "draft" before the
-  drawing starts, "go" while it runs, removed when finished. Without it (reduced
-  motion, no JavaScript, a later visit in the same load) everything is final.
+  Hero draft (DESIGN.md, motion 1). data-hero on <html>: "draft" until
+  email-draft.tsx takes over, "ready" while it waits to draw, "go" while it
+  draws, removed when finished. Without it (reduced motion, no JavaScript, late
+  or failed scripts, a later visit in the same load) everything is final. The
+  text rises in with CSS alone, so it never waits for a script.
 */
 .draft-construction {
   fill: none;
@@ -405,11 +419,15 @@
   translate: -50% -50%;
 }
 
-.hero-reveal {
-  transition:
-    opacity var(--duration-narrative) var(--ease-out),
-    translate var(--duration-narrative) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 120ms);
+:root[data-hero] .hero-reveal {
+  animation: hero-rise var(--duration-narrative) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
 }
 .hero-callout,
 .hero-pin {
@@ -419,10 +437,6 @@
   transition-delay: calc(var(--i, 0) * 120ms);
 }
 
-:root[data-hero="draft"] .hero-reveal {
-  opacity: 0;
-  translate: 0 0.75rem;
-}
 :root[data-hero] .hero-button:not([data-ink]) {
   background-color: transparent;
   border-color: transparent;
@@ -717,6 +731,12 @@
 */
 :root:not([data-js]) .needs-js {
   display: none;
+}
+/* Buttons inside a mock are disabled until JavaScript runs, but keep the look of
+   the moment they show. Ones the person may not use (aria-disabled) stay dim. */
+.mock-button:disabled:not([aria-disabled="true"]) {
+  cursor: default;
+  opacity: 1;
 }
 .plate[data-ink="waiting"] .ink-target {
   clip-path: inset(0 100% 0 0);

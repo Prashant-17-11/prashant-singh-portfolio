@@ -132,7 +132,7 @@ Every size lands on a Tailwind step. Each style is defined once as a named utili
 - Running text measures about 65 characters. Headings use `text-wrap: balance`, body text `text-wrap: pretty`.
 - Tabular figures only on numbers that line up or change in place: table columns, counters, amounts. Never on times, email addresses or ratios, where they widen the punctuation ("09 : 00").
 - The hero headline's line breaks are set by hand from 1024 px up ("I build the software / people use / to run a business."). Below that, balanced wrapping decides.
-- Text resizes to 200% without loss of content or horizontal scrolling (WCAG 1.4.4, 1.4.10).
+- Text resizes to 200% without loss of content or horizontal scrolling (WCAG 1.4.4, 1.4.10). To fit a phone, `display` is capped at 15% of the screen width, so it grows less than the rest there; browser zoom is not affected.
 
 ---
 
@@ -294,7 +294,7 @@ Never `ease-in` for an entrance, never `transition: all`. Exits run at about 75%
 ### The moments
 
 **1. Hero draft (every full load, about 4 s, measured at 4.1 s).**
-1. The headline rises in line by line (600 ms each, 120 ms apart). It's readable within about 0.6 s.
+1. The headline rises in line by line (600 ms each, 120 ms apart). It's readable within about 0.6 s. This is CSS alone, so the text never waits for a script.
 2. The pencil draws the construction lines around the button, then traces its rounded outline, in one steady run.
 3. The fill washes in (400 ms), then the pencil writes the label with a left-to-right wipe (600 ms).
 4. The scaffolding is erased (600 ms fade).
@@ -302,7 +302,7 @@ Never `ease-in` for an entrance, never `transition: all`. Exits run at about 75%
 
 Callout ② sits in the text flow right after the email address (not positioned over the drawing), so it can never cover the "Open mail app" link beside it.
 
-Before the sequence starts, the button is hidden by a `data-hero` attribute set in the document head (an attribute, because React manages `<html>`'s class and could reset it), so it never flashes in finished form first. The button works at any moment; clicking it finishes the drawing instantly.
+Before the sequence starts, the button is hidden by a `data-hero` attribute set in the document head (an attribute, because React manages `<html>`'s class and could reset it), so it never flashes in finished form first. If scripts are slow or fail and the drawing hasn't taken over within 3 s, the finished button shows instead (decision 46). The button works at any moment; clicking it finishes the drawing instantly.
 
 **2. Draft, then ink (every specimen plate, about 2.5 s, once per page load).**
 1. When a plate first comes 30% into view, the pencil draws the frame of the product UI (1.2 s, a set duration rather than pencil speed, so a tall phone doesn't take 4 s). Its inner blocks outline themselves just behind it (700 ms each, 160 ms apart).
@@ -421,7 +421,7 @@ Fewer and gentler, not nothing:
 
 ### 7.5 Links and buttons
 
-- **Primary:** `ink` fill with `paper` text, radius 8, 12 by 16 px padding, `label` style. One per view.
+- **Primary:** `ink` fill with `paper` text, radius 8, 44 px tall (8 by 16 px padding, minimum height 44), `label` style. One per view.
 - **Secondary:** a 1 px `ink` outline, otherwise the same as primary.
 - **Text links:** `pencil`, 1 px underline offset by 3 px, thickening to 2 px on hover.
 - **External links:** a Phosphor arrow-up-right icon plus visually hidden "(opens in a new tab)".
@@ -453,12 +453,12 @@ The site models what it claims. Every state in `content.md` section 8 has a desi
 | 404, unknown case study | A sheet in the site layout with a title block reading "Sheet not found". `heading-1`: "This page doesn't exist." A list of the four case studies and a link home. |
 | Specimen loading | The server renders each specimen at the last moment of its script, so before JavaScript arrives the plate already shows real content, no skeleton (decision 42). Inside a specimen, every change of state shows a hatched skeleton of its screen first. |
 | Specimen crashed | Contained to that plate (`catchError` from `next/error`): "This demo stopped working." in `title`, plus a Reload demo button. The caption, the plate text and "Show the thinking" stay. |
-| No JavaScript | Every word is present. Each plate shows its final state as real HTML, not an image, with "This demo needs JavaScript. Here's how it ends." Controls that need JavaScript are hidden (`data-js` on `<html>`); "Show the thinking" is a native `<details>`, so it still opens. |
+| No JavaScript | Every word is present. Each plate shows its final state as real HTML, not an image, with "This demo needs JavaScript. Here's how it ends." Controls that need JavaScript are hidden (`data-js` on `<html>`): the theme toggle, the Email me button with its drawing and notes (the address, "Open mail app" and résumé link stay), and the menu button, so phones show the section links in the nav instead. Buttons inside a mock are disabled but keep their look. "Show the thinking" is a native `<details>`, so it still opens. |
 | Fonts loading | A size-matched fallback, so no layout shift. |
 | Email button: hover | Fill lightens 8%, at `fast` |
 | Email button: pressed | `scale(0.97)` at `press` |
 | Email button: clicked | Copies the address, and the label becomes "Copied" with a check for 2 s, announced politely. Opening the mail app is offered as a separate "Open mail app" text link. |
-| Email button: copy blocked | The address text is selected, and the label reads "Press Ctrl+C to copy" (⌘C on Mac). |
+| Email button: copy blocked | The address text is selected, and the label reads "Press Ctrl+C to copy" (⌘C on Mac), or "Address selected" on touch devices, which have no shortcut but offer Copy on the selection. |
 | Bad specimen input | Inline under the field, in `stop` with an icon, linked with `aria-describedby`: "Enter an amount above ₹0." Never a browser alert. |
 | Disabled controls | 50% opacity, `not-allowed` cursor, still focusable, with the reason shown inline or in a tooltip that also opens on focus. |
 | Empty results | Says what's empty and gives one way back ("No payouts for this RTO in August. Back to August"). |

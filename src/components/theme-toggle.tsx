@@ -19,7 +19,7 @@ export function ThemeToggle() {
       type="button"
       aria-label={theme ? LABEL[theme] : "Switch colour theme"}
       onClick={() => setTheme(getTheme() === "dark" ? "light" : "dark")}
-      className="icon-button *:col-start-1 *:row-start-1 *:transition-[opacity,rotate,scale] *:duration-(--duration-base) *:ease-out"
+      className="needs-js icon-button *:col-start-1 *:row-start-1 *:transition-[opacity,rotate,scale] *:duration-(--duration-base) *:ease-out"
     >
       <Sun
         aria-hidden="true"

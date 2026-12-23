@@ -285,3 +285,15 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 
 - **Decision:** A fourth stamp, GitHub, linking the profile (not individual projects), drawn as code brackets. The stamps sit at 165°, 115°, 65° and 15°; the top two draft first. The contact paragraph links it too.
 - **Why:** Prashant's call, settling the open question of where the GitHub link goes.
+
+### 46. The hero never depends on JavaScript to be seen
+
+- **Decision:** The headline and intro rise in with CSS alone, as soon as the page paints. The email button still waits for its drawing, but shows finished if the drawing code has not taken over within 3 seconds.
+- **Why:** A test with blocked scripts showed an empty hero, and on a slow phone the headline waited for the whole JavaScript bundle. That broke the rule that text never waits on an animation.
+- **Changes decision 22:** The text no longer waits for the tab to be visible or the font to load. The drawing still does.
+
+### 47. Specimen B describes what the visitor did, and starts fresh for them
+
+- **Decision:** Once the visitor takes over, the narration follows their last action and the current permissions. Switching people from the finished demo starts with the permission not given. The owner's Dealer settings page has real (invented) content.
+- **Why:** After giving the permission, the button turned on while the narration still said approving was off. The script also ends with the permission given, so the "Try" line asked for something already done.
+- **Rejected:** Starting fresh on every first action. "Approve payout" on the finished demo would then approve without the permission.

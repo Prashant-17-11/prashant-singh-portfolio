@@ -9,7 +9,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="grid gap-8 pt-12 pb-24 [grid-template-areas:'head'_'draft'_'sub'] lg:grid-cols-[minmax(0,var(--container-text))_1fr] lg:gap-x-16 lg:gap-y-6 lg:pt-24 lg:[grid-template-areas:'head_draft'_'sub_draft']"
+      className="grid grid-cols-1 gap-8 pt-12 pb-24 [grid-template-areas:'head'_'draft'_'sub'] lg:grid-cols-[minmax(0,var(--container-text))_1fr] lg:gap-x-16 lg:gap-y-6 lg:pt-24 lg:[grid-template-areas:'head_draft'_'sub_draft']"
     >
       <h1 id="hero-heading" className="type-display [grid-area:head]">
         {HERO.headline.map((line, i) => (

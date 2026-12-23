@@ -124,7 +124,7 @@ export const PROJECTS: Project[] = [
     cardLine:
       "A personal finance app that keeps your data in your own Google Sheet.",
     caption: "Log one expense and follow it through the app.",
-    meta: "Mobile app, launching on Google Play in December 2026. Designer and engineer, solo.",
+    meta: "Mobile app, coming soon to Google Play. Designer and engineer, solo.",
     device: "phone",
     beta: true,
   },

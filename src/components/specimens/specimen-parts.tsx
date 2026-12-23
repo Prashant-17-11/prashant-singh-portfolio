@@ -91,7 +91,7 @@ export function Segmented<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className="inline-flex rounded-lg border border-rule p-0.5"
+      className="inline-flex max-w-full flex-wrap rounded-lg border border-rule p-0.5"
     >
       {options.map((option) => (
         <button

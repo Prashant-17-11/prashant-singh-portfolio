@@ -11,6 +11,7 @@ import {
 } from "@/components/specimens/specimen-parts";
 import { SpecimenPin } from "@/components/specimens/thinking";
 import { useSpecimen } from "@/components/specimens/use-specimen";
+import { useHydrated } from "@/lib/use-hydrated";
 import {
   PAYOUT_DUE,
   PERMISSIONS_COPY as COPY,
@@ -20,10 +21,12 @@ import {
 } from "@/content/specimens/permissions";
 import {
   END,
+  INITIAL,
   MOMENTS,
   RELOAD,
   apply,
   can,
+  narrate,
   narrationKey,
   reloads,
   rupees,
@@ -50,21 +53,27 @@ export function PermissionsSpecimen({
   const [mode, setMode] = useState<Mode>("today");
   const specimen = useSpecimen({ end: END, moments: MOMENTS, radius: 12 });
   /* Once the visitor acts, their state replaces the script's */
-  const [manual, setManual] = useState<State | null>(null);
+  const [manual, setManual] = useState<{ state: State; last: Action } | null>(
+    null,
+  );
   const [manualLoading, setManualLoading] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const script = scriptAt(mode, specimen.t);
-  const state = manual ?? script.state;
+  const state = manual?.state ?? script.state;
   const loading = specimen.loading || (manual ? manualLoading : script.loading);
 
   const act = (action: Action) => {
     specimen.pause();
     setNotice(null);
-    setManual(apply(state, action, mode));
-    if (reloads(action, mode)) {
+    /* The script ends with the permission given. Switching people from there
+       starts fresh, so the visitor can give it themselves. */
+    const fresh = !manual && specimen.ended && action.type === "person";
+    const from = fresh ? INITIAL : state;
+    setManual({ state: apply(from, action, mode), last: action });
+    if (reloads(from, action, mode)) {
       clearTimeout(timer.current);
       setManualLoading(true);
       timer.current = setTimeout(() => setManualLoading(false), RELOAD * 1000);
@@ -77,11 +86,8 @@ export function PermissionsSpecimen({
   };
 
   const line = COPY.narration[narrationKey(specimen.t)];
-  /* Once the visitor takes over, the line describes who they're looking at */
   const narration = manual
-    ? state.page === "settings" && !can(state).openSettings
-      ? COPY.narration.settings
-      : COPY.narration[state.person]
+    ? narrate(state, manual.last, mode)
     : typeof line === "string"
       ? line
       : line[mode];
@@ -90,7 +96,7 @@ export function PermissionsSpecimen({
     <>
       <figure className="min-w-0 lg:col-span-2">
         <ResizableBrowser
-          address="dealer-portal.example/policies"
+          address={`dealer-portal.example/${state.page}`}
           wrapFrame={(frame) => (
             <InkStage specimen={specimen}>{frame}</InkStage>
           )}
@@ -217,7 +223,7 @@ function Portal({
             onBack={() => act({ type: "page", page: "policies" })}
           />
         ) : state.page === "settings" ? (
-          <p className="type-annotation text-ink-muted">{COPY.nav.settings}</p>
+          <SettingsPage granted={state.granted} />
         ) : (
           <PoliciesPage
             state={state}
@@ -240,10 +246,12 @@ function NavItem({
   onClick: () => void;
   children: React.ReactNode;
 }) {
+  const hydrated = useHydrated();
   return (
     <li>
       <button
         type="button"
+        disabled={!hydrated}
         aria-current={current ? "page" : undefined}
         onClick={onClick}
         className="min-h-9 w-full rounded-md px-2 text-left type-label text-ink-muted transition-colors duration-(--duration-fast) hover:text-ink aria-[current=page]:bg-paper aria-[current=page]:text-ink"
@@ -266,6 +274,7 @@ function PoliciesPage({
   setNotice: (notice: string | null) => void;
 }) {
   const allowed = can(state);
+  const hydrated = useHydrated();
   const issueReason = "issue-reason";
 
   return (
@@ -280,6 +289,7 @@ function PoliciesPage({
             <SpecimenPin n={1} />
             <button
               type="button"
+              disabled={!hydrated}
               aria-disabled={!allowed.issuePolicy}
               aria-describedby={allowed.issuePolicy ? undefined : issueReason}
               onClick={() =>
@@ -287,8 +297,8 @@ function PoliciesPage({
               }
               className={
                 allowed.issuePolicy
-                  ? "button-primary justify-center"
-                  : "button-secondary justify-center"
+                  ? "mock-button button-primary justify-center"
+                  : "mock-button button-secondary justify-center"
               }
             >
               {COPY.policies.issue}
@@ -389,6 +399,7 @@ function PolicyTable({ showCommission }: { showCommission: boolean }) {
 
 function Payout({ state, act }: { state: State; act: (a: Action) => void }) {
   const allowed = can(state);
+  const hydrated = useHydrated();
   if (!allowed.seePayout) {
     return (
       <p className="rounded-md border border-dashed border-rule p-3 type-micro text-ink-muted">
@@ -421,10 +432,11 @@ function Payout({ state, act }: { state: State; act: (a: Action) => void }) {
         ) : (
           <button
             type="button"
+            disabled={!hydrated}
             aria-disabled={!allowed.approvePayout}
             aria-describedby={reason ? reasonId : undefined}
             onClick={() => allowed.approvePayout && act({ type: "approve" })}
-            className="button-secondary w-full justify-center"
+            className="mock-button button-secondary w-full justify-center"
           >
             {COPY.payout.approve}
           </button>
@@ -436,6 +448,35 @@ function Payout({ state, act }: { state: State; act: (a: Action) => void }) {
         )}
       </div>
     </section>
+  );
+}
+
+/* Read only: enough to show what the other two people can't open */
+function SettingsPage({ granted }: { granted: boolean }) {
+  const { settings, people, dealer, nav } = COPY;
+  return (
+    <div className="max-w-text">
+      <h4 className="type-heading-3">{nav.settings}</h4>
+      <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-3 type-annotation">
+        <dt className="text-ink-muted">{settings.dealership}</dt>
+        <dd>{dealer}</dd>
+        <dt className="text-ink-muted">{settings.payoutAccount}</dt>
+        <dd>{settings.payoutAccountValue}</dd>
+        <dt className="text-ink-muted">{settings.access}</dt>
+        <dd>
+          <ul className="grid gap-1">
+            {(Object.keys(people) as Person[]).map((id) => (
+              <li key={id}>
+                {people[id].name}, {people[id].role}
+                {id === "accountant" && granted && (
+                  <span className="text-ink-muted">, {settings.extra}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </dd>
+      </dl>
+    </div>
   );
 }
 
@@ -495,7 +536,7 @@ function AdminPanel({
       >
         <SpecimenPin n={3} />
         <span className="type-annotation">{COPY.admin.permission}</span>
-        <span className="needs-js flex items-center gap-3">
+        <span className="needs-js flex flex-wrap items-center gap-3">
           {on && (
             <span className="inline-flex items-center gap-1 type-micro text-ok">
               <Check aria-hidden="true" size={14} weight="bold" />

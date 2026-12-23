@@ -48,6 +48,12 @@ export const PERMISSIONS_COPY = {
     title: "This view isn’t available for your account.",
     body: "Ask your owner or admin if you need it.",
     back: "Back to Policies",
+    /* The page itself, for someone who may open it */
+    dealership: "Dealership",
+    payoutAccount: "Payout account",
+    payoutAccountValue: "Ending 4821",
+    access: "People with access",
+    extra: "can also approve payouts under ₹50,000",
   },
 
   admin: {
@@ -83,6 +89,21 @@ export const PERMISSIONS_COPY = {
     settings:
       "Ravi opens a link to Dealer settings, a page his account can’t use.",
     back: "Back on Policies. The server checks every action too; the screen only reflects it.",
+
+    /* Once the visitor takes over (narrate in the specimen's model) */
+    remove:
+      "An admin takes the permission back. Ravi’s button turns off again and says who to ask.",
+    approve: "The payout is approved.",
+    ownerApproved:
+      "Anita, the owner, sees commission and the payout, which is already approved.",
+    accountantGranted:
+      "Ravi, the accountant, can now approve payouts under ₹50,000. Issuing is still off, with its reason.",
+    accountantApproved:
+      "Ravi, the accountant, sees that the payout is approved. Issuing is still off, with its reason.",
+    settingsOpen:
+      "Anita, the owner, can open Dealer settings. For anyone else, the same link shows a clear message.",
+    settingsBlocked: (name: string) =>
+      `${name} opens a link to Dealer settings, a page this account can’t use.`,
   },
 };
 

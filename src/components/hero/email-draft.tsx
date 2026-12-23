@@ -21,6 +21,7 @@ type Geometry = { x: number; y: number; w: number; h: number };
    finds this already true and shows the finished drawing (DESIGN.md, motion). */
 let playedThisLoad = false;
 
+/* The drawing is in px, and so is the room kept for it (pt, pl on the wrapper) */
 const EXTEND = 16; /* construction lines run past the corners */
 const DIM_GAP = 24; /* the height dimension sits this far left of the button */
 
@@ -46,6 +47,15 @@ function heightDimension({ x, y, h }: Geometry) {
 
 function radiusLeader({ x, y }: Geometry) {
   return `M${x + 2.5} ${y + 2.5}L${x - 12} ${y - 12}H${x - 28}`;
+}
+
+/* Copying was blocked, so the address is selected instead. Touch devices have
+   no copy shortcut: their own Copy menu works on the selection. */
+function selectedMessage() {
+  if (window.matchMedia("(pointer: coarse)").matches) return "Address selected";
+  return /Mac/.test(navigator.userAgent)
+    ? "Press ⌘C to copy"
+    : "Press Ctrl+C to copy";
 }
 
 export function EmailDraft({
@@ -123,6 +133,8 @@ export function EmailDraft({
       settle();
       return;
     }
+    /* Takes over from the head script's 3 s fallback (layout.tsx) */
+    root.dataset.hero = "ready";
 
     void (async () => {
       await whenReadyToDraw();
@@ -191,15 +203,18 @@ export function EmailDraft({
         window.getSelection()?.removeAllRanges();
         window.getSelection()?.addRange(range);
       }
-      const mac = /Mac|iPhone|iPad/.test(navigator.userAgent);
-      setStatus(mac ? "Press ⌘C to copy" : "Press Ctrl+C to copy");
+      setStatus(selectedMessage());
     }
   }
 
   const g = geometry;
+  const at = email.indexOf("@") + 1;
 
   return (
-    <div ref={wrap} className="relative justify-self-start pt-8 pl-12">
+    <div
+      ref={wrap}
+      className="relative justify-self-start pt-[32px] pl-[48px] no-js:p-0"
+    >
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 size-full overflow-visible"
@@ -262,7 +277,7 @@ export function EmailDraft({
           ref={button}
           type="button"
           onClick={copyAddress}
-          className="button-primary hero-button"
+          className="needs-js button-primary hero-button"
         >
           <span
             ref={ink}
@@ -282,11 +297,17 @@ export function EmailDraft({
       </div>
 
       <p className="mt-3 flex flex-wrap items-baseline gap-x-3 type-annotation text-ink-muted">
-        <span className="inline-flex items-center gap-2">
-          <span ref={address}>{email}</span>
+        {/* On phones the address may break, after the @ if that's enough; it
+            still copies as one word */}
+        <span className="min-w-0 max-sm:wrap-anywhere sm:whitespace-nowrap">
+          <span ref={address}>
+            {email.slice(0, at)}
+            <wbr className="sm:hidden" />
+            {email.slice(at)}
+          </span>
           <span
             aria-hidden="true"
-            className="hero-callout pin"
+            className="needs-js hero-callout ml-2 pin align-middle"
             style={{ "--i": 1 } as React.CSSProperties}
           >
             2
@@ -316,7 +337,7 @@ export function EmailDraft({
 
       <ol
         aria-label="Notes on the email button"
-        className="mt-8 grid max-w-80 gap-3 type-annotation text-ink-muted"
+        className="needs-js mt-8 grid max-w-80 gap-3 type-annotation text-ink-muted"
       >
         {notes.map((note, i) => (
           <li

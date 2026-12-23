@@ -20,13 +20,13 @@ export default function Home() {
       <section
         id="contact"
         aria-labelledby="contact-heading"
-        className="grid items-center gap-x-16 gap-y-10 py-12 xl:grid-cols-[minmax(0,var(--container-text))_minmax(0,1fr)]"
+        className="grid grid-cols-1 items-center gap-x-16 gap-y-10 py-12 xl:grid-cols-[minmax(0,var(--container-text))_minmax(0,1fr)]"
       >
         <div>
           <h2 id="contact-heading" className="type-heading-2">
             Contact
           </h2>
-          <p className="mt-4 max-w-text type-body">
+          <p className="mt-4 max-w-text type-body max-sm:wrap-anywhere">
             Email is the best way to reach me:{" "}
             <TextLink href={`mailto:${CONTACT.email}`}>
               {CONTACT.email}

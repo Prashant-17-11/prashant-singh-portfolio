@@ -9,7 +9,7 @@ export function SelectedWork() {
       </h2>
       <p className="mt-4 max-w-text type-body text-ink-muted">{WORK_INTRO}</p>
 
-      <div className="mt-10 grid gap-10">
+      <div className="mt-10 grid grid-cols-1 gap-10">
         {PROJECTS.map((project, i) => (
           <Plate key={project.id} project={project} fig={i + 1} />
         ))}

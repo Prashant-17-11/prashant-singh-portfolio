@@ -10,7 +10,7 @@ export const HERO = {
   notes: [
     "Copies my address and says “Copied” for 2\u00a0seconds.",
     "If the browser blocks copying, it selects the address instead, so it can be copied by hand.",
-    "44\u00a0px tall, so it’s easy to tap. Corners at 8\u00a0px, like every button on the site.",
+    "44\u00a0px tall, so it’s easy to tap. Corners at 8\u00a0px, like the site’s other main buttons.",
   ],
 } as const;
 
@@ -147,7 +147,7 @@ export const JOURNEY: Chapter[] = [
   {
     when: "Next",
     title: "What’s next",
-    copy: "A product frontend role on the way to tech lead, and Swa on Google Play in December.",
+    copy: "A product frontend role on the way to tech lead, and Swa on Google Play soon.",
     skills: [],
     lanes: ["main", "branch"],
   },

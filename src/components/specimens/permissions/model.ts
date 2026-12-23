@@ -1,5 +1,6 @@
 import {
   PAYOUT_DUE,
+  PERMISSIONS_COPY as COPY,
   type Mode,
   type Person,
 } from "@/content/specimens/permissions";
@@ -37,8 +38,7 @@ export type Action =
   | { type: "grant"; on: boolean }
   | { type: "approve" };
 
-/* What changing state means. Changes that need the server's answer (a person,
-   a page, permissions) show the skeleton first; approving doesn't. */
+/* What changing state means */
 export function apply(state: State, action: Action, mode: Mode): State {
   switch (action.type) {
     case "person":
@@ -53,8 +53,14 @@ export function apply(state: State, action: Action, mode: Mode): State {
       return { ...state, approved: true };
   }
 }
-export const reloads = (action: Action, mode: Mode) =>
-  action.type !== "approve" && !(action.type === "grant" && mode === "2023");
+
+/* Changes that need the server's answer (a person, a page) show the skeleton
+   first; approving doesn't. A permission change reloads only the accountant's
+   screen, and in 2023 it changed nothing until a release. */
+export const reloads = (state: State, action: Action, mode: Mode) =>
+  action.type === "grant"
+    ? mode === "today" && state.person === "accountant"
+    : action.type !== "approve";
 
 /* What each person can see and do: fixed roles, plus per person grants */
 export function can(state: State) {
@@ -97,7 +103,7 @@ export function scriptAt(mode: Mode, t: number) {
   for (const { t: at, action } of SCRIPT) {
     if (at > t) break;
     state = apply(state, action, mode);
-    if (reloads(action, mode)) loadingUntil = at + RELOAD;
+    if (reloads(state, action, mode)) loadingUntil = at + RELOAD;
   }
   return { state, loading: t < loadingUntil };
 }
@@ -111,6 +117,24 @@ export function narrationKey(t: number) {
   if (t >= 4.2) return "accountant";
   if (t >= FIRST_LOAD) return "owner";
   return "checking";
+}
+
+/* The line once the visitor has taken over: what their last action did, or
+   else what the person on screen can see and do now */
+export function narrate(state: State, action: Action, mode: Mode) {
+  const lines = COPY.narration;
+  if (action.type === "grant")
+    return action.on ? lines.grant[mode] : lines.remove;
+  if (action.type === "approve") return lines.approve;
+  if (state.page === "settings")
+    return can(state).openSettings
+      ? lines.settingsOpen
+      : lines.settingsBlocked(COPY.people[state.person].name);
+  if (state.person === "owner")
+    return state.approved ? lines.ownerApproved : lines.owner;
+  if (state.person === "executive") return lines.executive;
+  if (state.approved) return lines.accountantApproved;
+  return can(state).approvePayout ? lines.accountantGranted : lines.accountant;
 }
 
 export const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;

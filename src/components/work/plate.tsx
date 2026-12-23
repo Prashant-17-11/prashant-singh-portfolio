@@ -82,7 +82,9 @@ export function Plate({ project, fig }: { project: Project; fig: number }) {
       </header>
 
       {Specimen ? (
-        <div className={`grid gap-x-8 gap-y-6 md:items-start ${layout.grid}`}>
+        <div
+          className={`grid grid-cols-1 gap-x-8 gap-y-6 md:items-start ${layout.grid}`}
+        >
           <SpecimenBoundary
             intro={intro}
             caption={caption}
@@ -91,7 +93,7 @@ export function Plate({ project, fig }: { project: Project; fig: number }) {
             <Specimen intro={intro} caption={caption} />
           </SpecimenBoundary>
           <div
-            className={`grid max-w-text content-start gap-6 ${layout.thinking}`}
+            className={`grid max-w-text grid-cols-1 content-start gap-6 ${layout.thinking}`}
           >
             {project.thinking && <Thinking notes={project.thinking} />}
             {comingSoon}
@@ -101,8 +103,8 @@ export function Plate({ project, fig }: { project: Project; fig: number }) {
         <div
           className={
             phone
-              ? "grid gap-8 md:grid-cols-[17.5rem_1fr] md:items-start"
-              : "grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start"
+              ? "grid grid-cols-1 gap-8 md:grid-cols-[17.5rem_1fr] md:items-start"
+              : "grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start"
           }
         >
           <figure>

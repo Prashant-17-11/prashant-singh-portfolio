@@ -16,8 +16,10 @@ const schibsted = Schibsted_Grotesk({
 /* Runs before first paint. Marks that JavaScript runs (data-js: controls that
    need it are hidden without it), applies a saved theme (without one, CSS
    follows the system), and marks the hero to be drafted unless motion is
-   reduced, so the email button never shows finished for a moment first. */
-const headScript = `(function(){var d=document.documentElement;d.dataset.js="";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.hero="draft"})()`;
+   reduced, so the email button never shows finished for a moment first. If the
+   drawing hasn't taken over within 3 s (scripts slow or failed), the mark is
+   removed and the finished button shows. */
+const headScript = `(function(){var d=document.documentElement;d.dataset.js="";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.hero="draft";setTimeout(function(){if(d.dataset.hero==="draft")delete d.dataset.hero},3000)}})()`;
 
 export const metadata: Metadata = {
   title: "Prashant Singh, Product-minded Frontend Engineer",

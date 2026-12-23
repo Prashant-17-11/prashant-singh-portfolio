@@ -15,7 +15,7 @@ export function Journey() {
 
       <div className="journey-track relative mt-10 xl:grid xl:grid-cols-[minmax(0,var(--container-text))_minmax(0,1fr)] xl:gap-x-16">
         <JourneyLine />
-        <ol className="grid max-w-text gap-12 pl-8 md:pl-10">
+        <ol className="grid max-w-text grid-cols-1 gap-12 pl-8 md:pl-10">
           {JOURNEY.map(({ when, dateTime, title, copy, lesson, skills }) => (
             <li key={title}>
               <h3 data-node className="type-heading-3">

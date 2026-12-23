@@ -35,7 +35,7 @@ export function MobileMenu({ current }: { current: SectionId | null }) {
         aria-haspopup="dialog"
         aria-controls="site-menu"
         onClick={() => dialog.current?.showModal()}
-        className="icon-button md:hidden"
+        className="needs-js icon-button md:hidden"
       >
         <MenuIcon open={false} />
       </button>

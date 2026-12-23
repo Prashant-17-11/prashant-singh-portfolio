@@ -55,13 +55,14 @@ export function SiteNav() {
     <header className="sticky top-3 z-40 mt-3 px-4 md:px-6">
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-page items-center justify-between gap-4 rounded-xl border border-rule bg-paper/80 py-2 pr-2 pl-4 backdrop-blur-md"
+        className="mx-auto flex max-w-page items-center justify-between gap-4 rounded-xl border border-rule bg-paper/80 py-2 pr-2 pl-4 backdrop-blur-md no-js:flex-wrap no-js:gap-y-0"
       >
         <Link href="/" className="py-2 type-label">
           Prashant Singh
         </Link>
 
-        <ul className="hidden items-center gap-6 md:flex">
+        {/* Without JavaScript the menu can't open, so phones get the links */}
+        <ul className="hidden items-center gap-6 md:flex no-js:flex">
           {SECTIONS.map((section) => (
             <li key={section.id}>
               <Link
