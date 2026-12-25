@@ -50,7 +50,7 @@ const PINS = [
 ];
 
 const NOTES = [
-  "A skip on every step, and at most three steps before Google.",
+  "Only two questions before Google, and you can skip both.",
   "No server. Your data lives on your phone and in your own Sheet.",
   "Asks only for the file it creates, not every sheet you own.",
 ];

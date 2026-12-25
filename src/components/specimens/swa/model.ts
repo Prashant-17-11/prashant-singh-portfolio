@@ -45,7 +45,8 @@ export type State = {
   arrived: string[];
   /* Each spoiled row's last amount that could be read, to put it back */
   readable: Record<string, string>;
-  draft: { amount: string; category: string | null } | null;
+  /* `tried`: Save was pressed, so what is missing gets a message */
+  draft: { amount: string; category: string | null; tried: boolean } | null;
   /* The entry Undo would remove */
   toast: string | null;
   logged: number;
@@ -68,6 +69,18 @@ export function readAmount(text: string): number | null {
   const amount = Number(clean);
   return amount > 0 ? amount : null;
 }
+
+/* What the app's amount field keeps: digits and the first point, with at most
+   two decimals. Six digits before the point are enough here. */
+export function typedAmount(text: string): string {
+  const [whole, ...rest] = text.replace(/[^\d.]/g, "").split(".");
+  const digits = whole.replace(/^0+(?=\d)/, "").slice(0, 6);
+  return rest.length ? `${digits || "0"}.${rest.join("").slice(0, 2)}` : digits;
+}
+
+/* The amount in the log sheet; "50." is still 50 */
+export const draftAmount = (text: string) =>
+  readAmount(text.replace(/\.$/, ""));
 
 const NEEDED: ColumnKey[] = ["id", "date", "type", "amount", "category"];
 
@@ -112,7 +125,9 @@ export function ledger(state: Pick<State, "copy" | "waiting">): Entry[] {
 }
 
 export function totals(entries: Entry[]) {
-  const sum = (list: Entry[]) => list.reduce((all, e) => all + e.amount, 0);
+  /* Added in paise, so decimals never drift */
+  const sum = (list: Entry[]) =>
+    list.reduce((all, e) => all + Math.round(e.amount * 100), 0) / 100;
   const cameIn = sum(entries.filter((e) => e.type === "income"));
   const spent = sum(entries.filter((e) => e.type === "expense"));
   const budget = sum(entries.filter((e) => e.category === BUDGET.category));
@@ -265,7 +280,7 @@ export function apply(state: State, action: Action): State {
     case "open":
       return {
         ...state,
-        draft: { amount: "", category: null },
+        draft: { amount: "", category: null, tried: false },
         toast: null,
         line: "logging",
       };
@@ -277,7 +292,7 @@ export function apply(state: State, action: Action): State {
             ...state,
             draft: {
               ...state.draft,
-              amount: action.text.replace(/\D/g, "").slice(0, 6),
+              amount: typedAmount(action.text),
             },
           }
         : state;
@@ -286,9 +301,11 @@ export function apply(state: State, action: Action): State {
         ? { ...state, draft: { ...state.draft, category: action.name } }
         : state;
     case "save": {
-      const amount = readAmount(state.draft?.amount ?? "");
-      const category = state.draft?.category;
-      if (amount === null || !category) return state;
+      if (!state.draft) return state;
+      const amount = draftAmount(state.draft.amount);
+      const { category } = state.draft;
+      if (amount === null || !category)
+        return { ...state, draft: { ...state.draft, tried: true } };
       const entry: Entry = {
         id: `n${state.logged + 1}s${(state.logged * 7 + 3) % 10}`,
         date: TODAY,

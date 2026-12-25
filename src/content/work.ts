@@ -177,7 +177,16 @@ export const PROJECTS: Project[] = [
           body: "The date and account are already filled in, saving never waits for the network, and a mistake has Undo.",
         },
       ],
-      also: [],
+      also: [
+        {
+          title: "A friend, not a bank.",
+          body: "Money is a sensitive subject, so Swa should feel calm and helpful. Most finance apps are blue, which feels like a bank. Swa is a warm teal, speaks plainly, and never uses red, because red feels like a punishment.",
+        },
+        {
+          title: "Count money in paise, not rupees.",
+          body: "Decimals drift when a computer adds thousands of them; whole numbers don’t. The decision is written down, with the simpler option I turned down.",
+        },
+      ],
       further: [
         {
           title: "Keep a budget in view on Home.",
@@ -188,4 +197,5 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const ALSO = "Also: making two production portals fast to ship.";
+export const ALSO =
+  "Also: making two production portals fast to ship. Production deploys now take about two thirds less time.";

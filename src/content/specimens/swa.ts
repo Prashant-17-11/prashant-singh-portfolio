@@ -81,6 +81,8 @@ export const SWA_COPY = {
     category: "Category",
     filled: "Salary account · Today",
     save: "Save",
+    needAmount: "Enter an amount above ₹0.",
+    needCategory: "Choose a category.",
     close: "Close",
   },
   toast: "Saved on this phone",

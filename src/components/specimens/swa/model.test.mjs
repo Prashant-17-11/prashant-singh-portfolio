@@ -15,6 +15,7 @@ import {
   syncLine,
   target,
   totals,
+  typedAmount,
 } from "./model.ts";
 
 const run = (state, ...actions) =>
@@ -47,6 +48,42 @@ test("an amount is digits above zero", () => {
   assert.equal(readAmount("12.50"), 12.5);
   for (const bad of ["abc", "", "0", "-5", "1e3", "12 abc"])
     assert.equal(readAmount(bad), null, bad);
+});
+
+test("the amount field never turns one amount into another", () => {
+  for (const [typed, kept] of [
+    ["50.75", "50.75"],
+    ["50.", "50."],
+    [".5", "0.5"],
+    ["1.2.3", "1.23"],
+    ["12.345", "12.34"],
+    ["₹1,200", "1200"],
+    ["007", "7"],
+    ["abc", ""],
+  ])
+    assert.equal(typedAmount(typed), kept, typed);
+  const sent = run(INITIAL, ...log("50.75"), "settle");
+  assert.equal(sent.rows.at(-1).amount, "50.75");
+  assert.equal(sums(sent).yours, 56189.25);
+  assert.equal(run(INITIAL, ...log("50.")).waiting[0].entry.amount, 50);
+  const paise = run(INITIAL, ...log("0.1"), "settle", ...log("0.2"), "settle");
+  assert.equal(sums(paise).budget, 5200.3);
+});
+
+test("Save without an amount or a category asks for it and logs nothing", () => {
+  for (const amount of ["", "0", "0.00"]) {
+    const asked = run(INITIAL, ...log(amount));
+    assert.equal(asked.draft.tried, true, amount);
+    assert.equal(asked.waiting.length, 0);
+  }
+  const noCategory = run(
+    INITIAL,
+    "open",
+    { type: "amount", text: "50" },
+    "save",
+  );
+  assert.equal(noCategory.draft.tried, true);
+  assert.equal(run(noCategory, "close", "open").draft.tried, false);
 });
 
 test("a logged entry counts at once, and the numbers stay when it's sent", () => {

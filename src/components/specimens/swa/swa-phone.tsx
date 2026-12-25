@@ -20,8 +20,8 @@ import {
 import { useEffect, useId, useRef } from "react";
 import { MockButton } from "@/components/specimens/dashboards/mock-button";
 import {
+  draftAmount,
   ledger,
-  readAmount,
   recent,
   syncLine,
   totals,
@@ -38,9 +38,12 @@ import {
 } from "@/content/specimens/swa";
 import { useHydrated } from "@/lib/use-hydrated";
 
-const rupees = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
+/* Paise show as two digits, or not at all */
 export const money = (n: number) =>
-  `${n < 0 ? "−" : ""}₹${rupees.format(Math.abs(n))}`;
+  `${n < 0 ? "−" : ""}₹${Math.abs(n).toLocaleString("en-IN", {
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    maximumFractionDigits: 2,
+  })}`;
 
 const dayOf = (date: string) =>
   date === TODAY
@@ -292,6 +295,20 @@ function Tab({
   );
 }
 
+/* What Save still needs, under the field it is about */
+function Missing({ id, children }: { id: string; children: string }) {
+  return (
+    <p
+      id={id}
+      role="alert"
+      className="mt-1 flex items-center gap-1 type-micro text-stop"
+    >
+      <WarningCircle aria-hidden="true" size={14} className="shrink-0" />
+      {children}
+    </p>
+  );
+}
+
 /* A sheet over Home, like the app's: an amount, a category, and Save */
 function LogSheet({
   draft,
@@ -307,7 +324,11 @@ function LogSheet({
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const hydrated = useHydrated();
-  const ready = readAmount(draft.amount) !== null && draft.category !== null;
+  const categories = useRef<HTMLDivElement>(null);
+  const noAmount = draftAmount(draft.amount) === null;
+  const noCategory = draft.category === null;
+  const askAmount = draft.tried && noAmount;
+  const askCategory = draft.tried && noCategory;
 
   /* The script opens this sheet too; only a visitor's own one takes focus */
   useEffect(() => {
@@ -322,7 +343,10 @@ function LogSheet({
         aria-labelledby={`${id}-title`}
         onSubmit={(event) => {
           event.preventDefault();
-          if (ready) close({ type: "save" });
+          if (!noAmount && !noCategory) return close({ type: "save" });
+          act({ type: "save" });
+          if (noAmount) input.current?.focus({ preventScroll: true });
+          else categories.current?.querySelector("button")?.focus();
         }}
         onKeyDown={(event) => {
           if (event.key === "Escape") close({ type: "close" });
@@ -342,43 +366,62 @@ function LogSheet({
           </MockButton>
         </div>
 
-        <label className="type-micro text-ink-muted">
-          {COPY.log.amount}
-          <span className="mt-1 flex items-center gap-1 rounded-md border border-rule px-3 text-[1.5rem]/11 font-medium text-ink focus-within:outline-2 focus-within:outline-pencil">
-            ₹
-            <input
-              ref={input}
-              inputMode="numeric"
-              autoComplete="off"
-              readOnly={!hydrated}
-              value={draft.amount}
-              onChange={(event) =>
-                act({ type: "amount", text: event.target.value })
-              }
-              className="w-full min-w-0 bg-transparent outline-none"
-            />
-          </span>
-        </label>
-
-        <div role="group" aria-label={COPY.log.category} className="flex gap-1">
-          {CATEGORIES.map((name) => (
-            <MockButton
-              key={name}
-              aria-pressed={draft.category === name}
-              onClick={() => act({ type: "category", name })}
-              className="min-h-11 flex-auto rounded-md border border-rule px-2 type-micro aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+        <div>
+          <label className="type-micro text-ink-muted">
+            {COPY.log.amount}
+            <span
+              className={`mt-1 flex items-center gap-1 rounded-md border px-3 ${askAmount ? "border-stop" : "border-rule"} text-[1.5rem]/11 font-medium text-ink focus-within:outline-2 focus-within:outline-pencil`}
             >
-              {name}
-            </MockButton>
-          ))}
+              ₹
+              <input
+                ref={input}
+                inputMode="decimal"
+                aria-invalid={askAmount || undefined}
+                aria-describedby={askAmount ? `${id}-amount` : undefined}
+                autoComplete="off"
+                readOnly={!hydrated}
+                value={draft.amount}
+                onChange={(event) =>
+                  act({ type: "amount", text: event.target.value })
+                }
+                className="w-full min-w-0 bg-transparent outline-none"
+              />
+            </span>
+          </label>
+          {askAmount && (
+            <Missing id={`${id}-amount`}>{COPY.log.needAmount}</Missing>
+          )}
+        </div>
+
+        <div>
+          <div
+            ref={categories}
+            role="group"
+            aria-label={COPY.log.category}
+            aria-describedby={askCategory ? `${id}-category` : undefined}
+            className="flex gap-1"
+          >
+            {CATEGORIES.map((name) => (
+              <MockButton
+                key={name}
+                aria-pressed={draft.category === name}
+                onClick={() => act({ type: "category", name })}
+                className="min-h-11 flex-auto rounded-md border border-rule px-2 type-micro aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+              >
+                {name}
+              </MockButton>
+            ))}
+          </div>
+          {askCategory && (
+            <Missing id={`${id}-category`}>{COPY.log.needCategory}</Missing>
+          )}
         </div>
 
         <p className="type-micro text-ink-muted">{COPY.log.filled}</p>
 
         <MockButton
           type="submit"
-          aria-disabled={!ready}
-          className="min-h-11 rounded-lg bg-ink type-label text-paper aria-disabled:opacity-50"
+          className="min-h-11 rounded-lg bg-ink type-label text-paper"
         >
           {COPY.log.save}
         </MockButton>
