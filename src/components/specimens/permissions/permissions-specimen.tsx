@@ -22,6 +22,7 @@ import {
 } from "@/content/specimens/permissions";
 import {
   END,
+  FIRST_LOAD,
   INITIAL,
   MOMENTS,
   RELOAD,
@@ -52,7 +53,12 @@ export function PermissionsSpecimen({
   caption: React.ReactNode;
 }) {
   const [mode, setMode] = useState<Mode>("today");
-  const specimen = useSpecimen({ end: END, moments: MOMENTS, radius: 12 });
+  const specimen = useSpecimen({
+    end: END,
+    ready: FIRST_LOAD,
+    moments: MOMENTS,
+    radius: 12,
+  });
   /* Once the visitor acts, their state replaces the script's */
   const [manual, setManual] = useState<{ state: State; last: Action } | null>(
     null,

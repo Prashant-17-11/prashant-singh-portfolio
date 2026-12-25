@@ -17,7 +17,10 @@ import {
   type State,
 } from "@/components/specimens/swa/model";
 import { PhoneFrame } from "@/components/work/device-frame";
-import { SwaPhone } from "@/components/specimens/swa/swa-phone";
+import {
+  SwaPhone,
+  SwaPhoneSkeleton,
+} from "@/components/specimens/swa/swa-phone";
 import { SwaSheet } from "@/components/specimens/swa/swa-sheet";
 import { SpecimenPin } from "@/components/specimens/thinking";
 import { SwaTravel } from "@/components/specimens/swa/swa-travel";
@@ -99,10 +102,14 @@ export function SwaSpecimen({
       <figure className="min-w-0 lg:col-span-2">
         <InkStage specimen={specimen}>
           <div className="relative grid grid-cols-1 gap-4 md:grid-cols-[17.5rem_minmax(0,1fr)] md:gap-x-8 lg:grid-rows-[auto_1fr]">
-            <div data-phone className="lg:row-span-2">
+            <div
+              data-phone
+              aria-busy={specimen.loading}
+              className="lg:row-span-2"
+            >
               <PhoneFrame className="h-104 md:h-110 lg:aspect-[390/844] lg:h-auto">
                 {specimen.loading ? (
-                  <div className="size-full rounded-3xl skeleton" />
+                  <SwaPhoneSkeleton />
                 ) : (
                   <SwaPhone state={state} manual={byHand} act={act} />
                 )}

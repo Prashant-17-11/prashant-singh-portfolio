@@ -333,6 +333,7 @@ Screens replace each other with wipes, never crossfades, so two screens' text ne
 - Starts after inking, when 60% of the plate is visible.
 - Pauses on any touch or key press inside the plate, when the plate leaves the screen, and when the tab is hidden.
 - Pause/Play and Reset are always visible (WCAG 2.2.2).
+- Reset does the same in every specimen: a skeleton in the shape of its screen for 600 ms, then it stops on the first screen that is ready to use, never inside a loading step (`ready` in `use-specimen.ts`). Play still tells the story from its start, loading step included.
 - Steps are about 2.5 s apart so each change can be read.
 - Every change of state that asks the server shows its loading skeleton first, the way the real product does: each role switch, permission change or sync. A change the frontend makes alone shows none: regrouping the dashboard's deals is instant, and that is the point (decision 53).
 - State changes use CSS transitions, not keyframes, so they stop cleanly when the visitor takes over.

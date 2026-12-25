@@ -161,6 +161,31 @@ export function SwaPhone({
   );
 }
 
+/* Hatched blocks in the shape of Home, while it loads */
+export function SwaPhoneSkeleton() {
+  return (
+    <div aria-hidden="true" className="flex h-full flex-col bg-raised">
+      <div className="grid gap-1 border-b border-rule px-3 py-2.5">
+        <div className="h-4 w-32 rounded-md skeleton" />
+        <div className="h-4 w-24 rounded-md skeleton" />
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden p-2.5">
+        <div className="h-4 w-44 shrink-0 rounded-md skeleton" />
+        <div className="h-29 shrink-0 rounded-md skeleton" />
+        <div className="h-18 shrink-0 rounded-md skeleton" />
+        <div className="h-4 w-14 shrink-0 rounded-md skeleton" />
+        <div className="min-h-0 flex-1 rounded-md skeleton" />
+      </div>
+      <div className="relative grid h-13 shrink-0 grid-cols-4 place-items-center border-t border-rule">
+        <div className="h-8 w-10 rounded-md skeleton" />
+        <div className="size-12 -translate-y-3 rounded-full skeleton" />
+        <div className="h-8 w-10 rounded-md skeleton" />
+        <div className="h-8 w-10 rounded-md skeleton" />
+      </div>
+    </div>
+  );
+}
+
 function SyncLine({ state }: { state: State }) {
   const line = syncLine(state);
   const Icon = {

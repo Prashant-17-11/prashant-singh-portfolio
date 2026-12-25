@@ -9,7 +9,6 @@ import {
   DIMENSIONS,
   END,
   FIRST_LOAD,
-  INITIAL,
   MOMENTS,
   MONTH,
   RELOAD,
@@ -59,7 +58,12 @@ export function DashboardsSpecimen({
   intro: React.ReactNode;
   caption: React.ReactNode;
 }) {
-  const specimen = useSpecimen({ end: END, moments: MOMENTS, radius: 12 });
+  const specimen = useSpecimen({
+    end: END,
+    ready: FIRST_LOAD,
+    moments: MOMENTS,
+    radius: 12,
+  });
   /* Once the visitor acts, their state replaces the script's */
   const [manual, setManual] = useState<{ state: State; last: Action } | null>(
     null,
@@ -186,8 +190,7 @@ export function DashboardsSpecimen({
             reset: () => {
               /* Back to Leadership's month, ready to use */
               restart();
-              specimen.pause();
-              setManual({ state: INITIAL, last: { type: "follow" } });
+              specimen.reset();
             },
           }}
         />

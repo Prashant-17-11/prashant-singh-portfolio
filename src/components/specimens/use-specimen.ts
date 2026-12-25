@@ -112,11 +112,15 @@ async function ink(
 
 export function useSpecimen({
   end,
+  ready = 0,
   moments,
   radius,
 }: {
   /* Length of the script, in seconds */
   end: number;
+  /* When its first screen can be used: Reset stops here, so a script that opens
+     with a loading step is never left waiting in it */
+  ready?: number;
   /* Times the script's state changes; reduced motion jumps between them */
   moments: number[];
   /* Corner radius of the device frame, for its construction outline */
@@ -156,9 +160,9 @@ export function useSpecimen({
     clearTimeout(timer.current);
     setPlaying(false);
     setLoading(true);
+    clock.current = thenPlay ? 0 : ready;
+    setT(clock.current);
     timer.current = setTimeout(() => {
-      clock.current = 0;
-      setT(0);
       setLoading(false);
       setPlaying(thenPlay);
     }, SKELETON_MS);
@@ -166,8 +170,16 @@ export function useSpecimen({
 
   const play = () => {
     flags.current.autoPaused = false;
-    if (clock.current >= end) restart(true);
-    else setPlaying(true);
+    if (clock.current >= end) {
+      restart(true);
+      return;
+    }
+    /* After Reset, the story still opens with its loading step */
+    if (clock.current === ready) {
+      clock.current = 0;
+      setT(0);
+    }
+    setPlaying(true);
   };
   const pause = () => {
     flags.current.autoPaused = false;
