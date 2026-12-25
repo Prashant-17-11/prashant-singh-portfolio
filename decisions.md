@@ -362,3 +362,10 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **How:** Roles are data in `content/journey.ts`, with months counted from January 2021. The datum line itself turns into the axis, so the line down the page still leads here. Every story is in the page's HTML.
 - **Rejected:** A map of eight points split by product (the first prototype): it lost most of the story, and Selected work already goes by product. Listing each small project: together they are one dashed bar and part of the BTech story.
 - **Supersedes:** The chapters of decisions 5, 40 and 50, and decision 39 from 1180 px.
+
+### 56. ₹ has its own font file
+
+- **Decision:** A 1 KB font file that holds only ₹, with all weights, is cut from Schibsted Grotesk and comes first in the font stack. `next/font` preloads it.
+- **Why:** Google's font puts ₹ in a 21 KB "extended" file, which the browser finds only after the CSS. On a slow phone it arrived late, and the browser painted the hero headline again about 0.6 s later. With that file blocked, the second paint did not occur in any of three loads.
+- **How:** `pyftsubset` (fonttools) with `--unicodes=U+20B9 --layout-features='*' --name-IDs='*'`. The font's licence (SIL OFL) permits this.
+- **Trade-off:** Any other character outside Latin still loads the 21 KB file, so check the network tab after adding one.

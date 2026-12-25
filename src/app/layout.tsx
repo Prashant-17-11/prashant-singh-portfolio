@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { GridPaper } from "@/components/grid-paper";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
@@ -7,11 +8,21 @@ import { SkipLink } from "@/components/skip-link";
 import { SITE_URL } from "@/content/site";
 import "./globals.css";
 
-/* Variable font, self-hosted by next/font. Latin is preloaded; the extended
-   subset (which holds ₹) loads only on pages that use it. */
+/* Variable font, self-hosted by next/font, with Latin preloaded */
 const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
   variable: "--font-schibsted",
+});
+
+/* ₹ alone, cut from the same font (1 KB). It comes first in the font stack, so
+   the 21 KB extended subset that also holds ₹ is never needed. That file came
+   late on slow phones and made the headline paint again (decision 56). */
+const rupee = localFont({
+  src: "./fonts/schibsted-grotesk-rupee.woff2",
+  weight: "400 900",
+  variable: "--font-rupee",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+20B9" }],
 });
 
 /* Runs before first paint. Marks that JavaScript runs (data-js: controls that
@@ -33,7 +44,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={schibsted.variable} suppressHydrationWarning>
+    <html
+      lang="en-IN"
+      className={`${rupee.variable} ${schibsted.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>

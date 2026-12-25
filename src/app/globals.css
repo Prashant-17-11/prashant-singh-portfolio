@@ -44,7 +44,7 @@
 
   /* One typeface; monospace only inside code */
   --font-*: initial;
-  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-rupee), var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Breakpoints: 390 base, 640, 768, 896 (How I work side by side), 1024,

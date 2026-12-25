@@ -571,7 +571,7 @@ function AdminPanel({
       <button
         type="button"
         onClick={() => act({ type: "page", page: "settings" })}
-        className="needs-js mt-3 type-annotation text-pencil underline decoration-1 underline-offset-3 hover:decoration-2"
+        className="needs-js mt-2.5 -mb-0.5 py-0.5 type-annotation text-pencil underline decoration-1 underline-offset-3 hover:decoration-2"
       >
         {COPY.admin.openLink}
       </button>

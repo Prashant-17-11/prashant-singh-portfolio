@@ -87,9 +87,12 @@ export function SwaSheet({
       >
         <thead>
           <tr className="h-8 border-b border-rule">
-            <td className="w-8 border-r border-rule text-center text-ink-muted">
+            <th
+              scope="row"
+              className="w-8 border-r border-rule text-center font-normal text-ink-muted"
+            >
               1
-            </td>
+            </th>
             {columns.map((column) => (
               <th
                 key={column.key}
@@ -127,9 +130,12 @@ export function SwaSheet({
               data-next-row={i === 0 ? "" : undefined}
               className={`h-7 border-b border-rule last:border-b-0 ${i > 0 ? "max-md:hidden" : ""}`}
             >
-              <td className="border-r border-rule text-center text-ink-muted">
+              <th
+                scope="row"
+                className="border-r border-rule text-center font-normal text-ink-muted"
+              >
                 {rows.length + i + 2}
-              </td>
+              </th>
               {columns.map((column) => (
                 <td
                   key={column.key}
@@ -172,9 +178,12 @@ function SheetRow({
       data-row={row.id}
       className={`h-7 border-b border-rule last:border-b-0 ${early ? "max-md:hidden" : ""}`}
     >
-      <td className="border-r border-rule text-center text-ink-muted">
+      <th
+        scope="row"
+        className="border-r border-rule text-center font-normal text-ink-muted"
+      >
         {number}
-      </td>
+      </th>
       {columns.map(({ key }, i) => (
         <td
           key={key}

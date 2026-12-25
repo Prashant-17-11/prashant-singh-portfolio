@@ -528,6 +528,6 @@ Implemented in `src/app/globals.css` (step 2.2).
 - **Easing:** `ease-out`, `ease-in-out` and `ease-sheet` hold the curves from section 6. `ease-in` is removed.
 - **Durations** are CSS variables used as `duration-(--duration-fast)`: `press`, `fast`, `base`, `slow`, `narrative`, `theme-roll`. `--pencil-speed` holds the drawing speed.
 - **Shadow:** `shadow-float`, for floating things only.
-- **Font:** Schibsted Grotesk through `next/font/google`, self-hosted with a size-matched fallback. Latin is preloaded; the extended subset that holds ₹ loads only when a page uses it.
+- **Font:** Schibsted Grotesk through `next/font/google`, self-hosted with a size-matched fallback. Latin is preloaded. ₹ has its own 1 KB file, `src/app/fonts/schibsted-grotesk-rupee.woff2`, cut from the same font and first in the font stack, so the extended subset is never loaded (decision 56).
 - No component sets a raw colour, size or duration. If a value is missing, it's added here first and logged in `decisions.md`.
 - The drafting elements (grid, title block, dimension line, callout, datum line, pencil) are small shared components, built once and reused.

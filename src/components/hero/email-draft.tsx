@@ -296,7 +296,8 @@ export function EmailDraft({
         </TextLink>
       </div>
 
-      <p className="mt-3 flex flex-wrap items-baseline gap-x-3 type-annotation text-ink-muted">
+      {/* The link is 24 px tall for touch, without moving the line */}
+      <p className="mt-3 flex flex-wrap items-baseline gap-x-3 type-annotation text-ink-muted [&>a]:-my-0.5 [&>a]:py-0.5">
         {/* On phones the address may break, after the @ if that's enough; it
             still copies as one word */}
         <span className="min-w-0 max-sm:wrap-anywhere sm:whitespace-nowrap">
