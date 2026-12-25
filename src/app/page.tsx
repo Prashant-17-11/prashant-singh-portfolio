@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ContactArc } from "@/components/contact/contact-arc";
 import { Hero } from "@/components/hero/hero";
 import { HowIWork } from "@/components/how-i-work/how-i-work";
-import { Journey } from "@/components/journey/journey";
+import { CareerMap } from "@/components/journey/career-map";
 import { SelectedWork } from "@/components/work/selected-work";
 import { TextLink } from "@/components/text-link";
 import { CONTACT } from "@/content/site";
@@ -19,7 +19,7 @@ export default function Home() {
 
       <HowIWork />
 
-      <Journey />
+      <CareerMap />
 
       <section
         id="contact"

@@ -2,17 +2,17 @@
 
 import { PencilSimple } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
-import { JOURNEY, JOURNEY_SHAPE } from "@/content/home";
 
-/* The branch line (DESIGN.md motion 5; decision 39). The main lane sits on
-   the datum line; the branch lane on the list's left edge. Geometry comes from
-   each chapter's measured title, rebuilt whenever the list resizes. Drawing is
+/* The branch line, below 1180 px (DESIGN.md motion 5; decisions 39 and 55). The
+   main lane sits on the datum line; the branch lane on the list's left edge.
+   Geometry comes from each role's measured title, rebuilt whenever the list
+   resizes. Drawing is
    scroll-driven in CSS (.jl-* in globals.css): a part draws as it passes 60%
    of the viewport height, so each part only needs its own y range. Without
    scroll-driven animation, or with reduced motion, the line is finished. */
 
 const BEND = 28; /* height of a split or merge curve */
-const LEAD = 20; /* a curve ends this far above the chapter it leads to */
+const LEAD = 20; /* a curve ends this far above the role it leads to */
 
 type Geometry = {
   x0: number;
@@ -32,7 +32,16 @@ function bend(from: number, to: number, y: number) {
 const span = (y0: number, y1: number) =>
   ({ "--y0": `${y0}px`, "--y1": `${y1}px` }) as React.CSSProperties;
 
-export function JourneyLine() {
+export function JourneyLine({
+  lanes: stops,
+  shape: { split, merge, products },
+  className = "",
+}: {
+  /* The lanes with a node at each role, the last one being what's next */
+  lanes: ("main" | "branch")[][];
+  shape: { split: number; merge: number; products: number };
+  className?: string;
+}) {
   const svg = useRef<SVGSVGElement>(null);
   const [g, setG] = useState<Geometry | null>(null);
 
@@ -67,7 +76,6 @@ export function JourneyLine() {
   const parts = (() => {
     if (!g) return null;
     const { x0, x1, ys } = g;
-    const { split, merge, products } = JOURNEY_SHAPE;
     const last = ys.length - 1;
     const splitAt = ys[split] - LEAD;
     const mergeAt = ys[merge] - LEAD;
@@ -122,7 +130,7 @@ export function JourneyLine() {
         aria-hidden="true"
         width={g ? g.x1 + 24 : 0}
         height={g?.height ?? 0}
-        className="pointer-events-none absolute top-0 left-[calc(var(--datum-x)-var(--page-gutter))] overflow-visible"
+        className={`pointer-events-none absolute top-0 left-[calc(var(--datum-x)-var(--page-gutter))] overflow-visible ${className}`}
       >
         {g && parts && (
           <>
@@ -181,9 +189,9 @@ export function JourneyLine() {
               </text>
             ))}
 
-            {JOURNEY.map(({ lanes }, i) =>
+            {stops.map((lanes, i) =>
               lanes.map((lane) => {
-                const next = i === JOURNEY.length - 1;
+                const next = i === stops.length - 1;
                 return (
                   <circle
                     key={`${i}-${lane}`}
@@ -205,7 +213,7 @@ export function JourneyLine() {
       {g && (
         <span
           aria-hidden="true"
-          className="jl-pencil pointer-events-none absolute -top-4 left-[calc(var(--datum-x)-var(--page-gutter))] text-pencil"
+          className={`jl-pencil pointer-events-none absolute -top-4 left-[calc(var(--datum-x)-var(--page-gutter))] text-pencil ${className}`}
           style={
             { "--end": `${parts?.pencilEnd ?? 0}px` } as React.CSSProperties
           }

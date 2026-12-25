@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { CONTACT } from "@/content/site";
-import { prefersReducedMotion } from "@/lib/draw";
+import { useDraftOnView } from "@/lib/use-draft-on-view";
 
 /* Four ways to get in touch, set out on a drafted arc beside the contact
    text (decision 41). As the arc scrolls into view it is drafted like the
@@ -104,34 +103,8 @@ const at = (...w: number[]) =>
 
 const pct = (value: number, of: number) => `${(value / of) * 100}%`;
 
-/* Hide the drawing until most of it is on screen, then play it once */
-function useDraftOnView() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    const box = el.getBoundingClientRect();
-    if (box.top < window.innerHeight && box.bottom > 0) return;
-
-    el.dataset.draft = "waiting";
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        el.dataset.draft = "play";
-        observer.disconnect();
-      },
-      { threshold: 0.6 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return ref;
-}
-
 export function ContactArc() {
-  const ref = useDraftOnView();
+  const ref = useDraftOnView<HTMLElement>();
   const { x, y } = CENTRE;
   return (
     <nav

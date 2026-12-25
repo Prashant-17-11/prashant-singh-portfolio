@@ -29,7 +29,7 @@ export const PROJECTS: Project[] = [
     cardLine: "A field sales app that keeps working when the network doesn’t.",
     caption:
       "Follow one shift through a dead zone and a killed app, first version against today’s.",
-    meta: "Mobile app, 2026. I led it from scratch and ship its store releases.",
+    meta: "Mobile app, 2026. I planned and built it from the first user journeys, and ship its store releases.",
     layout: "beside",
     thinking: {
       pinned: [

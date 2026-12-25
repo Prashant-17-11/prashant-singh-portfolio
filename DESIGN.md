@@ -21,7 +21,7 @@ The design system for the site and the reasoning behind it. Copy lives in `conte
 | Inking (permanent) | The real, working UI replacing its outline |
 | Dimension lines and callouts | Annotations that point at real parts and explain the decision, sometimes with a real measurement ("140 ms press") |
 | Title block | Each case study's identity: sheet number, title, year |
-| Datum line | One static reference line down the left margin that becomes the branch line in the journey |
+| Datum line | One static reference line down the left margin that becomes the time axis (below 1180 px, the branch line) in the journey |
 | Blueprint print | Dark mode: white and pale blue lines on Prussian blue |
 
 **Restraint is the rule.** The drafting language is the one bold element. Type, layout and copy stay quiet so the drawing reads as craft, not costume. If the grid or the pencil ever competes with the words, the grid and the pencil lose.
@@ -114,7 +114,7 @@ Every size lands on a Tailwind step. Each style is defined once as a named utili
 | `display` | 48/48 | 72/72 | 600 | Hero headline only |
 | `heading-1` | 36/40 | 48/48 | 600 | Case study titles, tagline reveal |
 | `heading-2` | 30/36 | 36/40 | 600 | Section headings |
-| `heading-3` | 24/32 | 24/32 | 600 | Project names, journey chapters |
+| `heading-3` | 24/32 | 24/32 | 600 | Project names, journey roles |
 | `title` | 18/28 | 18/28 | 500 | Sub-heads, decision names, the job title in the hero |
 | `body-lg` | 18/28 | 20/28 | 400 | Hero subline, the 30-second version |
 | `body` | 16/26 | 18/28 | 400 | Running text |
@@ -151,7 +151,7 @@ Only these values: 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96 px. The grid's mi
   - **plate** the full content width, edge to edge with the hero and every other section, so the right edges line up under the nav (specimens break out wider than the text)
   - **page** 1200 px (nav and footer)
 - On screens 1180 px and wider, a **margin column** (about 240 px) to the right of the text holds callouts.
-- A **datum line** in `ink-faint` runs down the left page margin from the hero to the footer. It is static everywhere except the journey, where it becomes the scroll-drawn branch line.
+- A **datum line** in `ink-faint` runs down the left page margin from the hero to the footer. It is static everywhere except the journey, where it becomes the time axis of the career map, or the scroll-drawn branch line below 1180 px.
 
 ```
 DESKTOP (≥1180)
@@ -241,14 +241,14 @@ A numbered pin (a 20 px circle in `pencil`, number in `micro`) on the exact part
 
 ### Datum and branch line
 
-1 px `ink-faint` at 50% opacity, static, along the left margin. It's decorative and hidden from assistive tech. In the journey section it becomes the branch line: 2 px, drawn in `pencil` as you scroll, splitting and merging as `content.md` describes. Branch names are written beside it in `annotation` style.
+1 px `ink-faint` at 50% opacity, static, along the left margin. It's decorative and hidden from assistive tech. In the journey section it is drawn over in `pencil`, 2 px. From 1180 px it turns right and becomes the time axis of the career map. Below that it becomes the branch line, which splits and merges as you scroll, with branch names in `micro` along it.
 
 ### Pencil cursor
 
 A small pencil mark, 16 px, that rides the leading edge of a drawing. It appears in exactly three places:
 - while the hero button is drafted
 - while a specimen plate inks in
-- as the head of the journey line
+- as the head of the career map's axis, or of the journey line below 1180 px
 
 It is decorative and hidden from screen readers.
 
@@ -265,7 +265,7 @@ It is decorative and hidden from screen readers.
 | `ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Default for anything entering or responding |
 | `ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Things moving across the screen, the inking wipe |
 | `ease-sheet` | `cubic-bezier(0.32, 0.72, 0, 1)` | Swa bottom sheet |
-| `linear` | | Journey line (tied to scroll), progress |
+| `linear` | | Career map and journey line, progress |
 | `instant` | 0 ms | Keyboard-triggered actions |
 | `press` | 140 ms | Button press, `scale(0.97)` |
 | `fast` | 160 ms | Hover colour, tooltips, small state changes |
@@ -312,7 +312,9 @@ The plate's caption and label are real text from the start; only the drawing ani
 
 **4. Tagline reveal.** Words move from 30% to full `ink` one at a time as they cross a line at 60% of the viewport height. Every word is present in the page and readable by screen readers from the start.
 
-**5. Journey line (journey section only; decision 39).** The main lane sits exactly on the datum line, so the line you've followed down the page is the one that starts drawing; branches step right into the space beside the text. The drawn length follows scroll: a segment draws as it passes 60% of the viewport height, with the pencil at the head of the main lane. Chapter nodes fill with `pencil` as the line reaches them; branch names are written once, along the line where each branch starts. The path is built from the chapters' measured positions and rebuilt on resize. Pure CSS scroll-driven animation; without it, or with reduced motion, the finished line is shown still (no JavaScript fallback). On mobile the lanes sit closer together.
+**5. Career map (journey section only; decisions 39 and 55).** From 1180 px, the datum line turns right and becomes the time axis. The pencil draws it once per page load, in about 3 s, starting when 60% of the map is on screen. Each bar grows as the pencil passes its months. The dashed leader from the chosen bar to its story comes last. The story card never waits for the drawing. When the visitor chooses a role, a new leader draws and the story fades in. Finished and still with reduced motion, without JavaScript, or if the map is on screen when the page loads.
+
+Below 1180 px the line stays vertical. The main lane sits exactly on the datum line, and branches step right into the space beside the text. A segment draws as it passes 60% of the viewport height, with the pencil at the head of the main lane, and nodes fill as the line reaches them. The path is built from the roles' measured positions and rebuilt on resize. Pure CSS scroll-driven animation; without it, or with reduced motion, the finished line is shown still.
 
 **6. Theme switch.** The new theme rolls down the page from top to bottom like a print coming out of the printer (`theme-roll`, using the View Transitions API). Component transitions are turned off during the swap, so nothing animates its colour on its own. Browsers without View Transitions, and reduced motion, switch instantly.
 
@@ -354,7 +356,7 @@ Fewer and gentler, not nothing:
 - **Hero:** shows the finished, annotated button.
 - **Plates:** appear inked.
 - **Specimens:** no autoplay; they show their final state with a Play button.
-- **Journey:** the line is drawn complete.
+- **Journey:** the map and the line are drawn complete.
 - **Tagline:** full colour.
 - **Theme switch:** instant.
 
@@ -428,7 +430,15 @@ Fewer and gentler, not nothing:
 
 ### 7.6 Journey
 
-Chapters sit in the text column, indented just enough to clear the branch lane; the main lane is the datum line in the page margin (decision 39). Each chapter has its date and title in `heading-3`, copy in `body` that says what changed, what it taught and what it led to, then a lesson in `annotation` and `pencil` ("Learned: …") and the skills picked up in `annotation`, `ink-muted` ("Picked up: …"). From 1180 px the lesson and skills sit in the right column, level with the first line of the story, on the same column edge as the hero's button; below that they follow the story (decision 50).
+A map of roles, drawn to scale (decision 55). From 1180 px:
+
+- **Axis:** one month is always the same width, from December 2020 to the end of 2026. "next" is dotted.
+- **Bars:** one button per role, in three rows (Learning, Work, My own). `raised` with a `pencil` outline; the chosen one is filled with `pencil`. A bar shorter than six months has its name on its left. The dashed "Small projects" bar is not a button: the BTech story covers it.
+- **AegisCovenant:** one dimension line over its three titles.
+- **Story card:** under the map, on `raised`. Title, place and dates, story and "Learned" on the left; "What I did" (with links to the figures) and "Picked up" on the right. All cards share one grid cell, so the height never changes. SDE 1 is shown first.
+- **Earlier and Later:** beside the section heading, so they stay in one place. At an end the button is dim (`aria-disabled`) and keeps focus. A polite live region says the chosen role.
+
+Below 1180 px, each role is a heading that opens its story in place, beside the vertical line. SDE 1 is open first, and any number can be open. Without JavaScript, every story shows.
 
 ### 7.6a Contact arc (decision 41)
 

@@ -31,6 +31,7 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 
 ### 5. Curated journey, not a list of repos
 
+- **Changed by decision 55:** the journey is told by role, on a map, not in chapters.
 - **Decision:** The journey is about nine chapters, each backed by one piece of evidence. Early learning repos aren't listed.
 - **Why:** The story is the shift from full stack, to frontend, to product. A repo list buries it.
 
@@ -243,12 +244,14 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 
 ### 39. The journey line grows out of the datum line; still line as the fallback
 
+- **Changed by decision 55:** the vertical line is used below 1180 px only.
 - **Decision:** The journey's main lane is drawn exactly on the datum line, and branches step right into the space beside the text, instead of a separate 64 px gutter. Each branch is labelled once, where it starts. Browsers without scroll-driven animation get the finished line, still, as reduced motion does.
 - **Why:** The line the visitor has followed down the page is the one that starts drawing, which is what "the datum becomes the branch line" meant. A still fallback matches the How I work figure, keeps one behaviour rule across the site, and saves a JavaScript scroll handler. Labels once keep the narrow lanes clean.
 - **Supersedes:** The IntersectionObserver fallback and the 64 px gutter in the original DESIGN.md.
 
 ### 40. The journey tells a story, and the skills stack up beside it
 
+- **Changed by decision 55:** the journey is told by role, on a map, not in chapters.
 - **Changed by decision 50:** the falling-block stack is removed. The chapters and their text stay.
 - **Decision:** Ten chapters (2021 is split into puzzles, then web development), each saying what changed, what it taught and what it led to, in Prashant's own account. Each ends with a one-line lesson and the skills picked up. From 1180 px, those skills fall as four-square falling-block pieces into a pinned "stack" beside the chapters, one piece at a time.
 - **Why:** The first version read as a list of achievements. The thread now is moving steadily towards the person using the software. The stack makes "my tech stack" literal and builds as the story does.
@@ -313,6 +316,7 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 
 ### 50. The falling blocks are gone; each chapter's lesson and skills use the space
 
+- **Changed by decision 55:** the journey is told by role, on a map, not in chapters.
 - **Decision:** The pinned stack of falling blocks beside the journey is removed. From 1180 px, "Learned" and "Picked up" move into that column, level with each story. The stories keep the reading width.
 - **Why:** The blocks repeated skills that each chapter already lists, and competed with the branch line for attention. A figure from a game also sat outside the drafting idea. Notes in the margin are how a drawing explains itself, and the section is shorter.
 - **Rejected:** Letting the stories run the full width. Lines of about 130 characters are hard to read.
@@ -350,3 +354,11 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Wording:** "No Swa server in between", not "No server": Google holds the sheet.
 - **Shortened for the demo:** Undo lasts 7 seconds (10 in the app), and the phone checks the sheet about 2 seconds after each change.
 - **Beyond the real product:** The budget bar on Home. The notes say so under "How I'd take it further".
+
+### 55. The journey is a map of roles, drawn to scale
+
+- **Decision:** "How I got here" shows seven roles on one time axis, instead of ten chapters down the page. From 1180 px each role is a bar, as long as its months, and the chosen one shows its full story under the map. Below that, each role opens in place beside the vertical line.
+- **Why:** Ten chapters took about 2,200 px on a laptop and 3,800 px on a phone, and hid how long each thing lasted. Most visitors look for experience by role. The map answers that at a glance, on about one laptop screen, and the story stays complete for the person who wants it.
+- **How:** Roles are data in `content/journey.ts`, with months counted from January 2021. The datum line itself turns into the axis, so the line down the page still leads here. Every story is in the page's HTML.
+- **Rejected:** A map of eight points split by product (the first prototype): it lost most of the story, and Selected work already goes by product. Listing each small project: together they are one dashed bar and part of the BTech story.
+- **Supersedes:** The chapters of decisions 5, 40 and 50, and decision 39 from 1180 px.
