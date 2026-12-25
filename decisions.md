@@ -340,3 +340,13 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Rejected:** One solid block as Leadership's view: it said nothing that the total above it did not. Both screens in one menu: a role must not see what it cannot open. A running total line: it always rises, so it hides weak days.
 - **Trade-off:** Shapes animate their width and height, which DESIGN.md rules out elsewhere. Scaling them would distort the gaps and corners. They are absolute, so no other layout changes.
 - **Beyond the real product:** The drag. The notes say so under "How I'd take it further". Leadership never sees this change, because it is only tried out.
+
+### 54. Specimen D shows the phone and its sheet side by side, in the site's colours
+
+- **Decision:** The Swa specimen is a phone beside the Google Sheet that holds its data. An entry travels from one to the other, and the visitor can change or break the sheet and see what the phone does. It uses the site's tokens, not Swa's colours, and this is now the rule for every specimen.
+- **Why:** "Your own sheet is the database" is what makes Swa different, and it is only clear when both sides are visible. The first prototype used Swa's real teal, amber and coral. Prashant found that it looked separate from the other plates, on a site that claims to care about consistency.
+- **How:** `swa/model.ts` follows the app's real rules: columns by name, rows by ID, a row it can't read is left out and named, and the numbers come from the last copy of the sheet plus the entries not sent yet. The script and the visitor use the same actions, so the demo can't show what the rules don't do. The inking draws each `[data-device]`, so the phone and the sheet get their own outline.
+- **Rejected:** The first outline (a balance counting down, then a reminder): any finance app could show it. A separate offline scene: Phoenix has it.
+- **Wording:** "No Swa server in between", not "No server": Google holds the sheet.
+- **Shortened for the demo:** Undo lasts 7 seconds (10 in the app), and the phone checks the sheet about 2 seconds after each change.
+- **Beyond the real product:** The budget bar on Home. The notes say so under "How I'd take it further".

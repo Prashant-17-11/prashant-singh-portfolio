@@ -1,7 +1,5 @@
-/* Selected work, from content.md. Case study pages and specimens are added as
-   each is built; until then a plate says so instead of linking anywhere. */
-
-export type Device = "phone" | "browser";
+/* Selected work, from content.md. Case study pages are added as each is built;
+   until then a plate says so instead of linking anywhere. */
 
 /* "Show the thinking": decisions actually made. `pinned` notes point at a part
    of the specimen (numbered pins); `further` holds anything the specimen does
@@ -15,16 +13,14 @@ export type Project = {
   cardLine: string;
   caption: string;
   meta: string;
-  device: Device;
-  /* Made-up address on browser frames: the reserved .example domain only */
-  address?: string;
+  /* The demo beside the plate's text, or across the plate above it */
+  layout: "beside" | "wide";
   beta?: boolean;
-  /* Set once the specimen is built */
-  thinking?: Thinking;
+  thinking: Thinking;
 };
 
 export const WORK_INTRO =
-  "Most of my work sits behind company logins, so each project below will get a working specimen: a small rebuild of one real problem, with invented data.";
+  "Most of my work sits behind company logins, so each project below has a working specimen: a small rebuild of one real problem, with invented data.";
 
 export const PROJECTS: Project[] = [
   {
@@ -34,7 +30,7 @@ export const PROJECTS: Project[] = [
     caption:
       "Follow one shift through a dead zone and a killed app, first version against today’s.",
     meta: "Mobile app, 2026. I led it from scratch and ship its store releases.",
-    device: "phone",
+    layout: "beside",
     thinking: {
       pinned: [
         {
@@ -79,8 +75,7 @@ export const PROJECTS: Project[] = [
     caption:
       "The same policies and payouts screen, seen by an owner, an accountant and an executive.",
     meta: "Web and mobile, 2023 to now. Access control for two portals and an app.",
-    device: "browser",
-    address: "dealer-portal.example/policies",
+    layout: "wide",
     thinking: {
       pinned: [
         {
@@ -116,8 +111,7 @@ export const PROJECTS: Project[] = [
     caption:
       "One month, two readers: the overview, then the deal that’s losing money.",
     meta: "Web app, 2023 to now. BI and finance dashboards over lakhs of rows.",
-    device: "browser",
-    address: "admin-portal.example/overview",
+    layout: "wide",
     thinking: {
       pinned: [
         {
@@ -155,10 +149,42 @@ export const PROJECTS: Project[] = [
     title: "Swa",
     cardLine:
       "A personal finance app that keeps your data in your own Google Sheet.",
-    caption: "Log one expense and follow it through the app.",
+    caption:
+      "Log one expense, follow it into the sheet, then try to break the sheet.",
     meta: "Mobile app, coming soon to Google Play. Designer and engineer, solo.",
-    device: "phone",
+    layout: "wide",
     beta: true,
+    thinking: {
+      pinned: [
+        {
+          title: "Privacy first, so there is no server.",
+          body: "Nobody should have to trust me with their money. Entries live in a Google Sheet in your own Drive, and most people with an Android phone already have a Google account. Trade-off: a sheet can’t search or add up for the app, so the phone does that work.",
+        },
+        {
+          title: "Calm, because money is sensitive.",
+          body: "The app nudges, it doesn’t scold. Amber when you’re close to a limit, coral when you’re over, and always the amount in words. Never an alarm.",
+        },
+        {
+          title: "Full control means you can break it.",
+          body: "It’s your sheet, so you might move a column or mistype an amount. Swa finds columns by name and rows by their ID, leaves out what it can’t read, and tells you what to fix. It never guesses.",
+        },
+        {
+          title: "One ledger on the phone.",
+          body: "Every number comes from the same place: the last copy of the sheet plus the entries not sent yet. So the app works offline and its numbers always agree.",
+        },
+        {
+          title: "Logging must not feel like work.",
+          body: "The date and account are already filled in, saving never waits for the network, and a mistake has Undo.",
+        },
+      ],
+      also: [],
+      further: [
+        {
+          title: "Keep a budget in view on Home.",
+          body: "In the app, Home speaks up only when a budget is close to its limit. Showing the bar all the time is new in this specimen.",
+        },
+      ],
+    },
   },
 ];
 

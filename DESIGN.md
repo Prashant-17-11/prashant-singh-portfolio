@@ -90,11 +90,8 @@ Components only use semantic tokens, never raw hex. Every text pair was measured
 - `pencil` means "a note from me" or "you can use this". Nothing else is blue.
 - No gradient fills or gradient text. The grid is drawn with repeating lines, not colour washes.
 - The grid fades out (masked to about 30% strength) behind the reading column so body text always sits on near-plain paper.
-- **Specimen interiors have their own palette,** separate from site tokens:
-  - While a specimen is being drafted and reviewed, it uses a **neutral product palette**.
-  - Final versions move **closer to each product's real theme** (Swa: forest teal `#2D5A4E`, warm white `#F7F5F2`, amber, coral). This is agreed per specimen.
+- **Specimen interiors use the site's tokens** (decision 54). A specimen takes its layout and words from the product, never its brand colours: ink, paper and the three state colours do every job. This keeps the plates one set, and AA in both themes comes with the tokens. The one exception is the How I work figure, which inks Swa's own screens (motion 7).
   - The dashboard's chart colours follow the dataviz skill and are validated when built.
-  - Every specimen palette must meet AA, in both themes.
 - A contrast check script tests every text and meaningful line pair in both themes, and runs in CI.
 
 ---
@@ -400,10 +397,10 @@ Fewer and gentler, not nothing:
   - **Browser** (permissions, dashboard): a drafted window with a simple top bar and a made-up address (never a real domain).
   - Frames are drawn in the drafting style, not photo-real mockups.
 - The Swa plate carries the beta line under its controls until launch: "Want to try Swa before it launches? Email me." The same line appears in the Swa case study.
-- **Layout:** the device sits beside the text on wide screens (a phone in a 280 px column, a browser in about 60% of the plate) and above it on phones. Browser plates were first drawn full width, which made them about 560 px tall and let two placeholder screens dominate the section.
-- **Browser plates, once built:** the window spans the plate; under it, the controls sit beside the panel they work with (e.g. "Admin portal: edit access"), then the plate text beside "Show the thinking". The window is 384 px tall and scrolls inside, so resizing never moves the page. The dashboard's is the same on desktop, so its controls stay on screen with it; its tablet and mobile layouts are 512 px, because their header takes more rows and the tiles need room to move.
+- **Layout:** the device sits beside the text on wide screens (a phone in a 280 px column) and above it on phones.
+- **Browser plates:** the window spans the plate; under it, the controls sit beside the panel they work with (e.g. "Admin portal: edit access"), then the plate text beside "Show the thinking". The window is 384 px tall and scrolls inside, so resizing never moves the page. The dashboard's is the same on desktop, so its controls stay on screen with it; its tablet and mobile layouts are 512 px, because their header takes more rows and the tiles need room to move.
 - **Resizable browser specimens** (decision 36, widths in decision 44): a drag handle on the browser frame's right edge narrows or widens it between a minimum and maximum width, and the mock inside switches between desktop, tablet and mobile layouts (container queries on the frame, not the window). The handle is also a keyboard slider, Desktop, Tablet and Mobile buttons sit beside it, and a hint ("Drag the edge to resize") shows until first use. On phones, only the buttons. Phone specimens don't resize.
-- **Until a specimen is built,** its plate shows a static placeholder shaped like the future specimen, labelled "Specimen being drafted", and says "Case study coming soon" instead of linking. The section intro says each project *will get* a specimen until they exist.
+- **The Swa plate** spans the plate like a browser one, because it shows two devices: the phone, and the Google Sheet beside it with the controls under the sheet. All of it fits one laptop screen. On tablets the controls sit beside a shorter phone and the sheet goes under both; on phones the phone is 416 px tall and the sheet shows its three newest rows, so a change in the sheet and the phone's answer stay on one screen. Narrow sheets keep only the columns the story needs.
 - Each plate is an `article`; the device and its caption are a `figure` with a `figcaption`.
 - The frame label is always visible.
 - Controls are real buttons, at least 44 px, with visible focus.

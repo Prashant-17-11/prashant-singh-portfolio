@@ -746,7 +746,8 @@
   .plate:has(.note[data-n="1"]:hover) [data-target="1"],
   .plate:has(.note[data-n="2"]:hover) [data-target="2"],
   .plate:has(.note[data-n="3"]:hover) [data-target="3"],
-  .plate:has(.note[data-n="4"]:hover) [data-target="4"] {
+  .plate:has(.note[data-n="4"]:hover) [data-target="4"],
+  .plate:has(.note[data-n="5"]:hover) [data-target="5"] {
     outline-color: var(--color-pencil-soft);
   }
 }
@@ -808,6 +809,27 @@
 @keyframes flow-measure {
   from {
     transform: scaleX(0);
+  }
+}
+
+/* The Swa specimen: the budget's bar, the log sheet, a new row */
+@media (prefers-reduced-motion: no-preference) {
+  .swa-bar {
+    transition:
+      scale 600ms var(--ease-in-out),
+      background-color var(--duration-slow) var(--ease-out);
+  }
+  .swa-sheet-up {
+    animation: swa-up var(--duration-slow) var(--ease-sheet) both;
+  }
+  /* A new row fills in one cell after another */
+  .swa-cell {
+    animation: hiw-in var(--duration-base) var(--ease-out) var(--delay) both;
+  }
+}
+@keyframes swa-up {
+  from {
+    translate: 0 100%;
   }
 }
 

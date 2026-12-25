@@ -26,7 +26,7 @@ import {
 
   Inking: a plate that starts off screen is hidden behind its construction
   lines; when 30% of it comes into view, the pencil draws the device frame and
-  each [data-block] inside it, the real UI wipes in, and the lines fade. A
+  each [data-block] inside it (or each [data-device], when there are several), the real UI wipes in, and the lines fade. A
   plate already on screen at load, or with reduced motion, is shown inked.
 
   Autoplay: after inking, once the device is mostly on screen, the script
@@ -77,13 +77,19 @@ async function ink(
     return rect;
   };
 
-  const frame = outline(target, radius);
+  /* One device, or the marked ones when a specimen shows several */
+  const devices = [...target.querySelectorAll("[data-device]")];
+  const frames = devices.length
+    ? devices.map((el) =>
+        outline(el, parseFloat(getComputedStyle(el).borderRadius) || radius),
+      )
+    : [outline(target, radius)];
   const blocks = [...target.querySelectorAll("[data-block]")].map((el) =>
     outline(el, 6),
   );
 
   await Promise.all([
-    traceChain([frame], job, pencil, 1200),
+    traceChain(frames, job, pencil, 800 + 400 * frames.length),
     ...blocks.map((block, i) =>
       wait(300 + i * 160, job).then(() =>
         traceChain([block], job, undefined, 700),
