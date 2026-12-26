@@ -1,15 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SECTIONS } from "@/content/site";
+import { isCaseStudy } from "@/lib/is-case-study";
 import { useCurrentSection } from "@/lib/use-current-section";
 
 const SECTION_IDS = SECTIONS.map(({ id }) => id);
 
 export function SiteNav() {
-  const current = useCurrentSection(SECTION_IDS);
+  const scrolledTo = useCurrentSection(SECTION_IDS);
+  /* Case studies are part of Work, wherever you are on the page */
+  const current = isCaseStudy(usePathname()) ? "work" : scrolledTo;
 
   return (
     <header className="sticky top-3 z-40 mt-3 px-4 md:px-6">

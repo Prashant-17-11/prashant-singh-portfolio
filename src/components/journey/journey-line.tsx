@@ -51,7 +51,10 @@ export function JourneyLine({
     if (!svg.current || !track || !list) return;
 
     const measure = () => {
-      const origin = svg.current!.getBoundingClientRect();
+      /* Leaving the page hides it, which can fire the observer once more after
+         the drawing is gone */
+      if (!svg.current) return;
+      const origin = svg.current.getBoundingClientRect();
       const titles = [...list.querySelectorAll<HTMLElement>("[data-node]")];
       const ys = titles.map((title) => {
         const r = title.getBoundingClientRect();

@@ -16,7 +16,7 @@ export function CaseStudyPage({
   figures: Record<string, React.ReactNode>;
 }) {
   return (
-    <article className="case-study grid grid-cols-1 gap-x-10 py-12 md:py-16 xl:grid-cols-[11rem_minmax(0,1fr)]">
+    <article className="grid grid-cols-1 gap-x-10 py-12 md:py-16 xl:grid-cols-[11rem_minmax(0,1fr)]">
       <div className="max-xl:hidden">
         <div className="sticky top-24">
           <PartsList

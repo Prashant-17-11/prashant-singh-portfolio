@@ -421,6 +421,7 @@ Fewer and gentler, not nothing:
 - Trade-offs are written inside each decision; there are no coloured warning boxes.
 - Tables use `body`, tabular figures and rules between rows. "Before" is in `ink-muted`, "After" in `ink`.
 - From 1180 px, a sticky list of the page's parts sits in the left margin and marks the current one. Figures keep to the text width, so the page has one right edge. Only a wide demo that must look like a real screen (a browser window) can also use the right margin.
+- The menu marks Work as current on every case study page.
 - Each part has a numbered heading in `heading-3`. A page ends with a link back to Selected work.
 
 ### 7.5 Links and buttons

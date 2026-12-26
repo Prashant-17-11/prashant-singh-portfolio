@@ -272,7 +272,7 @@
 
   /* A case study's text starts after its parts list (11rem and a gap) */
   @media (width >= 73.75rem) {
-    :root:has(.case-study) .grid-paper {
+    .grid-paper[data-page="case-study"] {
       --text-inset: 13.5rem;
     }
   }
