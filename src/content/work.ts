@@ -16,6 +16,8 @@ export type Project = {
   /* The demo beside the plate's text, or across the plate above it */
   layout: "beside" | "wide";
   beta?: boolean;
+  /* The case study's address, once its page exists */
+  caseStudy?: `/work/${string}`;
   thinking: Thinking;
 };
 
@@ -31,6 +33,7 @@ export const PROJECTS: Project[] = [
       "Follow one shift through a dead zone and a killed app, first version against today’s.",
     meta: "Mobile app, 2026. I planned and built it from the first user journeys, and ship its store releases.",
     layout: "beside",
+    caseStudy: "/work/phoenix-force",
     thinking: {
       pinned: [
         {

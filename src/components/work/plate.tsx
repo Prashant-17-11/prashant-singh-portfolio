@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DashboardsSpecimen } from "@/components/specimens/dashboards/dashboards-specimen";
 import { PermissionsSpecimen } from "@/components/specimens/permissions/permissions-specimen";
 import { PhoenixSpecimen } from "@/components/specimens/phoenix/phoenix-specimen";
@@ -72,7 +73,14 @@ export function Plate({ project, fig }: { project: Project; fig: number }) {
           className={`grid max-w-text grid-cols-1 content-start gap-6 ${layout.thinking}`}
         >
           <Thinking notes={project.thinking} />
-          <p className="type-label text-ink-muted">Case study coming soon</p>
+          {project.caseStudy ? (
+            <Link href={project.caseStudy} className="button-primary w-fit">
+              Read the case study
+              <span className="sr-only"> for {project.title}</span>
+            </Link>
+          ) : (
+            <p className="type-label text-ink-muted">Case study coming soon</p>
+          )}
         </div>
       </div>
     </PlateFrame>

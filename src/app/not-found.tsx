@@ -3,13 +3,14 @@ import Link from "next/link";
 import { TextLink } from "@/components/text-link";
 import { TitleBlock } from "@/components/title-block";
 import { SECTIONS } from "@/content/site";
+import { PROJECTS } from "@/content/work";
 
 export const metadata: Metadata = {
   title: "Page not found, Prashant Singh",
 };
 
 /* Every unknown address lands here (DESIGN.md section 8). Lists what does
-   exist; the case studies join this list once they're built. */
+   exist: the home page's sections and each case study that has a page. */
 export default function NotFound() {
   return (
     <section
@@ -29,6 +30,14 @@ export default function NotFound() {
               <TextLink href={`/#${id}`}>{label}</TextLink>
             </li>
           ))}
+          {PROJECTS.map(
+            ({ id, title, caseStudy }) =>
+              caseStudy && (
+                <li key={id}>
+                  <TextLink href={caseStudy}>{title}, case study</TextLink>
+                </li>
+              ),
+          )}
         </ul>
         <p className="mt-10">
           <Link href="/" className="button-primary">
