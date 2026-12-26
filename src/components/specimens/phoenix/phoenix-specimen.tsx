@@ -585,12 +585,28 @@ function ServerPanel({ s }: { s: Snapshot }) {
           <ServerRow
             label={COPY.server.route}
             time={`${server.routeShare}% of the shift`}
+            tag={
+              server.gapMinutes ? (
+                <span
+                  className={
+                    s.version === "first" ? "text-stop" : "text-ink-muted"
+                  }
+                >
+                  {duration(server.gapMinutes)} {COPY.server.gap[s.version]}
+                </span>
+              ) : null
+            }
           />
         </ul>
       )}
     </section>
   );
 }
+
+const duration = (minutes: number) =>
+  minutes < 60
+    ? `${minutes} min`
+    : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
 
 function ServerRow({
   label,

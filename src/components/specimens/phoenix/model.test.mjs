@@ -20,6 +20,13 @@ test("the retry is saved twice only in the first version", () => {
   assert.equal(snapshot("now", T.retry).server.checked, true);
 });
 
+test("the server hears of the gap only when its chunk arrives", () => {
+  assert.equal(snapshot("now", T.restarted).server.gapMinutes, 0);
+  assert.equal(snapshot("now", T.end).server.gapMinutes, 6);
+  assert.equal(snapshot("first", T.closed).server.gapMinutes, 0);
+  assert.equal(snapshot("first", T.end).server.gapMinutes, 111);
+});
+
 test("finished chunks wait in the area with no signal, then are sent", () => {
   assert.equal(snapshot("now", T.signalBack).counts.waiting, 2);
   assert.equal(snapshot("now", T.chunksSent).counts.waiting, 0);

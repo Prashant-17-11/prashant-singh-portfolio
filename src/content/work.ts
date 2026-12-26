@@ -64,7 +64,12 @@ export const PROJECTS: Project[] = [
           body: "Reps can see how much of their day has reached the server and what still waits on the phone, so a problem can be spotted before the shift ends.",
         },
       ],
-      further: [],
+      further: [
+        {
+          title: "Say why there’s a gap.",
+          body: "A gap in the route can look like the rep’s fault. In this specimen the admin portal shows the cause beside it, so a manager sees a phone problem, not a person to question.",
+        },
+      ],
     },
   },
   {

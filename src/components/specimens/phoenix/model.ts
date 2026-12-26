@@ -221,6 +221,10 @@ export function snapshot(version: Version, t: number) {
     ].filter((piece) => piece.to > piece.from);
   });
 
+  const lostMinutes = lost ? Math.round((lost.to - lost.from) * SHIFT_MIN) : 0;
+  /* The server learns of the gap when the chunk it falls in arrives */
+  const gapKnown = chunks[Math.floor(P.stopped * CHUNKS)] === "sent";
+
   const sent = chunks.filter((c) => c === "sent").length;
   const routeShare = Math.round(
     trail.reduce(
@@ -252,7 +256,7 @@ export function snapshot(version: Version, t: number) {
     counts: {
       sent,
       waiting: chunks.filter((c) => c === "waiting").length,
-      lostMinutes: lost ? Math.round((lost.to - lost.from) * SHIFT_MIN) : 0,
+      lostMinutes,
     },
     visits: { client1: visit1, client2: visit2 },
     server: {
@@ -263,6 +267,7 @@ export function snapshot(version: Version, t: number) {
       checked: !first && t >= T.retry,
       client2: t >= T.visit2Received,
       routeShare,
+      gapMinutes: gapKnown ? lostMinutes : 0,
     },
     times: { client1: clockAt(P.client1), client2: clockAt(P.client2) },
     summary:

@@ -375,3 +375,9 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Decision:** The route is nine 20 minute chunks. When the phone stops the app, only the minutes until tracking restarts are missing, not the whole chunk. Before a visit is sent again, the app checks what the server already has.
 - **Why:** A check against the app's code found three claims that did not hold: 15 minute chunks, a whole chunk lost, and a server that ignores repeats by ID. The server saves every log it gets; the app prevents the repeat.
 - **Supersedes:** The twelve 15 minute chunks of decision 43, and its honesty note: the app now shows reps their sync status, so it moved from "How I'd take it further" to the decisions made.
+
+### 58. The Phoenix specimen says why there's a gap
+
+- **Decision:** The "Received by the server" panel names the minutes missing from the route and, in "Now", the cause. This is under "How I'd take it further", because the admin portal doesn't show it.
+- **Why:** A gap can look like the rep's fault. The cause turns it into a phone problem.
+- **Rejected:** Asking the rep to explain a gap when the shift closes (more work for them), and warning about known areas with no signal (the app already copes).

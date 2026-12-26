@@ -45,6 +45,10 @@ export const PHOENIX_COPY = {
     duplicate: "Duplicate",
     checked: "Already here, not sent again",
     route: "Route",
+    gap: {
+      first: "missing, no reason given",
+      now: "missing: the phone stopped the app",
+    },
   },
 
   summary: {
