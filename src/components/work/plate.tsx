@@ -5,11 +5,9 @@ import { SwaSpecimen } from "@/components/specimens/swa/swa-specimen";
 import { SpecimenBoundary } from "@/components/specimens/specimen-boundary";
 import { Thinking } from "@/components/specimens/thinking";
 import { TextLink } from "@/components/text-link";
+import { PlateFrame } from "@/components/work/plate-frame";
 import { CONTACT } from "@/content/site";
 import type { Project } from "@/content/work";
-
-const FRAME_LABEL =
-  "Specimen. Rebuilt with invented data. Not the production UI.";
 
 const SPECIMENS: Record<
   Project["id"],
@@ -41,7 +39,6 @@ const GRID = {
 
 /* A specimen plate (DESIGN.md 7.3). Everything stacks on phones. */
 export function Plate({ project, fig }: { project: Project; fig: number }) {
-  const headingId = `${project.id}-plate`;
   const Specimen = SPECIMENS[project.id];
   const caption = `Fig. ${fig}. ${project.caption}`;
   const layout = GRID[project.layout];
@@ -60,17 +57,7 @@ export function Plate({ project, fig }: { project: Project; fig: number }) {
   );
 
   return (
-    <article
-      aria-labelledby={headingId}
-      className="plate rounded-2xl border border-rule bg-raised p-4 md:p-6"
-    >
-      <header className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h3 id={headingId} className="type-title">
-          {project.title}
-        </h3>
-        <p className="type-micro text-ink-muted">{FRAME_LABEL}</p>
-      </header>
-
+    <PlateFrame id={`${project.id}-plate`} title={project.title}>
       <div
         className={`grid grid-cols-1 gap-x-8 gap-y-6 md:items-start ${layout.grid}`}
       >
@@ -88,6 +75,6 @@ export function Plate({ project, fig }: { project: Project; fig: number }) {
           <p className="type-label text-ink-muted">Case study coming soon</p>
         </div>
       </div>
-    </article>
+    </PlateFrame>
   );
 }

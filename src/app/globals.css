@@ -44,7 +44,9 @@
 
   /* One typeface; monospace only inside code */
   --font-*: initial;
-  --font-sans: var(--font-rupee), var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    var(--font-rupee), var(--font-schibsted), ui-sans-serif, system-ui,
+    sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Breakpoints: 390 base, 640, 768, 896 (How I work side by side), 1024,
@@ -239,9 +241,13 @@
     Faded to 30% behind the reading column so body text sits on near-plain paper.
   */
   .grid-paper {
-    --text-start: max(
-      var(--page-gutter),
-      calc((100vw - var(--container-page)) / 2 + var(--page-gutter))
+    --text-inset: 0rem;
+    --text-start: calc(
+      max(
+          var(--page-gutter),
+          calc((100vw - var(--container-page)) / 2 + var(--page-gutter))
+        ) +
+        var(--text-inset)
     );
     position: fixed;
     inset: 0;
@@ -262,6 +268,13 @@
       rgb(0 0 0 / 0.3) calc(var(--text-start) + var(--container-text) - 80px),
       #000 calc(var(--text-start) + var(--container-text) + 80px)
     );
+  }
+
+  /* A case study's text starts after its parts list (11rem and a gap) */
+  @media (width >= 73.75rem) {
+    :root:has(.case-study) .grid-paper {
+      --text-inset: 13.5rem;
+    }
   }
 
   /* The one primary action per view (DESIGN.md 7.5) */

@@ -1,55 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { SECTIONS, type SectionId } from "@/content/site";
+import { SECTIONS } from "@/content/site";
+import { useCurrentSection } from "@/lib/use-current-section";
 
-/* The current section is the last one whose top has passed 40% of the
-   viewport; at the very bottom of the page it's the last section, which may be
-   too short to ever reach that line. Sections are looked up on every check, so
-   a replaced element is never missed. Pages without these sections have none. */
-function findCurrentSection(): SectionId | null {
-  const atBottom =
-    window.innerHeight + window.scrollY >=
-    document.documentElement.scrollHeight - 2;
-  let current: SectionId | null = null;
-
-  for (const { id } of SECTIONS) {
-    const el = document.getElementById(id);
-    if (!el) continue;
-    if (atBottom || el.getBoundingClientRect().top <= window.innerHeight * 0.4)
-      current = id;
-  }
-  return current;
-}
-
-function useCurrentSection() {
-  const [current, setCurrent] = useState<SectionId | null>(null);
-
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setCurrent(findCurrentSection()));
-    };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  return current;
-}
+const SECTION_IDS = SECTIONS.map(({ id }) => id);
 
 export function SiteNav() {
-  const current = useCurrentSection();
+  const current = useCurrentSection(SECTION_IDS);
 
   return (
     <header className="sticky top-3 z-40 mt-3 px-4 md:px-6">

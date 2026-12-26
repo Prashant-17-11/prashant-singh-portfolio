@@ -224,8 +224,9 @@ On each case study sheet, top right on desktop and under the title on mobile, in
 ┌───────────────────────────────┐
 │ Sheet A                       │
 │ Phoenix Force                 │
-│ Field sales app, 2026         │
-│ Role: led end to end          │
+│ Mobile app, 2026              │
+│ Planned and built it from the │
+│ first user journeys, …        │
 └───────────────────────────────┘
 ```
 
@@ -418,7 +419,8 @@ Fewer and gentler, not nothing:
 - Figures are numbered ("Fig. 1"), each with a one-line caption.
 - Trade-offs are written inside each decision; there are no coloured warning boxes.
 - Tables use `body`, tabular figures and rules between rows. "Before" is in `ink-muted`, "After" in `ink`.
-- On wide screens, a sticky list of the page's parts sits in the margin and marks the current one.
+- From 1180 px, a sticky list of the page's parts sits in the left margin and marks the current one. Figures span the text and the right margin, so the list stays clear of them.
+- Each part has a numbered heading in `heading-3`. A page ends with a link back to Selected work.
 
 ### 7.5 Links and buttons
 
