@@ -1,7 +1,7 @@
 /* Site-wide content: home page sections (in page order) and contact details. */
 
 /* The one public address: canonical link, share card, robots.txt and sitemap */
-export const SITE_URL = "https://prashant-singh-portfolio-nine.vercel.app";
+export const SITE_URL = "https://prashant-singh.dev";
 
 export const SECTIONS = [
   { id: "work", label: "Work" },
