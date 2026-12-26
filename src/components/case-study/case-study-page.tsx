@@ -5,8 +5,8 @@ import type { Block, CaseStudy } from "@/content/case-studies/types";
 
 /*
   A case study sheet (DESIGN.md 7.4). From 1180 px: the parts list in the left
-  margin, the text, and the title block on the right; figures span the last
-  two. Below that, one column with the title block under the title.
+  margin, the text and its figures in one column, and the title block on the
+  right. Below that, one column with the title block under the title.
 */
 export function CaseStudyPage({
   study,
@@ -89,5 +89,5 @@ function BlockView({
       </ul>
     );
 
-  return <div className="mt-10">{figures[block.figure]}</div>;
+  return <div className="mt-10 max-w-text">{figures[block.figure]}</div>;
 }

@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { CaseStudyPage } from "@/components/case-study/case-study-page";
+import {
+  BeforeAfterFigure,
+  HealthChecksFigure,
+} from "@/components/case-study/phoenix-figures";
 import { PhoenixSpecimen } from "@/components/specimens/phoenix/phoenix-specimen";
 import { SpecimenBoundary } from "@/components/specimens/specimen-boundary";
 import { PlateFrame } from "@/components/work/plate-frame";
@@ -22,6 +26,8 @@ export default function PhoenixForcePage() {
     <CaseStudyPage
       study={PHOENIX_STUDY}
       figures={{
+        beforeAfter: <BeforeAfterFigure />,
+        healthChecks: <HealthChecksFigure />,
         specimen: (
           <PlateFrame id="specimen-heading" title="A day on the road">
             <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-[17.5rem_1fr] md:grid-rows-[auto_1fr] md:items-start">

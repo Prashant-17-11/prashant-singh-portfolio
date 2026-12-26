@@ -416,10 +416,11 @@ Fewer and gentler, not nothing:
 
 - Title block, then **the 30-second version** in `body-lg` inside a box with a full 1 px `rule` border and radius 12.
 - Context, figures, decisions, outcome, what's next.
-- Figures are numbered ("Fig. 1"), each with a one-line caption.
+- Figures are numbered ("Fig. 1"), each with a short caption.
+- Flow figures (`flow.tsx`) are boxes joined by arrows. They run down the page, with each note beside its step from 640 px. A flow without notes can run across from 768 px. The subject is in `pencil`. A dashed `stop` arrow marks the one place where things go wrong, and the words always say it too.
 - Trade-offs are written inside each decision; there are no coloured warning boxes.
 - Tables use `body`, tabular figures and rules between rows. "Before" is in `ink-muted`, "After" in `ink`.
-- From 1180 px, a sticky list of the page's parts sits in the left margin and marks the current one. Figures span the text and the right margin, so the list stays clear of them.
+- From 1180 px, a sticky list of the page's parts sits in the left margin and marks the current one. Figures keep to the text width, so the page has one right edge. Only a wide demo that must look like a real screen (a browser window) can also use the right margin.
 - Each part has a numbered heading in `heading-3`. A page ends with a link back to Selected work.
 
 ### 7.5 Links and buttons

@@ -1,4 +1,4 @@
-import type { CaseStudy } from "@/content/case-studies/types";
+import type { CaseStudy, FlowStep } from "@/content/case-studies/types";
 
 /* Case study A, from content.md */
 export const PHOENIX_STUDY: CaseStudy = {
@@ -20,6 +20,7 @@ export const PHOENIX_STUDY: CaseStudy = {
       blocks: [
         "Our reps spend the day visiting dealerships. The tool they used before didn’t connect to our systems, so the team copied their activity into the admin portal by hand. The data was always a step behind.",
         "Phoenix Force put the whole day in one place: start the shift, visit clients, log tasks, close the shift. For that to be useful, the record of the day has to be complete, even when the phone and the network don’t help.",
+        { figure: "beforeAfter" },
       ],
     },
     {
@@ -38,6 +39,7 @@ export const PHOENIX_STUDY: CaseStudy = {
         "Then the numbers stopped making sense. PostHog said tracking was healthy. The daily reports still had gaps.",
         "Both were right. Our health check asked “is the phone giving us locations?” It never asked “did we save them?” A shift could look healthy while nothing was being written down.",
         "So I stopped trusting the health signal and followed the route itself, from the phone’s location to the report, noting every place where a point could get lost.",
+        { figure: "healthChecks" },
       ],
     },
     {
@@ -128,4 +130,63 @@ export const PHOENIX_STUDY: CaseStudy = {
       ],
     },
   ],
+};
+
+/* The words in figures 1 and 2 */
+export const PHOENIX_FIGURES: {
+  beforeAfter: Record<
+    "before" | "after",
+    { title: string; steps: FlowStep[] }
+  > & {
+    caption: string;
+  };
+  healthChecks: { steps: FlowStep[]; caption: string };
+} = {
+  beforeAfter: {
+    before: {
+      title: "Before",
+      steps: [
+        { name: "Rep’s phone" },
+        { name: "Outside tool" },
+        { name: "Admin portal", via: "Copied by hand", broken: true },
+      ],
+    },
+    after: {
+      title: "After",
+      steps: [
+        { name: "Rep’s phone" },
+        { name: "Phoenix Force", main: true },
+        { name: "Our core system" },
+        { name: "Admin portal" },
+      ],
+    },
+    caption:
+      "Fig. 1. How a rep’s day reached the admin portal, before and after.",
+  },
+  healthChecks: {
+    steps: [
+      {
+        name: "Location received",
+        check: {
+          title: "Old health check",
+          body: "“Is the phone giving us locations?” It said healthy, even when nothing was saved.",
+          tone: "stop",
+        },
+      },
+      {
+        name: "Point saved",
+        main: true,
+        broken: true,
+        check: {
+          title: "New health check",
+          body: "“Did we save them?” It says healthy only when points are being saved.",
+          tone: "ok",
+        },
+      },
+      { name: "Chunk sent" },
+      { name: "Route in the report" },
+    ],
+    caption:
+      "Fig. 2. What we measured, and what mattered. A point lost at the broken line never showed up in the old check.",
+  },
 };
