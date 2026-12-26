@@ -13,7 +13,7 @@ export const SECTIONS = [
 export type SectionId = (typeof SECTIONS)[number]["id"];
 
 export const CONTACT = {
-  email: "prashantsingh.999000@gmail.com",
+  email: "hello@prashant-singh.dev",
   linkedin: "https://www.linkedin.com/in/prashant17-11/",
   github: "https://github.com/Prashant-17-11",
   resume:
