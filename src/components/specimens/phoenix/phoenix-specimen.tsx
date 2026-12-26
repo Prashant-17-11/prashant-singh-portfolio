@@ -122,7 +122,11 @@ function Screen({ s }: { s: Snapshot }) {
       <section data-block data-target={2} className="relative">
         <SpecimenPin n={2} />
         <h4 className="type-micro text-ink-muted">{COPY.route[s.version]}</h4>
-        <ChunkStrip chunks={s.chunks} joined={s.version === "first"} />
+        <ChunkStrip
+          chunks={s.chunks}
+          lost={s.lost}
+          joined={s.version === "first"}
+        />
         <p className="mt-1.5 type-micro text-ink">{routeLegend(s)}</p>
       </section>
 
@@ -250,11 +254,14 @@ function RouteMap({ s }: { s: Snapshot }) {
       />
 
       {/* What has been travelled, chunk by chunk */}
-      {s.chunks.map((state, i) => {
-        if (state === "none") return null;
-        const d = pathBetween(i / CHUNKS, Math.min(s.p, (i + 1) / CHUNKS));
-        return <path key={i} d={d} fill="none" {...TRAIL[state]} />;
-      })}
+      {s.trail.map(({ from, to, state }) => (
+        <path
+          key={from}
+          d={pathBetween(from, to)}
+          fill="none"
+          {...TRAIL[state]}
+        />
+      ))}
 
       {s.stoppedAt && (
         <path
@@ -363,13 +370,16 @@ const CELL: Record<ChunkState, string> = {
   phone: "bg-ink-faint",
 };
 
-/* Twelve 15 minute chunks. The first version had none: one block of route,
-   held on the phone, so the cells are drawn joined. */
+/* Nine 20 minute chunks. The first version had none: one block of route, held
+   on the phone, so the cells are drawn joined. A chunk that lost only some of
+   its minutes keeps its colour, with the missing part hatched. */
 function ChunkStrip({
   chunks,
+  lost,
   joined,
 }: {
   chunks: ChunkState[];
+  lost: Snapshot["lost"];
   joined: boolean;
 }) {
   return (
@@ -381,27 +391,46 @@ function ChunkStrip({
           : "gap-0.5 rounded-sm [&>span]:rounded-xs [&>span]:border [&>span]:border-rule"
       }`}
     >
-      {chunks.map((state, i) => (
-        <span
-          key={i}
-          className={`flex-1 transition-colors duration-(--duration-slow) ease-out ${CELL[state]}`}
-        />
-      ))}
+      {chunks.map((state, i) => {
+        /* The lost part of this chunk, as a share of its cell */
+        const from = lost ? Math.max(0, lost.from * CHUNKS - i) : 0;
+        const to = lost ? Math.min(1, lost.to * CHUNKS - i) : 0;
+        const partly = state !== "none" && state !== "lost" && to > from;
+        return (
+          <span
+            key={i}
+            className={`relative flex-1 overflow-hidden transition-colors duration-(--duration-slow) ease-out ${CELL[state]}`}
+          >
+            {partly && (
+              <span
+                className="absolute inset-y-0 bg-raised"
+                style={{
+                  left: `${from * 100}%`,
+                  width: `${(to - from) * 100}%`,
+                }}
+              >
+                <span className="block h-full skeleton" />
+              </span>
+            )}
+          </span>
+        );
+      })}
     </div>
   );
 }
 
 function routeLegend(s: Snapshot) {
-  const { sent, waiting, lost } = s.counts;
+  const { sent, waiting, lostMinutes } = s.counts;
   if (s.version === "first") {
     if (sent) return `${s.server.routeShare}% of the shift sent at close.`;
-    if (lost) return "Lost when the app stopped. The rest waits on the phone.";
+    if (lostMinutes)
+      return "Lost when the app stopped. The rest waits on the phone.";
     return "Kept on the phone for now.";
   }
   const parts = [
     sent && `${sent} sent`,
     waiting && `${waiting} waiting`,
-    lost && `${lost} lost`,
+    lostMinutes && `${lostMinutes} min missing`,
   ].filter(Boolean);
   return parts.length ? parts.join(", ") + "." : "Recording.";
 }
@@ -526,10 +555,10 @@ function ServerPanel({ s }: { s: Snapshot }) {
               label={`${COPY.places.client1} visit`}
               time={times.client1}
               tag={
-                server.ignored ? (
+                server.checked ? (
                   <span className="inline-flex items-center gap-1 text-ok">
                     <Check aria-hidden="true" size={14} weight="bold" />
-                    {COPY.server.ignored}
+                    {COPY.server.checked}
                   </span>
                 ) : null
               }

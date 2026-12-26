@@ -3,7 +3,7 @@ import type { Version } from "@/content/specimens/phoenix";
 /*
   "A day on the road" as a pure function of the script clock: snapshot(version,
   t) says where the rep is and what every part of the app shows. The shift
-  runs 10:00 to 13:00 along one route, split by distance into twelve 15 minute
+  runs 10:00 to 13:00 along one route, split by distance into nine 20 minute
   chunks. Nothing here is measured from the real app: the figures it produces
   come from this one example shift.
 */
@@ -33,7 +33,7 @@ const TOTAL = lengths.reduce((a, b) => a + b, 0);
 const atVertex = (i: number) =>
   lengths.slice(0, i).reduce((a, b) => a + b, 0) / TOTAL;
 
-export const CHUNKS = 12;
+export const CHUNKS = 9;
 const START_MIN = 10 * 60;
 const SHIFT_MIN = 180;
 
@@ -42,6 +42,8 @@ export const P = {
   client1: atVertex(3),
   signalBack: atVertex(5),
   stopped: (atVertex(6) * TOTAL + 32) / TOTAL,
+  /* The rep keeps driving while the app is off */
+  restarted: (atVertex(6) * TOTAL + 56) / TOTAL,
   client2: atVertex(8),
 };
 
@@ -100,7 +102,8 @@ const MOVES: [number, number][] = [
   [T.signalBack, P.signalBack],
   [T.leave2, P.signalBack],
   [T.stopped, P.stopped],
-  [T.leave3, P.stopped],
+  [T.restarted, P.restarted],
+  [T.leave3, P.restarted],
   [T.client2, P.client2],
   [T.leave4, P.client2],
   [T.closed, 1],
@@ -169,18 +172,24 @@ export function snapshot(version: Version, t: number) {
   const first = version === "first";
   const signal = t >= T.signalLost && t < T.signalBack ? "down" : "up";
   const stopped = t >= T.stopped && t < T.restarted;
-  const stoppedChunk = Math.floor(P.stopped * CHUNKS);
+
+  /* The part of the route nobody will see. First version: everything up to the
+     restart, because it was only in the app. Now: points are saved as they are
+     recorded, so only the stretch driven while the app was off. */
+  const lost =
+    t >= T.stopped
+      ? { from: first ? 0 : P.stopped, to: Math.min(p, P.restarted) }
+      : null;
 
   const chunks: ChunkState[] = Array.from({ length: CHUNKS }, (_, i) => {
     const start = i / CHUNKS;
     const end = (i + 1) / CHUNKS;
     if (p <= start) return "none";
     if (first) {
-      if (t >= T.stopped && start < P.stopped) return "lost";
+      if (t >= T.stopped && end <= P.stopped) return "lost";
       if (t >= T.routeAtClose) return "sent";
       return "phone";
     }
-    if (i === stoppedChunk && t >= T.stopped) return "lost";
     if (p < end) return "recording";
     const finishedOffline = end > P.client1 && end < P.signalBack;
     return finishedOffline && t < T.chunksSent ? "waiting" : "sent";
@@ -197,8 +206,28 @@ export function snapshot(version: Version, t: number) {
   const visit2: VisitState =
     t < T.visit2 ? "hidden" : t < T.visit2Received ? "sending" : "sent";
 
+  /* The travelled route in drawable pieces: each chunk, split at the lost part */
+  const trail = chunks.flatMap((state, i) => {
+    if (state === "none") return [];
+    const from = i / CHUNKS;
+    const to = Math.min(p, (i + 1) / CHUNKS);
+    if (!lost) return [{ from, to, state }];
+    const a = Math.min(to, Math.max(from, lost.from));
+    const b = Math.max(a, Math.min(to, lost.to));
+    return [
+      { from, to: a, state },
+      { from: a, to: b, state: "lost" as const },
+      { from: b, to, state },
+    ].filter((piece) => piece.to > piece.from);
+  });
+
   const sent = chunks.filter((c) => c === "sent").length;
-  const routeShare = Math.round((sent / CHUNKS) * 100);
+  const routeShare = Math.round(
+    trail.reduce(
+      (sum, x) => sum + (x.state === "sent" ? x.to - x.from : 0),
+      0,
+    ) * 100,
+  );
 
   return {
     version,
@@ -218,17 +247,20 @@ export function snapshot(version: Version, t: number) {
         : null,
     stoppedAt: t >= T.stopped ? pointAt(P.stopped) : null,
     chunks,
+    trail,
+    lost,
     counts: {
       sent,
       waiting: chunks.filter((c) => c === "waiting").length,
-      lost: chunks.filter((c) => c === "lost").length,
+      lostMinutes: lost ? Math.round((lost.to - lost.from) * SHIFT_MIN) : 0,
     },
     visits: { client1: visit1, client2: visit2 },
     server: {
       client1: t >= T.visit1Received,
-      /* Without its own ID the retry is saved again; with one it's ignored */
+      /* The first version sends the visit again and it's saved twice; now the
+         app checks what the server has before it sends */
       duplicate: first && t >= T.retry,
-      ignored: !first && t >= T.retry,
+      checked: !first && t >= T.retry,
       client2: t >= T.visit2Received,
       routeShare,
     },

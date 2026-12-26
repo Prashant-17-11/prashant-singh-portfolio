@@ -369,3 +369,9 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Why:** Google's font puts ₹ in a 21 KB "extended" file, which the browser finds only after the CSS. On a slow phone it arrived late, and the browser painted the hero headline again about 0.6 s later. With that file blocked, the second paint did not occur in any of three loads.
 - **How:** `pyftsubset` (fonttools) with `--unicodes=U+20B9 --layout-features='*' --name-IDs='*'`. The font's licence (SIL OFL) permits this.
 - **Trade-off:** Any other character outside Latin still loads the 21 KB file, so check the network tab after adding one.
+
+### 57. The Phoenix specimen follows what the app really does
+
+- **Decision:** The route is nine 20 minute chunks. When the phone stops the app, only the minutes until tracking restarts are missing, not the whole chunk. Before a visit is sent again, the app checks what the server already has.
+- **Why:** A check against the app's code found three claims that did not hold: 15 minute chunks, a whole chunk lost, and a server that ignores repeats by ID. The server saves every log it gets; the app prevents the repeat.
+- **Supersedes:** The twelve 15 minute chunks of decision 43, and its honesty note: the app now shows reps their sync status, so it moved from "How I'd take it further" to the decisions made.

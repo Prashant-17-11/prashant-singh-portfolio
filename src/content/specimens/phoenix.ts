@@ -28,13 +28,13 @@ export const PHOENIX_COPY = {
   },
 
   route: {
-    now: "Route, in 15 minute chunks",
+    now: "Route, in 20 minute chunks",
     first: "Route, sent when the shift closes",
   },
   visitsTitle: "Today’s visits",
   visit: {
     sending: "Sending",
-    noReply: "No reply, will retry",
+    noReply: "No reply yet",
     sent: "Sent",
   },
 
@@ -43,7 +43,7 @@ export const PHOENIX_COPY = {
     note: "What the admin portal sees.",
     nothing: "Nothing yet.",
     duplicate: "Duplicate",
-    ignored: "Repeat ignored, same ID",
+    checked: "Already here, not sent again",
     route: "Route",
   },
 
@@ -63,7 +63,7 @@ export const PHOENIX_COPY = {
     deadZone: {
       first:
         "No signal. The visit got no reply, so it waits to retry. The route stays on the phone until the shift closes.",
-      now: "No signal. The visit got no reply, so it waits to retry. Each finished 15 minute chunk waits on the phone.",
+      now: "No signal. The visit got no reply, so the app can’t tell if it arrived. Each finished 20 minute chunk waits on the phone.",
     },
     signalBack: {
       first: "Signal is back.",
@@ -72,19 +72,22 @@ export const PHOENIX_COPY = {
     retry: {
       first:
         "The visit is retried, and the server saves it a second time: a duplicate.",
-      now: "The visit is retried. The server already has its ID and ignores the repeat.",
+      now: "Before sending the visit again, the app checks what the server has. It’s already there, so it isn’t sent twice.",
     },
     stopped: {
       first:
         "The battery saver stops the app. The route so far was only on the phone, and it’s lost.",
-      now: "The battery saver stops the app. Only the current 15 minute chunk is lost.",
+      now: "The battery saver stops the app. The route so far is already saved on the phone.",
     },
-    restarted: "Tracking restarts and the shift carries on.",
+    restarted: {
+      first: "Tracking restarts and the shift carries on.",
+      now: "Tracking restarts. Only the minutes in between are missing.",
+    },
     client2: "Client 2. A visit with one task is logged and sent.",
     closed: {
       first:
         "The shift closes at B and the route is sent, but everything before the app stopped is gone.",
-      now: "The shift closes at B. The route was sent as the day went.",
+      now: "The shift closes at B. The route was sent as the day went, with one short gap.",
     },
   },
 };

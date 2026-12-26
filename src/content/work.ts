@@ -39,11 +39,11 @@ export const PROJECTS: Project[] = [
         },
         {
           title: "Small chunks, not one big upload.",
-          body: "Location is collected and synced every 15 minutes instead of once at the end of the day, so a failure costs minutes, not a shift, and small uploads survive weak signal. Trade-off: many more requests, which the server has to put in order.",
+          body: "Location is saved on the phone as it’s recorded and sent every 20 minutes instead of once at the end of the day, so a failure costs minutes, not a shift, and small uploads survive weak signal. Trade-off: many more requests, which the server has to put in order.",
         },
         {
-          title: "Every log carries its own ID.",
-          body: "A retry can never count the same visit twice.",
+          title: "No reply doesn’t mean it failed.",
+          body: "The visit may have been saved just before the signal dropped. So the app checks what the server already has, and sends only what’s missing. Trade-off: one more request before a retry.",
         },
       ],
       also: [
@@ -59,13 +59,12 @@ export const PROJECTS: Project[] = [
           title: "Measure before fixing.",
           body: "Tracking each stage of a shift showed which failures were real and which only looked likely.",
         },
-      ],
-      further: [
         {
           title: "Show reps their own sync status.",
-          body: "The route strip in this specimen tells the rep which parts of the day have reached the server, so a gap can be spotted before the shift ends.",
+          body: "Reps can see how much of their day has reached the server and what still waits on the phone, so a problem can be spotted before the shift ends.",
         },
       ],
+      further: [],
     },
   },
   {
