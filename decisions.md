@@ -237,7 +237,7 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 
 - **Decision:** A single figure beside the principles shows Swa's Connect Google onboarding step being sketched with its states, decided, inked and revised, driven by scroll position in both directions. Details in DESIGN.md, motion 7.
 - **Why:** The section claims a way of working; the figure shows it happening to one real component, in the site's own drafting language. One figure keeps the motion budget; three separate animations would decorate the text rather than prove it.
-- **How:** CSS scroll-driven animations only. Without support, or with reduced motion, the inked step with its states and notes is shown still. Pinned in the right column from 896 px (first 1180); above the principles below that.
+- **How:** CSS scroll-driven animations only. Without support, or with reduced motion, the inked step with its states and notes is shown still. Pinned in the right column from 896 px (first 1180); above the principles below that. Decision 59 pins it there too.
 - **Subject:** Swa, not company work: it's Prashant's own product, so its real mocks, copy and decision records can be shown. A first try with a Phoenix Force card was dropped at review.
 - **Rejected:** A time-based loop while the section is visible (it plays whether or not anyone is reading it); a states toggle with buttons (shows only the first principle).
 - **Knock-on:** Journey stays in the reading column.
@@ -381,3 +381,11 @@ Format: **Decision**, **Why**, and where useful **Rejected** (what we didn't do 
 - **Decision:** The "Received by the server" panel names the minutes missing from the route and, in "Now", the cause. This is under "How I'd take it further", because the admin portal doesn't show it.
 - **Why:** A gap can look like the rep's fault. The cause turns it into a phone problem.
 - **Rejected:** Asking the rep to explain a gap when the shift closes (more work for them), and warning about known areas with no signal (the app already copes).
+
+### 59. On phones, the How I work figure holds until its story ends
+
+- **Decision:** Below 896 px the figure is pinned under the nav for about three screens of scroll. The notes are speech bubbles by their pins, one at a time.
+- **Why:** The figure and its notes were taller than a phone's screen, and the story played while they moved past. The notes and the part they explain were rarely on screen together.
+- **How:** The same markup and the same CSS timeline. Each window also has a phone value (`PACE` in `swa-parts.tsx`), so the story slows down while the bubbles show. Each bubble is above or below its pin, whichever hides less of the screen.
+- **Trade-off:** The section is about three screens longer on phones.
+- **Rejected:** Smaller notes under the pinned phone: the phone's own text became too small to read.

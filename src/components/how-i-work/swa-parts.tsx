@@ -27,12 +27,39 @@ export const SWA = {
 /* A screen is drawn at this size, then scaled into the phone */
 export const DESIGN = { w: 320, h: 640 };
 
-/* An element's scroll window(s), story units 0–100 */
-export function at(...w: number[]) {
-  return Object.fromEntries(
-    w.map((v, i) => [`--${"abcdefgh"[i]}`, v]),
-  ) as React.CSSProperties;
+/* Below 896 px the notes are speech bubbles, one at a time, so the story
+   slows down while they show. Story unit on the left, its place in the phone's
+   scroll (also 0–100) on the right; straight lines in between. */
+const PACE = [
+  [0, 0],
+  [18, 11.3],
+  [46, 36.6],
+  [56, 41.7],
+  [79, 81],
+  [90, 88],
+  [100, 100],
+];
+function paced(unit: number) {
+  const i = Math.max(
+    1,
+    PACE.findIndex(([from]) => from >= unit),
+  );
+  const [[a, x], [b, y]] = [PACE[i - 1], PACE[i]];
+  return Number((x + ((unit - a) / (b - a)) * (y - x)).toFixed(2));
 }
+
+const vars = (prefix: string, w: number[]) =>
+  Object.fromEntries(
+    w.map((v, i) => [`--${prefix}${"abcdefgh"[i]}`, v]),
+  ) as React.CSSProperties;
+
+/* An element's scroll window(s), story units 0–100 */
+export const at = (...w: number[]) => ({
+  ...vars("", w),
+  ...vars("p", w.map(paced)),
+});
+/* Its window(s) on phones, when they differ from the paced ones */
+export const onPhone = (...w: number[]) => vars("p", w);
 
 /* Theme colours go through style: var() isn't valid in SVG attributes */
 const pencil = "var(--color-pencil)";

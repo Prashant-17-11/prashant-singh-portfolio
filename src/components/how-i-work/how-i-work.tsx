@@ -2,8 +2,8 @@ import { SwaFigure } from "@/components/how-i-work/swa-figure";
 import { PRINCIPLES } from "@/content/home";
 
 /* Three principles in the reading column, with one figure that follows them
-   (decision 38): pinned in the right column from 896 px, above them below
-   that. The list is ordered, so the pins repeat what a screen reader already
+   (decision 38): pinned in the right column from 896 px; below that, above
+   them and pinned until its story ends (decision 59). The list is ordered, so the pins repeat what a screen reader already
    announces and are hidden from it. */
 export function HowIWork() {
   return (
@@ -17,7 +17,7 @@ export function HowIWork() {
       </h2>
 
       <div className="hiw-figure-subject mt-10 max-w-90 split:col-start-2 split:row-start-2">
-        <div className="split:sticky split:top-24">
+        <div className="hiw-pinned split:sticky split:top-24">
           <SwaFigure />
         </div>
       </div>

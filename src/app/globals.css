@@ -494,7 +494,8 @@
   @media (prefers-reduced-motion: no-preference) {
     .hiw-section {
       timeline-scope: --hiw;
-      /* Below 896px the figure itself is the subject, as it crosses the screen */
+      /* Below 896px the figure itself is the subject, as it crosses the screen.
+         Used when the screen is too short to pin it, e.g. a phone on its side */
       --hiw-start: 28%;
       --hiw-k: 0.44%;
     }
@@ -578,6 +579,91 @@
       animation-name: hiw-in, hiw-out, hiw-in, hiw-out;
       animation-range: var(--r1), var(--r2), var(--r3), var(--r4);
       animation-fill-mode: both, forwards, forwards, forwards;
+    }
+
+    /* Below 896px (decision 59) the figure holds under the nav while a tall
+       subject scrolls past, about three screens. The phone is sketched over
+       the last 40svh before it holds; the story ends as it lets go. */
+    @media (width < 56rem) and (height >= 32rem) {
+      .hiw-section {
+        --hiw-start: -12.7%;
+        --hiw-k: 1.127%;
+      }
+      .hiw-figure-subject {
+        height: 415svh;
+      }
+      .hiw-pinned {
+        position: sticky;
+        top: 5.25rem;
+        /* The phone shrinks to fit a short screen with its label and caption */
+        width: min(100%, (100svh - 11rem) * 0.692);
+        margin-inline: auto;
+      }
+      :is(
+        .hiw-in,
+        .hiw-out,
+        .hiw-draw,
+        .hiw-wipe,
+        .hiw-inout,
+        .hiw-wipe-cut,
+        .hiw-wipe-unwipe,
+        .hiw-twice
+      ) {
+        --r1: contain calc(var(--hiw-start) + var(--pa) * var(--hiw-k)) contain
+          calc(var(--hiw-start) + var(--pb) * var(--hiw-k));
+        --r2: contain calc(var(--hiw-start) + var(--pc) * var(--hiw-k)) contain
+          calc(var(--hiw-start) + var(--pd) * var(--hiw-k));
+        --r3: contain calc(var(--hiw-start) + var(--pe) * var(--hiw-k)) contain
+          calc(var(--hiw-start) + var(--pf) * var(--hiw-k));
+        --r4: contain calc(var(--hiw-start) + var(--pg) * var(--hiw-k)) contain
+          calc(var(--hiw-start) + var(--ph) * var(--hiw-k));
+      }
+
+      /* The notes leave their list and sit on the drawing, by their pins */
+      .hiw-notes {
+        position: static;
+        margin: 0;
+      }
+      .hiw-tag {
+        display: none;
+      }
+      .hiw-bubble {
+        @apply rounded-xl border border-pencil bg-raised px-3 py-2 text-ink shadow-float;
+        position: absolute;
+        inset: auto 0 auto auto;
+        width: min(100%, 18rem);
+        /* Its tail, a turned square on the edge nearest the pin */
+        &::after {
+          @apply size-2.5 border-pencil bg-raised;
+          content: "";
+          position: absolute;
+          right: calc(6.67% - 0.1rem);
+          rotate: 45deg;
+        }
+        &[data-side="below"] {
+          top: calc(var(--pin-y) + 1.125rem);
+          &::after {
+            top: -0.375rem;
+            border-width: 1px 0 0 1px;
+          }
+        }
+        &[data-side="above"],
+        &[data-side="tag"] {
+          bottom: calc(100% - var(--pin-y) + 1.25rem);
+          &::after {
+            bottom: -0.375rem;
+            border-width: 0 1px 1px 0;
+          }
+        }
+        /* In the place of the "Revision B" tag, which it repeats */
+        &[data-side="tag"] {
+          width: 100%;
+          bottom: calc(100% - var(--pin-y) - 0.5rem);
+          &::after {
+            right: 40%;
+          }
+        }
+      }
     }
   }
 }

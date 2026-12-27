@@ -2,6 +2,7 @@ import {
   at,
   Button,
   DESIGN,
+  onPhone,
   StatusBar,
   SWA,
   TopBar,
@@ -42,12 +43,37 @@ const DIM_X = 30; /* the button's height dimension, left of the phone */
 const fx = (x: number) => SCREEN.x + x * SCALE;
 const fy = (y: number) => SCREEN.y + y * SCALE;
 
-/* Pins, top to bottom, each pointing at what its note explains */
+/* Pins, top to bottom, each pointing at what its note explains. On phones the
+   note is a bubble above or below its pin, whichever hides less of the screen;
+   each has its turn (`bubble`), and its pin arrives with it. */
 const PINS = [
-  { y: fy(58), to: fx(196), window: [58, 61, 76, 79] },
-  { y: fy(172), to: fx(296), window: [62, 65, 76, 79] },
-  { y: fy(544), to: fx(304), window: [66, 69, 76, 79] },
-];
+  {
+    y: fy(58),
+    to: fx(196),
+    window: [58, 61, 76, 79],
+    bubble: [42, 43.5, 53, 54.5],
+    side: "below",
+  },
+  {
+    y: fy(172),
+    to: fx(296),
+    window: [62, 65, 76, 79],
+    bubble: [54.5, 56, 65.5, 67],
+    side: "above",
+  },
+  {
+    y: fy(544),
+    to: fx(304),
+    window: [66, 69, 76, 79],
+    bubble: [67, 68.5, 77.5, 79],
+    side: "above",
+  },
+] as const;
+const pinWindow = ({ window, bubble: [from, to] }: (typeof PINS)[number]) => ({
+  ...at(...window),
+  ...onPhone(from, to, 77.5, 79),
+});
+const percent = (y: number) => `${(y / VIEW.h) * 100}%`;
 
 const NOTES = [
   "Only two questions before Google, and you can skip both.",
@@ -139,187 +165,207 @@ export function SwaFigure() {
         ))}
       </p>
 
-      <div className="relative">
-        <svg
-          aria-hidden="true"
-          viewBox={`0 0 ${VIEW.w} ${VIEW.h}`}
-          className="h-auto w-full overflow-visible"
-        >
-          <defs>
-            <clipPath id="swa-screen">
-              <rect width={DESIGN.w} height={DESIGN.h} rx={40} />
-            </clipPath>
-          </defs>
-
-          {/* Sketch: construction guides, drawn first */}
-          <g
-            className="hiw-only hiw-inout stroke-construction"
-            style={at(4, 6, 48, 56)}
-            fill="none"
-            strokeWidth={1}
+      <div className="hiw-stage relative">
+        <div className="relative">
+          <svg
+            aria-hidden="true"
+            viewBox={`0 0 ${VIEW.w} ${VIEW.h}`}
+            className="h-auto w-full overflow-visible"
           >
-            {GUIDES.map((d, i) => (
+            <defs>
+              <clipPath id="swa-screen">
+                <rect width={DESIGN.w} height={DESIGN.h} rx={40} />
+              </clipPath>
+            </defs>
+
+            {/* Sketch: construction guides, drawn first */}
+            <g
+              className="hiw-only hiw-inout stroke-construction"
+              style={at(4, 6, 48, 56)}
+              fill="none"
+              strokeWidth={1}
+            >
+              {GUIDES.map((d, i) => (
+                <path
+                  key={d}
+                  d={d}
+                  pathLength={1}
+                  className="hiw-draw"
+                  style={at(4 + i, 10 + i)}
+                />
+              ))}
+            </g>
+
+            <svg
+              x={SCREEN.x}
+              y={SCREEN.y}
+              width={SCREEN.w}
+              height={SCREEN.h}
+              viewBox={`0 0 ${DESIGN.w} ${DESIGN.h}`}
+            >
+              <g clipPath="url(#swa-screen)">
+                {/* Sketch of A4, top half then bottom */}
+                <g className="hiw-only hiw-in" style={at(6, 8)}>
+                  <g className="hiw-in" style={at(8, 12)}>
+                    <StatusBar t="sketch" />
+                    <TopBar t="sketch" step={2} />
+                    <DrivePitch t="sketch" />
+                  </g>
+                  <g className="hiw-in" style={at(12, 16)}>
+                    <Button t="sketch" y={520} label="Connect Google Account" />
+                  </g>
+                </g>
+
+                {/* Its other states, one at a time, still in pencil */}
+                {STATES.map(({ Screen, window, kind }, i) => (
+                  <g
+                    key={i}
+                    className={`hiw-only ${kind}`}
+                    style={at(...window)}
+                  >
+                    <rect
+                      width={DESIGN.w}
+                      height={DESIGN.h}
+                      className="fill-paper"
+                    />
+                    <Screen t="sketch" />
+                  </g>
+                ))}
+
+                {/* Inked */}
+                <g className="hiw-wipe" style={at(48, 56)}>
+                  <rect width={DESIGN.w} height={DESIGN.h} fill={SWA.paper} />
+                  <Connect t="ink" />
+                </g>
+
+                {/* Revised */}
+                <g className="hiw-only hiw-wipe" style={at(78, 83)}>
+                  <Income />
+                </g>
+              </g>
+            </svg>
+
+            <path
+              d={PHONE_OUTLINE}
+              pathLength={1}
+              fill="none"
+              className="hiw-draw stroke-ink"
+              strokeWidth={2}
+              style={at(0, 8)}
+            />
+
+            {/* Decided: the button is 48 px tall */}
+            <g className="hiw-inout" style={at(56, 59, 76, 79)}>
               <path
-                key={d}
-                d={d}
-                pathLength={1}
-                className="hiw-draw"
-                style={at(4 + i, 10 + i)}
+                d={`M${cta.left - 4} ${cta.top}H${DIM_X - 6}M${cta.left - 4} ${cta.bottom}H${DIM_X - 6}M${DIM_X} ${cta.top}V${cta.bottom}M${DIM_X - 3} ${cta.top + 3}L${DIM_X + 3} ${cta.top - 3}M${DIM_X - 3} ${cta.bottom + 3}L${DIM_X + 3} ${cta.bottom - 3}`}
+                fill="none"
+                className="stroke-pencil"
+              />
+              <text
+                x={DIM_X - 8}
+                y={(cta.top + cta.bottom) / 2 + 4}
+                textAnchor="end"
+                className="fill-pencil type-micro"
+              >
+                48
+              </text>
+            </g>
+
+            {/* Leader lines from the pins in the gutter */}
+            {PINS.map((pin) => (
+              <path
+                key={pin.y}
+                d={`M${GUTTER - 12} ${pin.y}H${pin.to + 4}`}
+                className="hiw-inout stroke-pencil"
+                style={pinWindow(pin)}
               />
             ))}
-          </g>
 
-          <svg
-            x={SCREEN.x}
-            y={SCREEN.y}
-            width={SCREEN.w}
-            height={SCREEN.h}
-            viewBox={`0 0 ${DESIGN.w} ${DESIGN.h}`}
-          >
-            <g clipPath="url(#swa-screen)">
-              {/* Sketch of A4, top half then bottom */}
-              <g className="hiw-only hiw-in" style={at(6, 8)}>
-                <g className="hiw-in" style={at(8, 12)}>
-                  <StatusBar t="sketch" />
-                  <TopBar t="sketch" step={2} />
-                  <DrivePitch t="sketch" />
-                </g>
-                <g className="hiw-in" style={at(12, 16)}>
-                  <Button t="sketch" y={520} label="Connect Google Account" />
-                </g>
-              </g>
-
-              {/* Its other states, one at a time, still in pencil */}
-              {STATES.map(({ Screen, window, kind }, i) => (
-                <g key={i} className={`hiw-only ${kind}`} style={at(...window)}>
-                  <rect
-                    width={DESIGN.w}
-                    height={DESIGN.h}
-                    className="fill-paper"
-                  />
-                  <Screen t="sketch" />
-                </g>
-              ))}
-
-              {/* Inked */}
-              <g className="hiw-wipe" style={at(48, 56)}>
-                <rect width={DESIGN.w} height={DESIGN.h} fill={SWA.paper} />
-                <Connect t="ink" />
-              </g>
-
-              {/* Revised */}
-              <g className="hiw-only hiw-wipe" style={at(78, 83)}>
-                <Income />
-              </g>
+            {/* Revision B: the keypad circled by hand */}
+            <g className="hiw-only hiw-in" style={at(83.5, 84)}>
+              <path
+                d={handRing(RING.cx, RING.cy, RING.rx, RING.ry)}
+                pathLength={1}
+                fill="none"
+                className="hiw-draw stroke-pencil"
+                strokeWidth={2.75}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={at(84, 90)}
+              />
             </g>
           </svg>
 
-          <path
-            d={PHONE_OUTLINE}
-            pathLength={1}
-            fill="none"
-            className="hiw-draw stroke-ink"
-            strokeWidth={2}
-            style={at(0, 8)}
-          />
-
-          {/* Decided: the button is 48 px tall */}
-          <g className="hiw-inout" style={at(56, 59, 76, 79)}>
-            <path
-              d={`M${cta.left - 4} ${cta.top}H${DIM_X - 6}M${cta.left - 4} ${cta.bottom}H${DIM_X - 6}M${DIM_X} ${cta.top}V${cta.bottom}M${DIM_X - 3} ${cta.top + 3}L${DIM_X + 3} ${cta.top - 3}M${DIM_X - 3} ${cta.bottom + 3}L${DIM_X + 3} ${cta.bottom - 3}`}
-              fill="none"
-              className="stroke-pencil"
-            />
-            <text
-              x={DIM_X - 8}
-              y={(cta.top + cta.bottom) / 2 + 4}
-              textAnchor="end"
-              className="fill-pencil type-micro"
+          {PINS.map((pin, i) => (
+            <span
+              key={pin.y}
+              aria-hidden="true"
+              className="hiw-inout absolute pin -translate-1/2"
+              style={{
+                left: `${(GUTTER / VIEW.w) * 100}%`,
+                top: percent(pin.y),
+                ...pinWindow(pin),
+              }}
             >
-              48
-            </text>
-          </g>
-
-          {/* Leader lines from the pins in the gutter */}
-          {PINS.map(({ y, to, window }) => (
-            <path
-              key={y}
-              d={`M${GUTTER - 12} ${y}H${to + 4}`}
-              className="hiw-inout stroke-pencil"
-              style={at(...window)}
-            />
+              {i + 1}
+            </span>
           ))}
-
-          {/* Revision B: the keypad circled by hand */}
-          <g className="hiw-only hiw-in" style={at(83.5, 84)}>
-            <path
-              d={handRing(RING.cx, RING.cy, RING.rx, RING.ry)}
-              pathLength={1}
-              fill="none"
-              className="hiw-draw stroke-pencil"
-              strokeWidth={2.75}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              style={at(84, 90)}
-            />
-          </g>
-        </svg>
-
-        {PINS.map(({ y, window }, i) => (
           <span
-            key={y}
             aria-hidden="true"
-            className="hiw-inout absolute pin -translate-1/2"
-            style={{
-              left: `${(GUTTER / VIEW.w) * 100}%`,
-              top: `${(y / VIEW.h) * 100}%`,
-              ...at(...window),
-            }}
+            className="hiw-tag hiw-only hiw-in absolute right-0 -translate-y-1/2 rounded-full bg-pencil px-2 py-0.5 type-micro whitespace-nowrap text-paper"
+            style={{ top: percent(REV_TAG_Y), ...at(90, 93) }}
           >
-            {i + 1}
+            Revision B
           </span>
-        ))}
-        <span
-          aria-hidden="true"
-          className="hiw-only hiw-in absolute right-0 -translate-y-1/2 rounded-full bg-pencil px-2 py-0.5 type-micro whitespace-nowrap text-paper"
-          style={{ top: `${(REV_TAG_Y / VIEW.h) * 100}%`, ...at(90, 93) }}
-        >
-          Revision B
-        </span>
-      </div>
+        </div>
 
-      <div className="relative mt-6">
-        <ol
-          aria-label="Decisions behind this screen"
-          className="grid gap-3 type-annotation text-ink-muted"
-        >
-          {NOTES.map((note, i) => (
-            <li
-              key={note}
-              className="hiw-inout grid grid-cols-[1.25rem_1fr] items-start gap-2"
-              style={at(...PINS[i].window)}
-            >
-              <span aria-hidden="true" className="pin">
-                {i + 1}
-              </span>
-              <span>{note}</span>
-            </li>
-          ))}
-        </ol>
-        <p
-          aria-hidden="true"
-          className="hiw-only hiw-in absolute inset-x-0 top-0 grid grid-cols-[1.25rem_1fr] items-start gap-2 type-annotation text-ink-muted"
-          style={at(92, 96)}
-        >
-          <span aria-hidden="true" className="pin">
-            B
-          </span>
-          <span>
-            Revision B, after testing on a phone: the phone’s own number
-            keyboard replaces the custom keypad. It’s the one people already
-            know.
-          </span>
-        </p>
+        <div className="hiw-notes relative mt-6">
+          <ol
+            aria-label="Decisions behind this screen"
+            className="grid gap-3 type-annotation text-ink-muted"
+          >
+            {NOTES.map((note, i) => (
+              <li
+                key={note}
+                data-side={PINS[i].side}
+                className="hiw-bubble hiw-inout grid grid-cols-[1.25rem_1fr] items-start gap-2"
+                style={
+                  {
+                    ...at(...PINS[i].window),
+                    ...onPhone(...PINS[i].bubble),
+                    "--pin-y": percent(PINS[i].y),
+                  } as React.CSSProperties
+                }
+              >
+                <span aria-hidden="true" className="pin">
+                  {i + 1}
+                </span>
+                <span>{note}</span>
+              </li>
+            ))}
+          </ol>
+          <p
+            aria-hidden="true"
+            data-side="tag"
+            className="hiw-bubble hiw-only hiw-in absolute inset-x-0 top-0 grid grid-cols-[1.25rem_1fr] items-start gap-2 type-annotation text-ink-muted"
+            style={
+              {
+                ...at(92, 96),
+                ...onPhone(88.5, 90),
+                "--pin-y": percent(REV_TAG_Y),
+              } as React.CSSProperties
+            }
+          >
+            <span aria-hidden="true" className="pin">
+              B
+            </span>
+            <span>
+              Revision B, after testing on a phone: the phone’s own number
+              keyboard replaces the custom keypad. It’s the one people already
+              know.
+            </span>
+          </p>
+        </div>
       </div>
 
       <p className="sr-only">
