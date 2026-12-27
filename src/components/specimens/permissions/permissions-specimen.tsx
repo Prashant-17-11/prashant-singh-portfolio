@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ResizableBrowser } from "@/components/specimens/resizable-browser";
 import { Amount } from "@/components/specimens/amount";
 import {
+  FloatingControls,
   InkStage,
   Narration,
   Segmented,
@@ -99,11 +100,26 @@ export function PermissionsSpecimen({
       ? line
       : line[mode];
 
+  const controls = {
+    ...specimen,
+    play: () => {
+      restart();
+      specimen.play();
+    },
+    reset: () => {
+      restart();
+      specimen.reset();
+    },
+  };
+
   return (
     <>
       <figure className="min-w-0 lg:col-span-2">
         <ResizableBrowser
           address={`dealer-portal.example/${state.page}`}
+          floating={
+            <FloatingControls specimen={controls} className="-bottom-28" />
+          }
           wrapFrame={(frame) => (
             <InkStage specimen={specimen}>{frame}</InkStage>
           )}
@@ -116,6 +132,11 @@ export function PermissionsSpecimen({
             setNotice={setNotice}
           />
         </ResizableBrowser>
+        {/* The floating buttons come to rest at its right (-bottom-28: this
+            margin and height), clear of the figures in the window */}
+        <div className="mt-4 min-h-24 pr-14 md:hidden">
+          <Narration on="phone">{narration}</Narration>
+        </div>
         <figcaption className="mt-3 type-annotation text-ink-muted">
           {caption}
         </figcaption>
@@ -123,19 +144,7 @@ export function PermissionsSpecimen({
 
       <div className="grid content-start gap-4">
         <p className="needs-js type-annotation text-ink-muted">{COPY.try}</p>
-        <SpecimenControls
-          specimen={{
-            ...specimen,
-            play: () => {
-              restart();
-              specimen.play();
-            },
-            reset: () => {
-              restart();
-              specimen.reset();
-            },
-          }}
-        >
+        <SpecimenControls specimen={controls}>
           <Segmented
             label={COPY.modeLabel}
             options={COPY.modes}
@@ -161,7 +170,7 @@ export function PermissionsSpecimen({
         <noscript>
           <p className="type-annotation text-ink-muted">{COPY.noScript}</p>
         </noscript>
-        <Narration>{narration}</Narration>
+        <Narration on="wide">{narration}</Narration>
       </div>
       <AdminPanel state={state} mode={mode} act={act} />
 

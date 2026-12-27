@@ -334,7 +334,7 @@ Screens replace each other with wipes, never crossfades, so two screens' text ne
 ### Specimen autoplay
 
 - Starts after inking, when 60% of the plate is visible.
-- Pauses on any touch or key press inside the plate, when the plate leaves the screen, and when the tab is hidden.
+- Pauses on any click, tap, slider drag or key press inside the plate, when the plate leaves the screen, and when the tab is hidden. Scrolling with a finger never stops it: a phone visitor can't move through a plate without touching it.
 - Pause/Play and Reset are always visible (WCAG 2.2.2).
 - Reset does the same in every specimen: a skeleton in the shape of its screen for 600 ms, then it stops on the first screen that is ready to use, never inside a loading step (`ready` in `use-specimen.ts`). Play still tells the story from its start, loading step included.
 - Steps are about 2.5 s apart so each change can be read.
@@ -409,6 +409,7 @@ Fewer and gentler, not nothing:
 - The frame label is always visible.
 - Controls are real buttons, at least 44 px, with visible focus.
 - "Show the thinking" is a native `<details>`: it says whether it's open to screen readers and works without JavaScript. While open, numbered pins show on the parts the first notes are about, and hovering a note rings its part in `pencil-soft`. Leader lines from pin to note are not built yet.
+- **On phones** (below 768 px), Play or Pause and Reset are two round 44 px icon buttons that float at the lower right of the screen while any of the device is on it. They sit partly in the plate's padding, so they cover little of the mock. Browser windows fill the plate, so there the buttons come to rest under the window, beside the narration. The narration line is directly under the device. The specimen's own switch stays below, with its text.
 - Controls sit beside the device on wide screens and under it on phones: the specimen's own switch (e.g. "First version / Now"), Play or Pause, and Reset; then a narration line saying what just happened (the polite live region) and, where it helps, a panel of what the server received.
 - A polite live region announces what changed ("2 visits waiting to sync"). Autoplay never moves focus.
 

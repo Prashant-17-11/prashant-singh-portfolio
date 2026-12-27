@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import {
+  FloatingControls,
   InkStage,
   Narration,
   SpecimenControls,
@@ -86,6 +87,7 @@ export function SwaSpecimen({
 
   const renamed = isRenamed(state);
   const spoiled = isSpoiled(state);
+  const narration = COPY.narration[state.line];
   const { tamper } = COPY;
   const buttons: [string, Action][] = [
     [tamper.move, { type: "move" }],
@@ -114,6 +116,9 @@ export function SwaSpecimen({
                   <SwaPhone state={state} manual={byHand} act={act} />
                 )}
               </PhoneFrame>
+            </div>
+            <div className="md:hidden">
+              <Narration on="phone">{narration}</Narration>
             </div>
 
             {/* Under the phone and its controls on tablets, beside it on
@@ -146,7 +151,7 @@ export function SwaSpecimen({
                   ))}
                 </div>
               </div>
-              <Narration>{COPY.narration[state.line]}</Narration>
+              <Narration on="wide">{narration}</Narration>
               <SpecimenControls specimen={fromScript} />
               <noscript>
                 <p className="type-annotation text-ink-muted">
@@ -155,6 +160,11 @@ export function SwaSpecimen({
               </noscript>
             </div>
             <SwaTravel state={state} />
+            {/* From the phone to the sheet, not the buttons under them */}
+            <FloatingControls
+              specimen={fromScript}
+              className="row-start-1 row-end-4"
+            />
           </div>
         </InkStage>
         <figcaption className="mt-3 type-annotation text-ink-muted">

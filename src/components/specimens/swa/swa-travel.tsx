@@ -79,6 +79,15 @@ export function SwaTravel({ state }: { state: State }) {
     /* Clear of the chip: above the line, or to its left when stacked */
     label.current.style.left = `${middle.x - (beside ? 0 : 88)}px`;
     label.current.style.top = `${middle.y - (beside ? 36 : 0)}px`;
+    /* On phones, on one line in the space above the sheet, clear of its title
+       and of the narration */
+    const phoneWide = window.matchMedia("(width < 48rem)").matches;
+    label.current.style.whiteSpace = phoneWide ? "nowrap" : "";
+    if (phoneWide) {
+      const card = sheet.closest("[data-device]")!.getBoundingClientRect();
+      label.current.style.left = `${card.left - origin.left + label.current.offsetWidth / 2}px`;
+      label.current.style.top = `${card.top - origin.top - label.current.offsetHeight / 2 - 6}px`;
+    }
 
     const animations = [
       path.current.animate(

@@ -8,6 +8,7 @@ import {
 } from "@phosphor-icons/react";
 import { useId, useState } from "react";
 import {
+  FloatingControls,
   InkStage,
   Narration,
   Segmented,
@@ -60,16 +61,22 @@ export function PhoenixSpecimen({
   return (
     <>
       <figure className="md:row-span-4">
-        <InkStage specimen={specimen}>
-          <PhoneFrame>
-            <div
-              aria-busy={specimen.loading}
-              className="relative h-full bg-raised"
-            >
-              {specimen.loading ? <ScreenSkeleton /> : <Screen s={s} />}
-            </div>
-          </PhoneFrame>
-        </InkStage>
+        <div className="relative">
+          <InkStage specimen={specimen}>
+            <PhoneFrame>
+              <div
+                aria-busy={specimen.loading}
+                className="relative h-full bg-raised"
+              >
+                {specimen.loading ? <ScreenSkeleton /> : <Screen s={s} />}
+              </div>
+            </PhoneFrame>
+          </InkStage>
+          <FloatingControls specimen={specimen} />
+        </div>
+        <div className="mt-4 md:hidden">
+          <Narration on="phone">{narration}</Narration>
+        </div>
         <figcaption className="mt-3 type-annotation text-ink-muted">
           {caption}
         </figcaption>
@@ -93,7 +100,7 @@ export function PhoenixSpecimen({
         <noscript>
           <p className="type-annotation text-ink-muted">{COPY.noScript}</p>
         </noscript>
-        <Narration>{narration}</Narration>
+        <Narration on="wide">{narration}</Narration>
         <ServerPanel s={s} />
       </div>
     </>

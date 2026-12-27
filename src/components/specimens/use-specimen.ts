@@ -32,11 +32,14 @@ import {
   Autoplay: after inking, once the device is mostly on screen, the script
   plays from the start. It pauses when the device leaves the screen or the tab
   is hidden (and resumes when it's back), and stops for good when the visitor
-  touches the plate or presses a key in it. Reduced motion: no autoplay; Play
-  steps through the script's moments without movement.
+  clicks or taps the plate, drags a slider in it, or presses a key in it.
+  Scrolling with a finger is none of these, so it never stops the script.
+  Reduced motion: no autoplay; Play steps through the script's moments without
+  movement.
 */
 
 const SKELETON_MS = 600;
+const PHONE_STEPS = Array.from({ length: 21 }, (_, i) => i / 20);
 const SVG = "http://www.w3.org/2000/svg";
 
 const motionQuery = "(prefers-reduced-motion: reduce)";
@@ -137,7 +140,12 @@ export function useSpecimen({
 
   const clock = useRef(end);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const flags = useRef({ started: false, tookOver: false, autoPaused: false });
+  const flags = useRef({
+    started: false,
+    tookOver: false,
+    byTouch: false,
+    autoPaused: false,
+  });
 
   /* The clock, while playing */
   useEffect(() => {
@@ -170,6 +178,9 @@ export function useSpecimen({
 
   const play = () => {
     flags.current.autoPaused = false;
+    /* On a phone, Play can be off screen from the device: scrolling back to it
+       must resume the script, even after an earlier tap stopped it */
+    if (flags.current.byTouch) flags.current.tookOver = false;
     if (clock.current >= end) {
       restart(true);
       return;
@@ -187,10 +198,11 @@ export function useSpecimen({
   };
   const reset = () => restart(false);
 
-  const onTakeOver = useEffectEvent((event: Event) => {
+  const onTakeOver = useEffectEvent((event: Event, byTouch: boolean) => {
     /* The controls do their own thing; anything else in the plate stops autoplay */
     if ((event.target as Element).closest("[data-controls]")) return;
     flags.current.tookOver = true;
+    flags.current.byTouch = byTouch;
     flags.current.autoPaused = false;
     setPlaying(false);
   });
@@ -250,6 +262,9 @@ export function useSpecimen({
       onSeen(seen());
     };
 
+    /* On a phone a device can be taller than the screen, so 60% of the screen
+       is reached between the device's own steps: report more often */
+    const phone = window.matchMedia("(width < 48rem)").matches;
     const observer = new IntersectionObserver(
       ([entry]) => {
         /* "Mostly on screen": 60% of the device, or 60% of a short screen */
@@ -266,22 +281,41 @@ export function useSpecimen({
         }
         if (phase === "inked") onSeen(seen());
       },
-      { threshold: [0, 0.3, 0.6, 1] },
+      { threshold: phone ? PHONE_STEPS : [0, 0.3, 0.6, 1] },
     );
     observer.observe(device);
 
     const onVisibility = () => onSeen(seen());
-    const takeOver = (event: Event) => onTakeOver(event);
+    /* A mouse takes over as it presses. A finger may be starting a scroll, so
+       it takes over with a finished tap (click), or a finished drag on a
+       slider, which has no click. A scroll ends in pointercancel instead. */
+    let touch = false;
+    const onPointerDown = (event: PointerEvent) => {
+      touch = event.pointerType !== "mouse";
+      if (!touch) onTakeOver(event, false);
+    };
+    const onPointerUp = (event: PointerEvent) => {
+      if (touch && (event.target as Element).closest("[role=slider]"))
+        onTakeOver(event, true);
+    };
+    const onClick = (event: MouseEvent) => {
+      if (touch) onTakeOver(event, true);
+    };
+    const onKeyDown = (event: KeyboardEvent) => onTakeOver(event, touch);
     document.addEventListener("visibilitychange", onVisibility);
-    plate.addEventListener("pointerdown", takeOver);
-    plate.addEventListener("keydown", takeOver);
+    plate.addEventListener("pointerdown", onPointerDown);
+    plate.addEventListener("pointerup", onPointerUp);
+    plate.addEventListener("click", onClick);
+    plate.addEventListener("keydown", onKeyDown);
 
     return () => {
       job.cancelled = true;
       observer.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
-      plate.removeEventListener("pointerdown", takeOver);
-      plate.removeEventListener("keydown", takeOver);
+      plate.removeEventListener("pointerdown", onPointerDown);
+      plate.removeEventListener("pointerup", onPointerUp);
+      plate.removeEventListener("click", onClick);
+      plate.removeEventListener("keydown", onKeyDown);
     };
   }, [radius]);
 

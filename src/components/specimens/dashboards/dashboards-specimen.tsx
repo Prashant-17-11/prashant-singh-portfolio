@@ -26,6 +26,7 @@ import {
 } from "@/components/specimens/dashboards/model";
 import { ResizableBrowser } from "@/components/specimens/resizable-browser";
 import {
+  FloatingControls,
   InkStage,
   Narration,
   Segmented,
@@ -126,11 +127,34 @@ export function DashboardsSpecimen({
     setAsTable(false);
   };
 
+  const controls = {
+    ...specimen,
+    play: () => {
+      /* After the visitor's own changes, the story starts again */
+      if (manual) specimen.restart(true);
+      else specimen.play();
+      restart();
+    },
+    reset: () => {
+      /* Back to Leadership's month, ready to use */
+      restart();
+      specimen.reset();
+    },
+  };
+  const narration = narrate(
+    state,
+    loading,
+    followed === null ? null : DEALS[followed],
+  );
+
   return (
     <>
       <figure className="min-w-0 lg:col-span-2">
         <ResizableBrowser
           address={`admin-portal.example/${state.view}`}
+          floating={
+            <FloatingControls specimen={controls} className="-bottom-28" />
+          }
           wrapFrame={(frame) => (
             <InkStage specimen={specimen}>{frame}</InkStage>
           )}
@@ -171,6 +195,11 @@ export function DashboardsSpecimen({
             </div>
           </div>
         </ResizableBrowser>
+        {/* The floating buttons come to rest at its right (-bottom-28: this
+            margin and height), clear of the figures in the window */}
+        <div className="mt-4 min-h-24 pr-14 md:hidden">
+          <Narration on="phone">{narration}</Narration>
+        </div>
         <figcaption className="mt-3 type-annotation text-ink-muted">
           {caption}
         </figcaption>
@@ -178,22 +207,7 @@ export function DashboardsSpecimen({
 
       <div className="grid content-start gap-4">
         <p className="needs-js type-annotation text-ink-muted">{COPY.try}</p>
-        <SpecimenControls
-          specimen={{
-            ...specimen,
-            play: () => {
-              /* After the visitor's own changes, the story starts again */
-              if (manual) specimen.restart(true);
-              else specimen.play();
-              restart();
-            },
-            reset: () => {
-              /* Back to Leadership's month, ready to use */
-              restart();
-              specimen.reset();
-            },
-          }}
-        />
+        <SpecimenControls specimen={controls} />
         <div className="needs-js flex flex-wrap items-center gap-3">
           <span className="type-label text-ink-muted">{COPY.viewLabel}</span>
           <Segmented
@@ -209,9 +223,7 @@ export function DashboardsSpecimen({
         <noscript>
           <p className="type-annotation text-ink-muted">{COPY.noScript}</p>
         </noscript>
-        <Narration>
-          {narrate(state, loading, followed === null ? null : DEALS[followed])}
-        </Narration>
+        <Narration on="wide">{narration}</Narration>
       </div>
       <ServerPanel state={state} loading={loading} />
 

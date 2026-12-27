@@ -297,6 +297,11 @@
     @apply grid size-[44px] place-items-center rounded-lg text-ink transition-[background-color,scale] duration-(--duration-press) ease-out hover:bg-pencil-soft active:scale-97;
   }
 
+  /* Play and Reset over a specimen's device, on phones */
+  .floating-button {
+    @apply grid size-[44px] place-items-center rounded-full border border-ink bg-raised text-ink shadow-float transition-[background-color,scale] duration-(--duration-press) ease-out hover:bg-pencil-soft active:scale-97 disabled:cursor-not-allowed disabled:text-ink-muted disabled:active:scale-100;
+  }
+
   /* Menu icon: two lines, parallel when closed, an X in the open menu */
   .menu-icon {
     @apply relative block size-5;
@@ -818,6 +823,10 @@
 }
 .plate[data-ink="waiting"] .ink-target {
   clip-path: inset(0 100% 0 0);
+}
+/* Nothing to play until the device is drawn */
+.plate[data-ink="waiting"] .floating-controls {
+  visibility: hidden;
 }
 .ink-overlay rect {
   fill: none;

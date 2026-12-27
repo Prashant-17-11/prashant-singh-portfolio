@@ -42,11 +42,14 @@ export function ResizableBrowser({
   address,
   children,
   wrapFrame = (frame) => frame,
+  floating,
 }: {
   address: string;
   children: React.ReactNode;
   /* Wraps the window itself, e.g. in the inking stage */
   wrapFrame?: (frame: React.ReactNode) => React.ReactNode;
+  /* Drawn over the window at full size, outside its scaling and clipping */
+  floating?: React.ReactNode;
 }) {
   const outerRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -149,55 +152,58 @@ export function ResizableBrowser({
         </div>
       </div>
 
-      <div
-        style={
-          scale < 1
-            ? { height: frameHeight * scale, overflow: "hidden" }
-            : undefined
-        }
-      >
+      <div className="relative">
         <div
-          ref={frameRef}
-          style={{
-            width: current ?? "100%",
-            transform: scale < 1 ? `scale(${scale})` : undefined,
-          }}
-          className="relative origin-top-left"
+          style={
+            scale < 1
+              ? { height: frameHeight * scale, overflow: "hidden" }
+              : undefined
+          }
         >
-          {wrapFrame(
-            <div className="overflow-hidden rounded-xl border-2 border-ink bg-paper">
-              <div className="flex items-center gap-3 border-b border-rule px-3 py-2">
-                <span aria-hidden="true" className="flex gap-1.5">
-                  <span className="size-2 rounded-full bg-ink-faint" />
-                  <span className="size-2 rounded-full bg-ink-faint" />
-                  <span className="size-2 rounded-full bg-ink-faint" />
-                </span>
-                <span className="type-micro text-ink-muted">{address}</span>
-              </div>
-              <div className="@container">{children}</div>
-            </div>,
-          )}
+          <div
+            ref={frameRef}
+            style={{
+              width: current ?? "100%",
+              transform: scale < 1 ? `scale(${scale})` : undefined,
+            }}
+            className="relative origin-top-left"
+          >
+            {wrapFrame(
+              <div className="overflow-hidden rounded-xl border-2 border-ink bg-paper">
+                <div className="flex items-center gap-3 border-b border-rule px-3 py-2">
+                  <span aria-hidden="true" className="flex gap-1.5">
+                    <span className="size-2 rounded-full bg-ink-faint" />
+                    <span className="size-2 rounded-full bg-ink-faint" />
+                    <span className="size-2 rounded-full bg-ink-faint" />
+                  </span>
+                  <span className="type-micro text-ink-muted">{address}</span>
+                </div>
+                <div className="@container">{children}</div>
+              </div>,
+            )}
 
-          {draggable && current && (
-            <div
-              role="slider"
-              tabIndex={0}
-              aria-label="Window width"
-              aria-valuemin={MIN}
-              aria-valuemax={max}
-              aria-valuenow={current}
-              aria-valuetext={`${current} pixels, ${NAMES[layout]} layout`}
-              onPointerDown={onPointerDown}
-              onKeyDown={onKeyDown}
-              className="absolute top-1/2 -right-5 grid h-24 w-5 -translate-y-1/2 cursor-ew-resize touch-none place-items-center rounded-r-lg"
-            >
-              <span
-                aria-hidden="true"
-                className="h-12 w-1.5 rounded-full bg-ink-faint transition-colors duration-(--duration-fast) hover:bg-pencil"
-              />
-            </div>
-          )}
+            {draggable && current && (
+              <div
+                role="slider"
+                tabIndex={0}
+                aria-label="Window width"
+                aria-valuemin={MIN}
+                aria-valuemax={max}
+                aria-valuenow={current}
+                aria-valuetext={`${current} pixels, ${NAMES[layout]} layout`}
+                onPointerDown={onPointerDown}
+                onKeyDown={onKeyDown}
+                className="absolute top-1/2 -right-5 grid h-24 w-5 -translate-y-1/2 cursor-ew-resize touch-none place-items-center rounded-r-lg"
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-12 w-1.5 rounded-full bg-ink-faint transition-colors duration-(--duration-fast) hover:bg-pencil"
+                />
+              </div>
+            )}
+          </div>
         </div>
+        {floating}
       </div>
     </div>
   );
